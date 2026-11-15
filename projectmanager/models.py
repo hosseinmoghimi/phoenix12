@@ -265,7 +265,7 @@ class Issue(models.Model,LinkHelper,DateTimeHelper):
         verbose_name_plural = _("Issues")
 
     def __str__(self):
-        return self.title
+        return str(self.title)
  
 
     def get_status_color(self):
