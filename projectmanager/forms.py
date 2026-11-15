@@ -18,8 +18,7 @@ class AddTicketForm(forms.Form):
 class AddIssueForm(forms.Form):
     title=forms.CharField(max_length=200,required=True)
     project_id=forms.IntegerField(required=True)
-    description=forms.CharField(max_length=5000,required=False)
-    title=forms.CharField(max_length=200,required=False)
+    description=forms.CharField(max_length=5000,required=False) 
     status=forms.CharField(max_length=50,required=False)
     start_datetime=forms.CharField(max_length=50,required=False)
     end_datetime=forms.CharField(max_length=50,required=False)
