@@ -283,8 +283,7 @@ class Issue(models.Model,LinkHelper,DateTimeHelper):
 
 
     def save(self,*args, **kwargs):
-        result,message,issue=FAILED,'',None
-        print(self.title)
+        result,message,issue=FAILED,'',None 
         super(Issue,self).save()
         if self.id is not None and self.id>0:
             issue=self
