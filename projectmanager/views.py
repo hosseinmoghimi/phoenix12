@@ -399,9 +399,10 @@ class NewProjectView(View):
     def get(self,request,*args, **kwargs):
         context=getContext(request=request)
         context['WIDE_LAYOUT']=True
-        projects = ProjectRepo(request=request).list(parent_id=None,*args, **kwargs)
+        projects = ProjectRepo(request=request).list().filter(id__in=[0])
 
         context['expand_projects']=True
+        context['expand_new_project']=True
         context['projects']=projects
         context['NEW_PROJECT_NAV_ACTIVE']=True
         projects_s=json.dumps(ProjectSerializer(projects,many=True).data)
