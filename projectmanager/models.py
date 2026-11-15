@@ -250,7 +250,7 @@ class RemoteClient(models.Model,LinkHelper):
 class Issue(models.Model,LinkHelper,DateTimeHelper):
     project=models.ForeignKey("project", verbose_name=_("project"), on_delete=models.CASCADE)
     title=models.CharField(_("title"), max_length=200)
-    description=HTMLField(verbose_name='description',blank=True,null=True,max_length=5000)
+    description=models.CharField(verbose_name='description',blank=True,null=True,max_length=5000)
     status=models.CharField(_("status"),choices=IssueStatusEnum.choices,default=IssueStatusEnum.INITIAL, max_length=50)
     percentage_completed=models.IntegerField(_("درصد پیشرفت"),default=0)
     start_datetime = models.DateTimeField(_("start_datetime"),null=True,blank=True, auto_now=False, auto_now_add=False)
