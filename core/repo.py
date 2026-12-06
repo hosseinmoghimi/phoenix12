@@ -67,7 +67,7 @@ class PageRepo(Repo):
             objects=objects.filter(Q(title__contains=search_for) |Q(meta_data=search_for) |Q(id=id))
         return objects.all().order_by('priority')
     def set_thumbnail_header(self,*args, **kwargs):
-        if not self.request.user.has_perm("core.change_page"):
+        if not self.request.user.has_perm("core.change_page") and not self.request.user.has_perm("accounting.change_product") :
             return
         page=PageRepo(request=self.request).page(*args, **kwargs)
         if page is None:
