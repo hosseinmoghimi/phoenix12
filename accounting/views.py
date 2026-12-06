@@ -1132,7 +1132,12 @@ class ProductView(View):
 
         context.update(ProductContext(request=request,product=product))
 
-
+        if request.user.has_perm(APP_NAME+'.change_product'):
+            from utility.enums import ColorEnum
+            from core.forms import SetPageThumbnailHeaderForm
+            colors=(i[0] for i in ColorEnum.choices)
+            context['colors_for_page_thumbnail_app']=colors
+            context['set_page_thumbnail_header_form']=SetPageThumbnailHeaderForm()
         from warehouse.views import WareHouseSheetRepo,WareHouseSheetSerializer,ProductInWareHouseRepo,ProductInWareHouseSerializer
 
         warehouse_sheets=WareHouseSheetRepo(request=request).list(product_id=product.id)
