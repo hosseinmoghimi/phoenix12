@@ -4,31 +4,13 @@
 
      <img
           src="{{supplier.person_account.person.image}}"
-          width="64"
+          width="128"
           class="mb-2"
           alt=""
         />
-        
+
         <h5>{{supplier.person_account.name}}</h5>
-        <h6>گرید : 
-          <strong>
-
-            {{supplier.grade}}
-          </strong>
-        </h6>
-        {% if perms.market.change_supplier %}
-          <a href="{% url 'market:supplier_admin' pk=supplier.id %}" title="ادمین">
-            <i class="fa fa-edit text-info"></i>
-          </a>
-        {% endif %}
-        <h6>منطقه ها</h6>
-        {% for region in supplier.regions.all %}
-        <a href="{{region.get_absolute_url}}">
-
-          <h6>{{region.name|safe}}</h6>
-        </a>
-
-        {% endfor %}  
+        
 
          
 
