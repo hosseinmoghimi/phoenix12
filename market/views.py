@@ -616,7 +616,7 @@ class SuppliersView(View):
 class SupplierView(View):
     def get(self,request,*args,**kwargs):
         context=getContext(request=request)
-        supplier=SupplierRepo(request=request).supplier(*args,**kwargs)
+        supplier=SupplierRepo(request=request).supplier(force=True,*args,**kwargs)
         supplier_s=json.dumps(SupplierSerializer(supplier,many=False).data)
         context['supplier']=supplier
         context['supplier_s']=supplier_s

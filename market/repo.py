@@ -750,6 +750,9 @@ class SupplierRepo():
     
 
     def supplier(self,*args, **kwargs):
+        if 'force' in kwargs:
+            if kwargs['force']:
+                self.objects=Supplier.objects
         if "supplier_id" in kwargs and kwargs["supplier_id"] is not None:
             return self.objects.filter(pk=kwargs['supplier_id']).first() 
         if "pk" in kwargs and kwargs["pk"] is not None:
