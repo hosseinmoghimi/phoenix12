@@ -2,6 +2,13 @@
 <div class="row rtl farsi">
   <div class="col-md-12 text-center"> 
 
+     <img
+          src="{{supplier.person_account.person.image}}"
+          width="64"
+          class="mb-2"
+          alt=""
+        />
+        
         <h5>{{supplier.person_account.name}}</h5>
         <h6>گرید : 
           <strong>
@@ -9,6 +16,11 @@
             {{supplier.grade}}
           </strong>
         </h6>
+        {% if perms.market.change_supplier %}
+          <a href="{% url 'market:supplier_admin' pk=supplier.id %}" title="ادمین">
+            <i class="fa fa-edit text-info"></i>
+          </a>
+        {% endif %}
         <h6>منطقه ها</h6>
         {% for region in supplier.regions.all %}
         <a href="{{region.get_absolute_url}}">
@@ -26,81 +38,12 @@
 
   <div class="col-md-12">
     {% include "market/includes/shops-app/template.html" %}
-  </div>
-  {% if add_shops_form %}
-
-  <div class="col-md-12">
-    {% include "market/includes/add-shops-app/template.html" %}
-  </div>
-  {% endif %}
+  </div> 
   <div class="col-md-12">
     {% include "market/includes/shop-packages-app/template.html" %}
   </div>
 
-
-    <div class="col-md-5">
-    <div class="card">
-      <div class="card-header">
-        <h6>فروشنده</h6>
-      </div>
-      <div class="card-body">
-        <img
-          src="{{supplier.person_account.person.image}}"
-          width="64"
-          class="mb-2"
-          alt=""
-        />
-
-        <h5>{{supplier.person_account.name}}</h5>
-        <h6>گرید : 
-          <strong>
-
-            {{supplier.grade}}
-          </strong>
-        </h6>
-        <h6>منطقه ها</h6>
-        {% for region in supplier.regions.all %}
-        <h6>{{region.get_breadcrumb|safe}}</h6>
-
-        {% endfor %} {% if supplier.person_account %}
-        <h6>
-          <small class="text-muted"> حساب : </small>
-          <a href="{{supplier.person_account.get_absolute_url}}">
-            {{supplier.person_account.name}}
-          </a>
-        </h6>
-        {% endif %}
-
-        <h6>
-          <small class="text-muted"> شخص : </small>
-          <a href="{{supplier.person_account.person.get_absolute_url}}">
-            {{supplier.person_account.title}}
-          </a>
-        </h6>
-
-        {% if perms.market.change_supplier %}
-        <a
-          href="{{supplier.get_edit_url}}"
-          class="my-2 text-warning mx-2"
-          title="ویرایش"
-          target="_blank"
-        >
-          <i class="fa fa-edit text-warning"></i> ویرایش
-        </a>
-        {% endif %} {% if perms.market.delete_supplier %}
-
-        <a
-          href="{{supplier.get_delete_url}}"
-          class="my-2 text-danger mx-2"
-          title="ویرایش"
-          target="_blank"
-        >
-          <i class="fa fa-trash text-danger"></i> حذف
-        </a>
-        {% endif %}
-      </div>
-    </div>
-  </div>
+ 
 
 </div>
 {% endblock content %} {% block script %}
@@ -108,7 +51,5 @@
 
 {% include "market/includes/shops-app/script.html" %} 
 {% include "market/includes/shop-packages-app/script.html" %}
-{% if add_shops_form %} 
-{% include "market/includes/add-shops-app/script.html" %} 
-{% endif %}
+ 
  {% endblock script %}

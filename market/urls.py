@@ -43,6 +43,7 @@ urlpatterns = [
     path("add-supplier/",login_required(apis.AddSupplierApi.as_view()),name="add_supplier"),
     path("suppliers/",login_required(views.SuppliersView.as_view()),name="suppliers"),
     path("supplier/<int:pk>/",(views.SupplierView.as_view()),name="supplier"),
+    path("supplier-admin/<int:pk>/",(views.SupplierAdminView.as_view()),name="supplier_admin"),
 
     path("add-shop_package/",login_required(apis.AddShopPackageApi.as_view()),name="add_shop_package"),
     path("shop_packages/",login_required(views.ShopPackagesView.as_view()),name="shop_packages"),

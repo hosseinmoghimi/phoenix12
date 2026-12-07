@@ -646,6 +646,45 @@ class SupplierView(View):
         context['shop_packages_s']=shop_packages_s
         if len(shops)>0:
             context['expand_shops']=True
+         
+
+        return render(request,TEMPLATE_ROOT+"supplier.html",context) 
+
+
+        
+class SupplierAdminView(View):
+    def get(self,request,*args,**kwargs):
+        context=getContext(request=request)
+        supplier=SupplierRepo(request=request).supplier(force=True,*args,**kwargs)
+        supplier_s=json.dumps(SupplierSerializer(supplier,many=False).data)
+        context['supplier']=supplier
+        context['supplier_s']=supplier_s
+        context['person_account']=supplier.person_account
+        context['person']=supplier.person_account.person
+        context['account']=supplier.person_account
+
+
+
+        # menus =supplier.menu_set.all()
+        # context['menus']=menus
+        # menus_s=json.dumps(MenuSerializer(menus,many=True).data)
+        # context['menus_s']=menus_s
+
+        
+        shops=ShopRepo(request=request).list(supplier_id=supplier.id)
+        shops_s=json.dumps(ShopSerializer(shops,many=True).data)
+        context['shops']=shops
+        context['shops_s']=shops_s
+
+
+
+        
+        shop_packages=ShopPackageRepo(request=request).list(supplier_id=supplier.id)
+        shop_packages_s=json.dumps(ShopPackageSerializer(shop_packages,many=True).data)
+        context['shop_packages']=shop_packages
+        context['shop_packages_s']=shop_packages_s
+        if len(shops)>0:
+            context['expand_shops']=True
         
         if request.user.has_perm(APP_NAME+".add_shop") or True:
             context['add_shops_form']=AddShopsForm()
@@ -653,7 +692,7 @@ class SupplierView(View):
             context['groups']=CustomerGroupRepo(request=request).list()
             context['regions']=RegionRepo(request=request).list()
 
-        return render(request,TEMPLATE_ROOT+"supplier.html",context) 
+        return render(request,TEMPLATE_ROOT+"supplier-admin.html",context) 
 
     
 class ShopPackagesView(View):
