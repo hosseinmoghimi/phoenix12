@@ -4,8 +4,9 @@ from . import views,apis
 from django.contrib.auth.decorators import login_required
 app_name=APP_NAME
 urlpatterns = [
-    path('',login_required(views.HomeView.as_view()),name="home"),
-    path('index/',login_required(views.IndexView.as_view()),name="index"),
+    path('',login_required(views.IndexView.as_view()),name="index"),
+    # path('index/',login_required(views.IndexView.as_view()),name="index"),
+    path('home/',login_required(views.HomeView.as_view()),name="home"),
     path('links/',login_required(views.LinksView.as_view()),name="links"),
     path('settings/',login_required(views.IndexView.as_view()),name="settings"),
     path('search/',(views.SearchView.as_view()),name="search"),

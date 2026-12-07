@@ -1,6 +1,6 @@
 # Phoenix12
  
-## Version 0.5.5 beta
+## Version 0.6.0
 
 
 ## install pip packages

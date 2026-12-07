@@ -1,4 +1,4 @@
-VERSION='0.5.5 beta'
+VERSION='0.6.0'
 
 from pathlib import Path
 from . import server_settings

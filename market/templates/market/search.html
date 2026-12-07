@@ -4,11 +4,18 @@
 {% block content %}
 <div class="row rtl" id="selection-app">
  
+    {% if suppliers %}
+    <div class="col-md-12">
+        {% include "market/includes/suppliers-app/list.html" %}
+    </div>
+    {% endif %}
+
     {% if products %}
     <div class="col-md-12">
         {% include "market/includes/products-app/search-template.html" %}
     </div>
     {% endif %}
+
 
     
  
@@ -31,6 +38,10 @@
  
 {% if products %}
     {% include "market/includes/products-app/search-script.html" %}
+{% endif %}
+
+{% if suppliers %}
+    {% include "market/includes/suppliers-app/script.html" %}
 {% endif %}
 
 

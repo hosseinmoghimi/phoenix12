@@ -1,6 +1,44 @@
 {% extends "market/layout.html" %} {% block content %}
 <div class="row rtl farsi">
-  <div class="col-md-5">
+  <div class="col-md-12 text-center"> 
+
+        <h5>{{supplier.person_account.name}}</h5>
+        <h6>گرید : 
+          <strong>
+
+            {{supplier.grade}}
+          </strong>
+        </h6>
+        <h6>منطقه ها</h6>
+        {% for region in supplier.regions.all %}
+        <a href="{{region.get_absolute_url}}">
+
+          <h6>{{region.name|safe}}</h6>
+        </a>
+
+        {% endfor %}  
+
+         
+
+        
+      </div>
+    
+
+  <div class="col-md-12">
+    {% include "market/includes/shops-app/template.html" %}
+  </div>
+  {% if add_shops_form %}
+
+  <div class="col-md-12">
+    {% include "market/includes/add-shops-app/template.html" %}
+  </div>
+  {% endif %}
+  <div class="col-md-12">
+    {% include "market/includes/shop-packages-app/template.html" %}
+  </div>
+
+
+    <div class="col-md-5">
     <div class="card">
       <div class="card-header">
         <h6>فروشنده</h6>
@@ -63,19 +101,7 @@
       </div>
     </div>
   </div>
-  {% if add_shops_form %}
 
-  <div class="col-md-12">
-    {% include "market/includes/add-shops-app/template.html" %}
-  </div>
-  {% endif %}
-
-  <div class="col-md-12">
-    {% include "market/includes/shops-app/template.html" %}
-  </div>
-  <div class="col-md-12">
-    {% include "market/includes/shop-packages-app/template.html" %}
-  </div>
 </div>
 {% endblock content %} {% block script %}
 <script></script>

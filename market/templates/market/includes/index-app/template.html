@@ -11,22 +11,33 @@
             </div>
         </div>
     </div> 
+    <div v-if="categories.length>0">
+        <h4 class="text-center">
+            دسته بندی ها
+        </h4>
+
+    </div>
     <div class="row rtl">
         
         <div v-for="category in categories" class="col-lg-2 col-md-3 col-4 mb-2">
             <div class="text-center">
-                <span style="cursor: pointer;" @click="select_category(category.id)">
+                <a  :href="category.get_market_absolute_url">
                     <img :src="category.thumbnail" width="64" alt="">
-                </span>
+                </a>
             </div>
-            <span style="cursor: pointer;"  @click="select_category(category.id)">
+            <a :href="category.get_market_absolute_url">
                 <h6  v-text="category.title" class="text-center text-primary my-2">
 
                 </h6>
-            </span>
+            </a>
         </div>
     </div>
+ <div v-if="products.length>0">
+        <h4 class="text-center">
+            کالا ها
+        </h4>
 
+    </div>
     <div class="row rtl">
 
         <div class="col-lg-3 col-md-4 col-6" v-for="product in products">

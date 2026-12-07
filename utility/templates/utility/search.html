@@ -4,6 +4,13 @@
 {% block content %}
 <div class="row rtl" id="selection-app">
 
+    
+    {% if suppliers %}
+    <div class="col-md-12">
+        {% include "market/includes/suppliers-app/template.html" %}
+    </div>
+    {% endif %}
+
     {% if financial_document_lines %}
     <div class="col-md-12">
         {% include "accounting/includes/financial-document-lines-app/template.html" %}
@@ -353,6 +360,11 @@
  
       
     {% endif %}
+
+        {% if suppliers %}
+        {% include "market/includes/suppliers-app/script.html" %}
+    {% endif %}
+    
 
 
 <script>

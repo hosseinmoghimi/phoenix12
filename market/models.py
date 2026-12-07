@@ -256,3 +256,25 @@ class CustomerGroup(models.Model,LinkHelper):
         result=SUCCEED
         message="گروه جدید با موفقیت اضافه شد."
         return (result,message,customer_group)
+    
+class SupplierGroup(models.Model,LinkHelper):
+    name=models.CharField(_("name"), max_length=50)
+    suppliers=models.ManyToManyField("supplier",blank=True, verbose_name=_("suppliers"))
+    class_name="customergroup"
+    app_name=APP_NAME
+
+    class Meta:
+        verbose_name = _("SupplierGroup")
+        verbose_name_plural = _("SupplierGroups")
+
+    def __str__(self):
+        return self.name 
+
+
+    def save(self):
+        (result,message,customer_group)=FAILED,'',self
+         
+        super(SupplierGroup,self).save()
+        result=SUCCEED
+        message="گروه جدید با موفقیت اضافه شد."
+        return (result,message,customer_group)

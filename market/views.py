@@ -106,11 +106,16 @@ def SearchContext(request,search_for,*args, **kwargs):
     context={}
     WAS_FOUND=False
 
-
     products=ProductRepo(request=request).list(search_for=search_for)
     if len(products)>0:
         context['products']=products
         context['products_s']=json.dumps(ProductSerializer(products,many=True).data)
+        WAS_FOUND=True
+
+    suppliers=SupplierRepo(request=request).list(search_for=search_for)
+    if len(suppliers)>0:
+        context['suppliers']=suppliers
+        context['suppliers_s']=json.dumps(SupplierSerializer(suppliers,many=True).data)
         WAS_FOUND=True
 
 
@@ -214,6 +219,13 @@ class IndexView(View):
         context['categories']=categories
         categories_s=json.dumps(CategorySerializer(categories,many=True).data)
         context['categories_s']=categories_s
+
+
+
+        suppliers=SupplierRepo(request=request).list(for_home=True)
+        context['suppliers']=suppliers
+        suppliers_s=json.dumps(SupplierSerializer(suppliers,many=True).data)
+        context['suppliers_s']=suppliers_s
 
 
         return render(request,TEMPLATE_ROOT+"index.html",context) 
@@ -323,6 +335,12 @@ class SearchView(View):
                 from .serializers import CategorySerializer
                 context['categories_s']=json.dumps(CategorySerializer(categories,many=True).data)
                 WAS_FOUND=True
+            suppliers=SupplierRepo(request=request).list(search_for=search_for)
+            if len(suppliers)>0:
+                context['suppliers']=suppliers
+                from .serializers import SupplierSerializer
+                context['suppliers_s']=json.dumps(SupplierSerializer(suppliers,many=True).data)
+                WAS_FOUND=True
 
 
             if WAS_FOUND:
@@ -412,6 +430,8 @@ class ProductView(View):
         me_supplier=SupplierRepo(request=request).me
         me_customer=CustomerRepo(request=request).me
         shops=ShopRepo(request=request).list(product_id=product.id)
+        if len(shops)>0:
+            context['expand_shops']=True
 
         if me_supplier is not None:
             context.update(AddShopContext(request=request))
@@ -624,7 +644,9 @@ class SupplierView(View):
         shop_packages_s=json.dumps(ShopPackageSerializer(shop_packages,many=True).data)
         context['shop_packages']=shop_packages
         context['shop_packages_s']=shop_packages_s
-
+        if len(shops)>0:
+            context['expand_shops']=True
+        
         if request.user.has_perm(APP_NAME+".add_shop") or True:
             context['add_shops_form']=AddShopsForm()
             context['suppliers']=SupplierRepo(request=request).list()

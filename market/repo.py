@@ -1,3 +1,4 @@
+from .models import SupplierGroup
 from .models import Shop,ShopPackage,Supplier,Customer,CartItem,Shipper,CustomerGroup,Ship,Package
 
 from .apps import APP_NAME
@@ -735,8 +736,16 @@ class SupplierRepo():
          
         if "search_for" in kwargs:
             search_for=kwargs["search_for"]
+            objects=objects.filter(Q(person_account__person__title__contains=search_for)   )
+        if "for_home" in kwargs:
+            for_home=kwargs["for_home"]
+            group=SupplierGroup.objects.filter(name="for_home").first()
+            if group is None:
+                group=SupplierGroup()
+                group.name="for_home"
+                group.save()
+            objects=group.suppliers.all()
 
-            objects=objects.filter(Q(name__contains=search_for) | Q(code=search_for) | Q(pure_code=pure_code ) )
         return objects.all() 
     
 
