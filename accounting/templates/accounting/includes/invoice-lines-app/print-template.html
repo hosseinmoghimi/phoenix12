@@ -39,6 +39,7 @@
 
               <td class="bordered farsi text-right">
                 <span v-text="invoice_line.invoice_line_item.title"></span>
+
                 <div v-if="invoice_line.status && invoice_line.status!='نو'" class="text-muted">
                   <small>
 
@@ -48,6 +49,17 @@
                       )
                     </small>
                 </div>
+
+
+                <div v-if="invoice_line.description"  >
+                  <small>
+ 
+                      
+                      <span v-text="invoice_line.description"></span>
+                    
+                    </small>
+                </div>
+
               </td> 
                
               <td class="bordered farsi text-right">

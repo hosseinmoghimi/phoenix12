@@ -223,6 +223,9 @@ class ShopRepo(Repo):
                 shop.unit_price=kwargs["unit_price"]
         if 'coef' in kwargs:
             shop.coef=kwargs["coef"]
+
+        if 'specifications' in kwargs:
+            shop.specifications=kwargs["specifications"]
             
         if 'unit_name' in kwargs:
             shop.unit_name=kwargs["unit_name"]
@@ -694,6 +697,8 @@ class CartItemRepo():
                     invoice_line=InvoiceLine()
                     invoice_line.discount_percentage=shop.discount_percentage
                     invoice_line.invoice_id=invoice.id
+                    if shop.specifications:
+                        invoice_line.description=shop.specifications
                     invoice_line.invoice_line_item_id=shop.product_id
                     invoice_line.quantity=cart_item['quantity'] 
                     if not invoice_line.quantity>shop.available:

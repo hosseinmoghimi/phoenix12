@@ -182,6 +182,7 @@ class Shop(models.Model,LinkHelper,DateTimeHelper):
     coef=models.IntegerField(_("coef"),default=1)
     quantity=models.IntegerField(_("quantity"))
     available=models.IntegerField(_("available"))
+    specifications=models.CharField(_("specifications"),null=True,blank=True, max_length=100)
     date_added=models.DateTimeField(_("تاریخ ثبت "), auto_now=False, auto_now_add=True)
     start_date=models.DateTimeField(_("تاریخ شروع "), auto_now=False, auto_now_add=False)
     end_date=models.DateTimeField(_("تاریخ پایان "), auto_now=False, auto_now_add=False)
@@ -256,6 +257,7 @@ class CustomerGroup(models.Model,LinkHelper):
         result=SUCCEED
         message="گروه جدید با موفقیت اضافه شد."
         return (result,message,customer_group)
+  
     
 class SupplierGroup(models.Model,LinkHelper):
     name=models.CharField(_("name"), max_length=50)
