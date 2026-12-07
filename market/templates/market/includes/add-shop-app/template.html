@@ -7,6 +7,8 @@
     </div>
 
     <div class="card-body">
+        <img src="{{me_supplier.person_account.person.image}}" width="128" alt="">
+        <hr>
         <div class="row rtl">
 
             
@@ -97,6 +99,7 @@
                 <div class="form-group">
                     <label for="exampleInputDate">تاریخ شروع</label>
                     <date-picker v-model="start_date"></date-picker>
+                    <input type="text"  v-model="start_date" class="form-control">
 
 
                 </div>
@@ -107,10 +110,18 @@
                     <label for="exampleInputDate">تاریخ پایان</label>
                     <date-picker v-model="end_date"></date-picker>
 
+                    <input type="text"  v-model="end_date" class="form-control">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label for="dsrse6544">ویژگی
+                        
+                    </label>
+                    <input v-model="specifications" type="text" id="ds56544" class="form-control">
 
                 </div>
             </div>
-
 
             <div class="col-md-12">
                 <btn @click="add_shop()" class="btn btn-success">

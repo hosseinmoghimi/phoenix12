@@ -6,6 +6,7 @@ app_name=APP_NAME
 urlpatterns = [
     path('',login_required(views.IndexView.as_view()),name="index"),
     # path('index/',login_required(views.IndexView.as_view()),name="index"),
+    path('admin/',login_required(views.AdminView.as_view()),name="admin"),
     path('home/',login_required(views.HomeView.as_view()),name="home"),
     path('links/',login_required(views.LinksView.as_view()),name="links"),
     path('settings/',login_required(views.IndexView.as_view()),name="settings"),

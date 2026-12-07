@@ -1,4 +1,4 @@
-<tr v-if="cart_item.quantity>0">
+<tr v-if="cart_item.quantity>-1">
   <td>
     <span v-text="cart_item.row"></span>
   </td>
@@ -18,6 +18,9 @@
           <a :href="cart_item.shop.product.get_market_absolute_url">
             <span v-text="cart_item.shop.product.title"> </span>
           </a>
+        </h6>
+        <h6 v-if="cart_item.shop.specifications">
+            <span v-text="cart_item.shop.specifications"> </span>
         </h6>
         <h6>
           <small>
