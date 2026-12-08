@@ -21,21 +21,37 @@
                     <a :href="product.get_market_absolute_url" style="text-decoration: none;">
                         <img :src="product.thumbnail" width="128" class="rounded" alt="">
                         <div>
-                            <h5 class=" text-center" v-text="product.title"></h5>
+                            <h6 class=" text-center text-dark" v-text="product.title"></h6>
 
 
                         </div>
 
                     </a> 
-                      <span  v-if="product.available" class=" text-success text-center">
-                        هر
-                        <span v-text="product.unit_name"> </span>
+                      <span  v-if="product.available" class=" text-muted text-center">
+                        <small>
+
+                            هر
+                            <span v-text="product.unit_name"> </span>
+                        </small>
                        {% if SHOW_TUMAN %}
-                          <span v-text="to_price_tuman(product.unit_price)" :title="to_price(product.unit_price)+`{{CURRENCY}}`"></span>
+                            <strong class="text-primary">
+
+                                <span v-text="to_price_tuman(product.unit_price)" :title="to_price(product.unit_price)+`{{CURRENCY}}`"></span>
+                            </strong>
+                          <small>
                         {{CURRENCY_TUMAN}}
+
+                        </small>
+                        <div v-if="product.discount_percentage>0">
+
+                            <span class="badge badge-danger">
+                                <span v-text="product.discount_percentage"></span> %
+                            </span>
+                            <span  v-text="to_price_tuman(product.unit_price_)" class="text-muted small" style="text-decoration: line-through;" ></span>
+                        </div>
                     </span> 
                        {% else %}
- <span v-text="to_price(product.unit_price)"  :title="to_price_tuman(product.unit_price)+`{{CURRENCY_TUMAN}}`"></span>
+                        <span v-text="to_price(product.unit_price)"  :title="to_price_tuman(product.unit_price)+`{{CURRENCY_TUMAN}}`"></span>
                         {{CURRENCY}}
                     </span> 
                        {% endif %}

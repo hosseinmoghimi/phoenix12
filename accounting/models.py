@@ -862,6 +862,9 @@ class Product(InvoiceLineItem):
     rop=models.IntegerField(_("نقطه سفارش مجدد"),default=0)
     unit_name=models.CharField(_("unit_name"),default=UnitNameEnum.ADAD, max_length=500)
     unit_price=models.IntegerField(_("unit_price"),default=0)
+    unit_price_=0
+    discount_percentage=0
+    
     available=False
     class_name="product"
     app_name=APP_NAME

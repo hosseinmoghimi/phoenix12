@@ -22,7 +22,7 @@ class ProductSerializer(serializers.ModelSerializer):
 class ProductWithPriceSerializer(serializers.ModelSerializer):
     class Meta:
         model=Product
-        fields=['id', 'available','title','unit_name','unit_price','barcode','thumbnail','get_market_absolute_url',  'get_edit_url','get_delete_url']
+        fields=['id', 'available','discount_percentage','title','unit_name','unit_price','unit_price_','barcode','thumbnail','get_market_absolute_url',  'get_edit_url','get_delete_url']
  
 class CategorySerializer(serializers.ModelSerializer):
     class Meta:

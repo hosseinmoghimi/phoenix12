@@ -401,9 +401,11 @@ class CategoryView(View):
                 product.available=False
             else:
                 pass
+                product.discount_percentage=primary_shop.discount_percentage
                 product.available=True
                 product.unit_name=primary_shop.unit_name
                 product.unit_price=primary_shop.unit_price*(100-primary_shop.discount_percentage)/100
+                product.unit_price_=primary_shop.unit_price
            
         context['products']=products
         products_s=json.dumps(ProductWithPriceSerializer(products,many=True).data)
@@ -612,8 +614,6 @@ class AdminView(View):
             context.update(AddSupplierContext(request=request))
         return render(request,TEMPLATE_ROOT+"admin.html",context) 
 
-        
-    
      
 class SuppliersView(View):
     def get(self,request,*args,**kwargs):
