@@ -1,16 +1,32 @@
-<div class="card">
+<div class="card" id="product-main-app">
     {% load static %}
   <div class="card-body">
     <div class="row rtl">
       <div class="col-lg-4 col-md-6">
         <a href="{{product.thumbnail}}">
           <img
+            id="main-image"
             class="rounded"
             src="{{product.thumbnail}}"
             width="100%"
             alt=""
           />
         </a>
+        <div class="row rtl">
+          
+          <div class="col  px-2 py-2">
+
+            <img style="cursor: pointer;" @click="change_image(`{{product.image}}`)" src="{{product.thumbnail}}" height="64" alt="">
+          </div>
+
+          {% for img in product.image_set.all %}
+          
+          <div class="col  px-2 py-2">
+
+            <img style="cursor: pointer;" @click="change_image(`{{img.image}}`)" src="{{img.thumbnail}}" height="64" alt="">
+          </div>
+          {% endfor %}
+        </div>
       </div>
       <div class="col-lg-8 col-md-6">
         <h2 class="text-right">{{product.title}}</h2>
@@ -21,7 +37,39 @@
           <div class="media-body mr-2">
             <div class="text-right">
               <div>
-                {% include "attachments/includes/page-like-app/template.html" %}
+
+                <!-- start page like -->
+                  {% if not dont_show_page_likes %}
+
+
+{% if me_person %}
+
+<span    class="text-right" v-cloak>
+    <span @click="toggle_like()" class="" style="cursor: pointer;" :title="likes_count_message()">
+        {% if toggle_page_like_form %}
+
+        <i v-if="!my_like" class="fa fa-star text-secondary " aria-hidden="true"></i>
+        <i v-if="my_like" class="fa fa-star " style="color:#f5c103" aria-hidden="true"></i>
+        {% endif %}
+        <span v-text="likes_count_message()"></span>
+    </span>
+</span>
+{% else %}
+
+<span title="{{likes_count}}">
+
+    <i class="fa fa-star " style="color:#f5c103" aria-hidden="true"></i>
+</span>
+{% endif %}
+
+{% endif %}
+                <!-- end page like -->
+
+
+
+
+
+
               </div>
             </div>
 

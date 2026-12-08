@@ -65,6 +65,44 @@
 {% include "market/includes/related-products/script.html" %}
 <script src="{% static 'vendor/js/jquery.min.js' %}"></script>
 <script src="{% static 'vendor/js/owlcarousel/owl.carousel.min.js' %}"></script>
+<script>
+    let product_main_app=new Vue({
+        el:"#product-main-app",
+        data:{
+            likes_count: likes_count,
+            my_like: my_like, 
+        },
+        methods:{
+            change_image:function(img){
+                console.log(img)
+                $("#main-image").attr("src",img);
+            },
+            likes_count_message: function () {
+                if (this.likes_count < 1) {
+                    return "کسی این صفحه را نپسندیده است."
+                }
+                let aa = 'است.'
+                if (this.likes_count > 1)
+                    aa = 'اند .'
+                return this.likes_count + '  نفر این صفحه را پسندیده  ' + aa
+            },
+            toggle_like: function () {
+                let payload = {
+                    page_id: page_id,
+                    csrfmiddlewaretoken: csrfmiddlewaretoken
+                }
+
+                let posting = $.post(url_toggle_page_like, payload)
+                posting.done((data) => {
+                    if (data.result === "SUCCEED") {
+                        product_main_app.my_like = data.my_like
+                        product_main_app.likes_count = data.likes_count
+                    }
+                })
+            }
+        }
+    })
+</script>
 {% endblock script %}
 
 {% block head %}
