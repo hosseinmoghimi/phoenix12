@@ -9,6 +9,7 @@
         />
         <h5>{{supplier.title}}
 
+
            {% if perms.market.change_supplier %}
         <a
           href="{{supplier.get_edit_url}}"
@@ -31,6 +32,14 @@
         {% endif %}
 
         </h5>
+       
+        {% if perms.market.change_supplier or is_me_supplier %}
+          
+        <h6>
+          
+          <a href="{% url 'accounting:invoices' %}">فاکتور های صادر شده</a>
+        </h6>
+        {% endif %}
         <h6>گرید : 
           <strong>
 

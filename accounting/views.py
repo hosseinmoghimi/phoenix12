@@ -1653,6 +1653,7 @@ class InvoicesView(View):
         invoices_s=json.dumps(InvoiceSerializer(invoices,many=True).data)
         context['invoices']=invoices
         context['invoices_s']=invoices_s
+        context['expand_invoices']=True
         context['WIDE_LAYOUT']=True
         if request.user.has_perm(APP_NAME+".add_invoice"):
             context.update(AddInvoiceContext(request=request))

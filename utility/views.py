@@ -126,6 +126,9 @@ class MessageView(View):
         self.message ={}
         self.back_url =""
 
+        self.title=""
+        self.body=""
+        
         if 'links' in kwargs:
             self.links=kwargs['links']
         if 'title' in kwargs:
@@ -144,8 +147,6 @@ class MessageView(View):
         context=getContext(request=request)
         self.color="info"
         self.fa_icon="edit"
-        self.title=""
-        self.body=""
         self.back_url = request.META.get('HTTP_REFERER') 
         if 'title' in kwargs:
             self.title  =kwargs['title']

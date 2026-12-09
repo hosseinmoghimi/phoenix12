@@ -23,6 +23,15 @@
         {% endif %} 
          
 </h5>
+{% if perms.market.change_supplier or is_me_supplier %}
+  
+<h6>
+  
+  <a href="{% url 'accounting:invoices' %}">
+    <i class="fa fa-invoice"></i>
+    فاکتور های صادر شده</a>
+</h6>
+{% endif %}
         
       </div>
     

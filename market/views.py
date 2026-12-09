@@ -493,6 +493,7 @@ class InvoicesView(View):
  
 
         return render(request,TEMPLATE_ROOT+"invoices.html",context) 
+
      
 class ExportShopsToExcelView(View):
     def post(self,request,*args, **kwargs):
@@ -634,9 +635,20 @@ class SupplierView(View):
     def get(self,request,*args,**kwargs):
         context=getContext(request=request)
         supplier=SupplierRepo(request=request).supplier(force=True,*args,**kwargs)
+        if supplier is None:
+            mv=MessageView()
+            mv.title="خطا"
+            mv.body="فروشنده مورد نظر وجود ندارد."
+            return mv.get(request=request)
         supplier_s=json.dumps(SupplierSerializer(supplier,many=False).data)
         context['supplier']=supplier
         context['supplier_s']=supplier_s
+
+        me_supplier=context['me_supplier']
+        if me_supplier is not None and me_supplier.id==supplier.id:
+            context['is_me_supplier']=True
+
+        
         context['person_account']=supplier.person_account
         context['person']=supplier.person_account.person
         context['account']=supplier.person_account
@@ -673,6 +685,12 @@ class SupplierAdminView(View):
     def get(self,request,*args,**kwargs):
         context=getContext(request=request)
         supplier=SupplierRepo(request=request).supplier(force=True,*args,**kwargs)
+        if supplier is None:
+            mv=MessageView()
+            mv.title="خطا"
+            mv.body="فروشنده مورد نظر وجود ندارد."
+            return mv.get(request=request)
+        
         supplier_s=json.dumps(SupplierSerializer(supplier,many=False).data)
         context['supplier']=supplier
         context['supplier_s']=supplier_s
@@ -681,6 +699,9 @@ class SupplierAdminView(View):
         context['account']=supplier.person_account
 
 
+        me_supplier=context['me_supplier']
+        if me_supplier is not None and me_supplier.id==supplier.id:
+            context['is_me_supplier']=True
 
         # menus =supplier.menu_set.all()
         # context['menus']=menus
