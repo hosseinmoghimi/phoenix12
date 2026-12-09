@@ -128,7 +128,6 @@ class IndexView(View):
         context['phoenix_apps']=phoenix_apps
         return render(request,TEMPLATE_ROOT+"index.html",context)
 
- 
 
 class ChangePersonImageView(View):
     def post(self,request,*args, **kwargs):
@@ -162,10 +161,19 @@ class PersonsView(View):
     def get(self,request,*args, **kwargs):
         context=getContext(request=request)
         context['name3']="name 3333"
+        users=PersonRepo(request=request).list(*args, **kwargs,only_users=True)
+        users_s=json.dumps(PersonSerializer(users,many=True).data)
+        context['users']=users
+        context['users_s']=users_s
+
+
+        
         persons=PersonRepo(request=request).list(*args, **kwargs).order_by('full_name')
         persons_s=json.dumps(PersonSerializer(persons,many=True).data)
         context['persons']=persons
         context['persons_s']=persons_s
+
+
         if request.user.has_perm(APP_NAME+'.add_person'):
             context['add_person_form']=AddPersonForm()
             context.update(AddPersonContext(request=request))
@@ -213,6 +221,7 @@ class PersonView(View):
                 context['types2_for_edit_person_app']=(i[0] for i in PersonType2Enum.choices)
 
         return render(request,TEMPLATE_ROOT+"person.html",context)
+
     
 class RegisterView(View):
     def get(self,request,*args, **kwargs): 
@@ -248,8 +257,6 @@ class RegisterView(View):
             messages.append("نام کاربری و کلمه عبور صحیح نمی باشد.")
         return self.get(request=request,messages=messages)
             
-
- 
  
 class LoginView(View):
     def get(self,request,*args, **kwargs): 
@@ -308,6 +315,7 @@ class ChangePasswordView(View):
     def post(self,request,*args, **kwargs):
         from .apis import ChangePasswordApi
         return ChangePasswordApi().post(request,*args, **kwargs)
+
 
 class LogoutView(View):
     def get(self,request,*args, **kwargs):

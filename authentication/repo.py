@@ -30,6 +30,12 @@ class PersonRepo():
         if "search_for" in kwargs:
             search_for=kwargs["search_for"]
             objects=objects.filter(Q(full_name__contains=search_for)  | Q(melli_code__contains=search_for) )
+        if 'only_users' in kwargs:
+            only_users=kwargs['only_users']
+            if only_users :
+                objects=objects.exclude(user=None)
+            if not only_users :
+                objects=objects.filter(user=None)
         return objects.all()
     def duplicated(self,*args, **kwargs):
         if not self.request.user.has_perm(APP_NAME+".change_person"):

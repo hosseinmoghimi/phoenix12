@@ -1,0 +1,15 @@
+<script>
+    
+    let users_for_users_app=JSON.parse("{{users_s|escapejs}}")
+    let users_app = new Vue({
+        el: "#users-app",
+        data: {
+            users: users_for_users_app
+        },
+        methods: {
+            to_price: function(vall) { 
+                return  to_price(vall) 
+            }
+        }
+    })
+</script>
