@@ -535,7 +535,7 @@ def export_to_excel(request,*args, **kwargs):
                 'row':i,
                 'id':shop.id,
                 'supplier_id':shop.supplier.id,
-                'supplier':shop.supplier.person_account.title,
+                'supplier':shop.supplier.title,
                 'product_id':shop.product.id,
                 'product_barcode':shop.product.barcode,
                 'product':shop.product.title,

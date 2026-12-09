@@ -9,11 +9,20 @@
           alt=""
         />
 
-        <h5>{{supplier.person_account.name}}</h5>
+        <h5>{{supplier.title}}
         
-
+        {% if perms.market.change_supplier %}
+        <a
+          href="{% url 'market:supplier_admin' pk=supplier.pk %}"
+          class="my-2 text-warning mx-2"
+          title="ویرایش"
+          target="_blank"
+        >
+          <i class="fa fa-edit text-info"></i>  
+        </a>
+        {% endif %} 
          
-
+</h5>
         
       </div>
     

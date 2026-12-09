@@ -8,6 +8,7 @@ from .enums import *
 
 
 class MarketPerson(models.Model,LinkHelper):
+    titlee=models.CharField(_("title"),null=True,blank=True, max_length=50)
     person_account=models.ForeignKey("accounting.personaccount", verbose_name=_("person_account"), on_delete=models.CASCADE)
     regions=models.ManyToManyField("utility.region", verbose_name=_("regions"))
 
@@ -27,6 +28,9 @@ class MarketPerson(models.Model,LinkHelper):
 
     @property
     def title(self):
+        if not self.titlee is None and not self.titlee=="":
+            return self.titlee
+
         return f'{self.person_account.title}'
 
 
