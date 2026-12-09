@@ -769,7 +769,15 @@ class Category(models.Model,LinkHelper,ImageHelper):
     thumbnail_origin = models.ImageField(_("تصویر کوچک"), upload_to=IMAGE_FOLDER+'category/thumbnail/',null=True, blank=True, height_field=None, width_field=None, max_length=None)
     products=models.ManyToManyField("product",blank=True, verbose_name=_("products"))
     header_origin = models.ImageField(_("تصویر سربرگ"), upload_to=IMAGE_FOLDER+'category/header/',null=True, blank=True, height_field=None, width_field=None, max_length=None)
-    
+
+    def delete(self):
+        if self.parent is not None:
+            for p in self.products.all():
+                self.parent.products.add(p.id)
+            for c in self.category_set.all():
+                c.parent_id=self.parent.id
+                c.save()
+        super(Category,self).delete()
     def get_link(self):
             return f"""
                     <a href="{self.get_absolute_url()}" class="ml-2 "> {self.title} </a>
