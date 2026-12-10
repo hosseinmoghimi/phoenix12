@@ -599,22 +599,7 @@ def export_to_excel(request,*args, **kwargs):
     report_work_book.work_book.save(response)
     report_work_book.work_book.close()
     return response
-    
-     
-class AdminView(View):
-    def get(self,request,*args,**kwargs):
-        context=getContext(request=request)
-        suppliers=SupplierRepo(request=request).list(*args,**kwargs)
-        suppliers_s=json.dumps(SupplierSerializer(suppliers,many=True).data)
-        context['suppliers']=suppliers
-        context['suppliers_s']=suppliers_s
-        context['LAYOUT_PARENT']=LAYOUT_PARENT
-        
-        context['SUPPLIERS_ACTIVE_LINK']=True
-        if request.user.has_perm(APP_NAME+".add_supplier"):
-            context.update(AddSupplierContext(request=request))
-        return render(request,TEMPLATE_ROOT+"admin.html",context) 
-
+   
      
 class SuppliersView(View):
     def get(self,request,*args,**kwargs):
