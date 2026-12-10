@@ -52,6 +52,11 @@
                   <a :href="package.get_absolute_url"
                     ><span v-text="package.title"></span
                   ></a>
+                  <div>
+                    <span :class="'badge badge-'+package.status_color">
+                      <span v-text="package.status"></span>
+                    </span>
+                  </div>
                 </td>
 
                 

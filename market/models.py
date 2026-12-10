@@ -150,15 +150,27 @@ class ShopPackage(models.Model,LinkHelper,DateTimeHelper):
         message="پکیج با موفقیت اضافه شد."
         return (result,message,shop_package)
 
-
+ 
 class Package(CorePage,LinkHelper):
+    invoice=models.ForeignKey("accounting.invoice", verbose_name=_("invoice"), on_delete=models.CASCADE)
     code=models.CharField(_("code"),blank=True,null=True, max_length=200)
     colour=models.CharField(_("color"),blank=True,null=True, max_length=50)
     weight=models.FloatField(_("weight"),blank=True,null=True,default=0)
     volume=models.CharField(_("volume"),blank=True,null=True, max_length=50)
     dimensions=models.CharField(_("dimensions"),blank=True,null=True, max_length=50)
-    
- 
+    status=models.CharField(_("status"),choices=PackageStatusEnum.choices,default=PackageStatusEnum.NEW, max_length=50)
+    @property
+    def status_color(self):
+        if self.status==PackageStatusEnum.DELIVERED:
+            return 'success'
+        
+        if self.status==PackageStatusEnum.SHIPPING:
+            return 'info'
+        
+        if self.status==PackageStatusEnum.NEW:
+            return 'danger'
+        
+        return 'muted'
     class Meta:
         verbose_name = _("Package")
         verbose_name_plural = _("Packages")

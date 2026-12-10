@@ -84,11 +84,16 @@ class ShopPackageRepo():
 class PackageRepo(Repo):
     def __init__(self,request,*args, **kwargs):
         super(PackageRepo,self).__init__(request=request,app_name=APP_NAME,*args, **kwargs)
+        self.objects=Package.objects.filter(id=0)
         if self.me is not None:
-            if request.user.has_perm(APP_NAME+".view_shoppackage"):
+            if request.user.has_perm(APP_NAME+".view_package"):
                 self.objects=Package.objects
-        else:
-            self.objects=Package.objects.filter(id=0)
+            else:
+                me_supplier=SupplierRepo(request=request).me
+                if me_supplier is not None:
+                    self.objects=Package.objects.filter(invoice__bestankar__id=me_supplier.person_account.id)
+           
+       
      
     def list(self,*args, **kwargs):
         objects=self.objects
@@ -100,7 +105,9 @@ class PackageRepo(Repo):
             objects=objects.filter(parent_id=parent_id)  
         if "supplier_id" in kwargs:
             supplier_id=kwargs["supplier_id"]
-            objects=objects.filter(supplier_id=supplier_id)
+            supplier=Supplier.objects.filter(pk=supplier_id).first()
+            if supplier is not None:
+                objects=self.objects.filter(invoice__bestankar__id=supplier.person_account.id)
         if "product_id" in kwargs:
             product_id=kwargs["product_id"]
             objects=objects.filter(product_id=product_id)
@@ -676,7 +683,6 @@ class CartItemRepo():
 
             invoice=Invoice(**invoice_data)
             invoice.save()
-
             log_data={}
             from log.repo import LogRepo
             log_data['person_id']=PersonRepo(request=self.request).me.id
@@ -711,6 +717,12 @@ class CartItemRepo():
         result=SUCCEED
         links=''
         for invoice in invoices:
+             
+            package=Package()
+            package.title='بسته شماره یک برای '+invoice.title
+            package.invoice=invoice
+            package.save()
+
             links+=f""" <br><a target="_blank" href="{invoice.get_print_url()}">{invoice.title}</a> """
         message=f"""{len(invoices)} فاکتور برای شما با موفقیت ایجاد شد"""+links
         return result,message,invoices

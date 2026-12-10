@@ -645,13 +645,17 @@ class SupplierView(View):
         # menus_s=json.dumps(MenuSerializer(menus,many=True).data)
         # context['menus_s']=menus_s
 
+
+        packages=PackageRepo(request=request).list(supplier_id=supplier.id)
+        packages_s=json.dumps(PackageSerializer(packages,many=True).data)
+        context['packages']=packages
+        context['packages_s']=packages_s 
+
         
         shops=ShopRepo(request=request).list(supplier_id=supplier.id)
         shops_s=json.dumps(ShopSerializer(shops,many=True).data)
         context['shops']=shops
         context['shops_s']=shops_s
-
-
 
         
         shop_packages=ShopPackageRepo(request=request).list(supplier_id=supplier.id)
@@ -663,7 +667,6 @@ class SupplierView(View):
          
 
         return render(request,TEMPLATE_ROOT+"supplier.html",context) 
-
 
         
 class SupplierAdminView(View):
@@ -778,30 +781,6 @@ class ShipperView(View):
         return render(request,TEMPLATE_ROOT+"shipper.html",context) 
     
     
-class CustomerView(View):
-    def get(self,request,*args, **kwargs):
-        context=getContext(request=request)
-        customer =CustomerRepo(request=request).customer(*args, **kwargs)
-        context['customer']=customer
-        if customer is None:
-            msg={}
-            msg['title']='خطا'
-            msg['body']='خریداری پیدا نشد.'
-            mv=MessageView(**msg)
-            return mv.get(request=request)   
-        customer_s=json.dumps(CustomerSerializer(customer,many=False).data)
-        context['customer_s']=customer_s     
-        cart_items=CartItemRepo(request=request).list(customer_id=customer.id)
-        cart_items_s=json.dumps(CartItemSerializer(cart_items,many=True).data)
-        context['cart_items']=cart_items     
-        context['cart_items_s']=cart_items_s     
-
-
- 
- 
-        return render(request,TEMPLATE_ROOT+"customer.html",context) 
-     
-
 class CustomerGroupView(View):
     def get(self,request,*args, **kwargs):
         context=getContext(request=request)
@@ -839,6 +818,30 @@ class CustomersView(View):
   
         return render(request,TEMPLATE_ROOT+"customers.html",context) 
 
+
+class CustomerView(View):
+    def get(self,request,*args, **kwargs):
+        context=getContext(request=request)
+        customer =CustomerRepo(request=request).customer(*args, **kwargs)
+        context['customer']=customer
+        if customer is None:
+            msg={}
+            msg['title']='خطا'
+            msg['body']='خریداری پیدا نشد.'
+            mv=MessageView(**msg)
+            return mv.get(request=request)   
+        customer_s=json.dumps(CustomerSerializer(customer,many=False).data)
+        context['customer_s']=customer_s     
+        cart_items=CartItemRepo(request=request).list(customer_id=customer.id)
+        cart_items_s=json.dumps(CartItemSerializer(cart_items,many=True).data)
+        context['cart_items']=cart_items     
+        context['cart_items_s']=cart_items_s     
+
+
+ 
+ 
+        return render(request,TEMPLATE_ROOT+"customer.html",context) 
+     
 
 class CartView(View):
     def get(self,request,*args, **kwargs):
@@ -905,6 +908,11 @@ class PackageView(View):
     def get(self,request,*args, **kwargs):
         context=getContext(request=request)
         package =PackageRepo(request=request).package(*args, **kwargs)
+        if package is None:
+            mv=MessageView()
+            mv.title='خطا'
+            mv.body='بسته مورد نظر پیدا نشد.'
+            return mv.get(request=request)
         context[WIDE_LAYOUT]=False
         context['package']=package
         from core.views import PageContext
