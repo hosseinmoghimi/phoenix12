@@ -81,6 +81,7 @@
       فروشگاه های طرف قرارداد این حمل کننده
     </h6>
     {% for supplier in shipper.suppliers.all %}
+    <hr>
     <div class="media mb-2">
 <img src="{{supplier.person_account.person.image}}" alt="" width="48">
 <div class="media-body">
@@ -90,7 +91,6 @@
   </a>
 </div>
     </div>
-    <hr>
     {% endfor %}
   </div>
 </div>

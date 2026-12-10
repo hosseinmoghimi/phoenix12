@@ -643,10 +643,10 @@ class SupplierView(View):
         supplier_s=json.dumps(SupplierSerializer(supplier,many=False).data)
         context['supplier']=supplier
         context['supplier_s']=supplier_s
-
-        me_supplier=context['me_supplier']
-        if me_supplier is not None and me_supplier.id==supplier.id:
-            context['is_me_supplier']=True
+        if 'me_supplier' in kwargs:
+            me_supplier=context['me_supplier']
+            if me_supplier is not None and me_supplier.id==supplier.id:
+                context['is_me_supplier']=True
 
         
         context['person_account']=supplier.person_account
@@ -699,9 +699,10 @@ class SupplierAdminView(View):
         context['account']=supplier.person_account
 
 
-        me_supplier=context['me_supplier']
-        if me_supplier is not None and me_supplier.id==supplier.id:
-            context['is_me_supplier']=True
+        if 'me_supplier' in kwargs:
+            me_supplier=context['me_supplier']
+            if me_supplier is not None and me_supplier.id==supplier.id:
+                context['is_me_supplier']=True
 
         # menus =supplier.menu_set.all()
         # context['menus']=menus
