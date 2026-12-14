@@ -1,29 +1,34 @@
 {% extends "paj/layout.html" %} {% block content %}
 
 <div class="basics-outer p-0">
-  <div class="basics justify-content-start flex-nowrap overflow-auto p-2">
+    <div class="basics justify-content-start flex-nowrap overflow-auto p-2">
+    {% for product in home_products %}
+      
     <div class="text-center">
       <a
-        href="https://ibolak.com/link/redirect/dr386"
+        href="{{product.get_market_absolute_url}}"
         title=""
         target="_self"
         class="basic story-circle mb-1 flex-shrink-0 flex-grow-0"
         data-toggle="modal"
         data-type="video/mp4"
         data-src="https://ibolak.com/storage/video/2026/12/01M9MY6QQPF56J32NVKHFN8QMV.MP4"
-        data-url="https://ibolak.com/link/redirect/dr386"
+        data-url="{{product.get_market_absolute_url}}"
         data-target="#storyModal"
       >
         <img
           class="mb-0"
-          src="https://ibolak.com/storage/image/2026/12/optimized/01M9MMC22GHC5M0EYDNSVV3MGW.webp"
+          src="{{product.thumbnail}}"
         />
       </a>
-      <span class="fw-bold" style="font-size: 0.85rem;!important;"
-        >هدبند روسی خزدار</span
+      <span class="fw-bold" 
+        >
+            {{product.title}}
+        </span
       >
     </div>
-  </div>
+    {% endfor %}
+</div>
 </div>
 
 <div class="row g-2 mt-2">

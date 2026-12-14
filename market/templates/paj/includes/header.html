@@ -12,10 +12,11 @@
             </a>
             <div class="search-container me-4">
               <form
-                method="get"
-                action="https://ibolak.com/products"
+                method="POST"
+                action="{% url 'core:search' %}"
                 class="search-wrapper"
               >
+              {% csrf_token %}
                 <span class="search-wrapper-icon">
                   <img
                     src="https://ibolak.com/assets/icons/search.svg"
@@ -23,7 +24,7 @@
                   />
                 </span>
                 <input
-                  name="search_key"
+                  name="search_for"
                   autocomplete="off"
                   maxlength="100"
                   type="text"

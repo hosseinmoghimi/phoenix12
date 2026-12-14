@@ -46,7 +46,8 @@ def getContext(request,*args, **kwargs):
         
     LAYOUT_PARENT=param_repo.parameter(name="LAYOUT_PARENT",default='market/layout.html').value
     TEMPLATE_ROOT=param_repo.parameter(name="TEMPLATE_ROOT",default='market/').value
-    
+    context['TEMPLATE_ROOT']=TEMPLATE_ROOT
+    context['LAYOUT_PARENT']=LAYOUT_PARENT
     param_repo=ParameterRepo(request=request,app_name=APP_NAME)
     pic_repo=PictureRepo(request=request,app_name=APP_NAME)
     market_site_title=param_repo.parameter(name="عنوان سایت فروشگاه",default="فونیکس")
@@ -227,7 +228,7 @@ class IndexView(View):
         suppliers_s=json.dumps(SupplierSerializer(suppliers,many=True).data)
         context['suppliers_s']=suppliers_s
 
-
+        context['home_products']=products
         return render(request,TEMPLATE_ROOT+"index.html",context) 
  
 
@@ -259,8 +260,8 @@ class HomeView(View):
         context['products']=products
         products_s=json.dumps(ProductWithPriceSerializer(products,many=True).data)
         context['products_s']=products_s
-
-
+        TEMPLATE_ROOT=context['TEMPLATE_ROOT']
+        leolog(TEMPLATE_ROOT=TEMPLATE_ROOT)
         return render(request,TEMPLATE_ROOT+"home.html",context) 
     
 
