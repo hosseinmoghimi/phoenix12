@@ -251,214 +251,33 @@
 
 <div class="banners my-1" style="background-color: #ffffffff">
   <div class="row">
-    <div class="col-3 col-md-3 col-lg-3 my-2">
+    
+    {% for category in categories %}
+      <div class="col-3 col-md-3 col-lg-3 my-2">
       <div class="banner">
         <a
-          href="https://ibolak.com/link/redirect/dmq5e"
-          title=""
+          href="{{category.get_market_absolute_url}}"
+          title="{{category.title}}"
           target="_self"
         >
           <picture>
             <!-- Source for desktop devices -->
             <source
               media="(min-width: 1024px)"
-              srcset="
-                https://ibolak.com/storage/image/2025/9/1758002776-4kaNvsMY2dmEzFaA.webp
-              "
+              srcset="{{category.thumbnail}}"
             />
 
             <!-- Source for mobile devices -->
             <img
               style="width: 100%"
-              src="https://ibolak.com/storage/image/2025/9/1758002776-4kaNvsMY2dmEzFaA.webp"
+              src="{{category.thumbnail}}"
               alt="زنانه"
             />
           </picture>
         </a>
       </div>
     </div>
-    <div class="col-3 col-md-3 col-lg-3 my-2">
-      <div class="banner">
-        <a
-          href="https://ibolak.com/link/redirect/bnx9d"
-          title=""
-          target="_self"
-        >
-          <picture>
-            <!-- Source for desktop devices -->
-            <source
-              media="(min-width: 1024px)"
-              srcset="
-                https://ibolak.com/storage/image/2026/9/01M2MWJ1NMVNMF9K798BPPEJ5R.webp
-              "
-            />
-
-            <!-- Source for mobile devices -->
-            <img
-              style="width: 100%"
-              src="https://ibolak.com/storage/image/2026/9/01M2MWJ1NMVNMF9K798BPPEJ5R.webp"
-              alt="مردانه"
-            />
-          </picture>
-        </a>
-      </div>
-    </div>
-    <div class="col-3 col-md-3 col-lg-3 my-2">
-      <div class="banner">
-        <a
-          href="https://ibolak.com/link/redirect/bp52d"
-          title=""
-          target="_self"
-        >
-          <picture>
-            <!-- Source for desktop devices -->
-            <source
-              media="(min-width: 1024px)"
-              srcset="
-                https://ibolak.com/storage/image/2026/9/01M2MWJ1NQJWY2S03JWWC8921Y.webp
-              "
-            />
-
-            <!-- Source for mobile devices -->
-            <img
-              style="width: 100%"
-              src="https://ibolak.com/storage/image/2026/9/01M2MWJ1NQJWY2S03JWWC8921Y.webp"
-              alt="شال و روسری"
-            />
-          </picture>
-        </a>
-      </div>
-    </div>
-    <div class="col-3 col-md-3 col-lg-3 my-2">
-      <div class="banner">
-        <a
-          href="https://ibolak.com/link/redirect/eq3kb"
-          title=""
-          target="_self"
-        >
-          <picture>
-            <!-- Source for desktop devices -->
-            <source
-              media="(min-width: 1024px)"
-              srcset="
-                https://ibolak.com/storage/image/2025/9/1758002776-FkHOUQjhnszBdjhp.webp
-              "
-            />
-
-            <!-- Source for mobile devices -->
-            <img
-              style="width: 100%"
-              src="https://ibolak.com/storage/image/2025/9/1758002776-FkHOUQjhnszBdjhp.webp"
-              alt="حراجی"
-            />
-          </picture>
-        </a>
-      </div>
-    </div>
-    <div class="col-3 col-md-3 col-lg-3 my-2">
-      <div class="banner">
-        <a
-          href="https://ibolak.com/link/redirect/e2r7b"
-          title=""
-          target="_self"
-        >
-          <picture>
-            <!-- Source for desktop devices -->
-            <source
-              media="(min-width: 1024px)"
-              srcset="
-                https://ibolak.com/storage/image/2026/2/01KJ4WCKSCHCMFEPM86ZRF4FGJ.webp
-              "
-            />
-
-            <!-- Source for mobile devices -->
-            <img
-              style="width: 100%"
-              src="https://ibolak.com/storage/image/2026/2/01KJ4WCKSCHCMFEPM86ZRF4FGJ.webp"
-              alt="کت‌ها"
-            />
-          </picture>
-        </a>
-      </div>
-    </div>
-    <div class="col-3 col-md-3 col-lg-3 my-2">
-      <div class="banner">
-        <a
-          href="https://ibolak.com/link/redirect/ew6gb"
-          title=""
-          target="_self"
-        >
-          <picture>
-            <!-- Source for desktop devices -->
-            <source
-              media="(min-width: 1024px)"
-              srcset="
-                https://ibolak.com/storage/image/2026/2/01KJ4WCKJSS7K2JJQ61HCTY004.webp
-              "
-            />
-
-            <!-- Source for mobile devices -->
-            <img
-              style="width: 100%"
-              src="https://ibolak.com/storage/image/2026/2/01KJ4WCKJSS7K2JJQ61HCTY004.webp"
-              alt="کیف"
-            />
-          </picture>
-        </a>
-      </div>
-    </div>
-    <div class="col-3 col-md-3 col-lg-3 my-2">
-      <div class="banner">
-        <a
-          href="https://ibolak.com/link/redirect/b1lwe"
-          title=""
-          target="_blank"
-        >
-          <picture>
-            <!-- Source for desktop devices -->
-            <source
-              media="(min-width: 1024px)"
-              srcset="
-                https://ibolak.com/storage/image/2025/9/1758002776-yGyaSCOaYjzLr1Vi.webp
-              "
-            />
-
-            <!-- Source for mobile devices -->
-            <img
-              style="width: 100%"
-              src="https://ibolak.com/storage/image/2025/9/1758002776-yGyaSCOaYjzLr1Vi.webp"
-              alt="پلیور"
-            />
-          </picture>
-        </a>
-      </div>
-    </div>
-    <div class="col-3 col-md-3 col-lg-3 my-2">
-      <div class="banner">
-        <a
-          href="https://ibolak.com/shop/categories/dvqge/jeans"
-          title=""
-          target="_self"
-        >
-          <picture>
-            <!-- Source for desktop devices -->
-            <source
-              media="(min-width: 1024px)"
-              srcset="
-                https://ibolak.com/storage/image/2026/2/01KJ4WCKZ08AKWCQA2E11SQ66K.webp
-              "
-            />
-
-            <!-- Source for mobile devices -->
-            <img
-              style="width: 100%"
-              src="https://ibolak.com/storage/image/2026/2/01KJ4WCKZ08AKWCQA2E11SQ66K.webp"
-              alt="دسته بندی جین"
-            />
-          </picture>
-        </a>
-      </div>
-    </div>
+    {% endfor %}
   </div>
 </div>
 

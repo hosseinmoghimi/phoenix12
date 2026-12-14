@@ -15,8 +15,10 @@
         {% endblock content %}
      
     </main>
-
+{% if modal %}
 {% include "paj/includes/modals.html" %}
+  
+{% endif %}
 {% include "paj/includes/footer.html" %}
     <div class="mobile-tabs">
       <a href="/" title="رفتن به صفحه اصلی" target="_self" class="active">
@@ -1184,9 +1186,7 @@
         </div>
       </div>
     </div>
-
-{% include "paj/includes/modals.html" %}
-
+ 
 {% include "paj/includes/modals2.html" %}
 {% include "paj/includes/script.html" %}
 
