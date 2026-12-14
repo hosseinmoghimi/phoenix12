@@ -1,0 +1,237 @@
+{% load static %}
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0,maximum-scale=1.0, user-scalable=no"
+  />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="csrf-token" content="ZckVtNkiTRXYMhU9AvCVXp2okfesZZS2961Hx3A6" />
+
+  <title>فروشگاه اینترنتی پوشاک بانوان</title>
+  <meta
+    name="description"
+    content="خرید لباس زنانه و مردانه | شلوار جین زنانه، خرید مانتو، لباس راحتی زنانه، شلوار مام فیت و مام استایل، دورس زنانه، هودی زنانه، بافت زنانه"
+  />
+
+  {% if farsi_font_name %}
+  <link
+    href="{{STATIC_URL}}leo/css/font-farsi-{{farsi_font_name}}.css"
+    rel="stylesheet"
+  />
+  {% else %}
+  <link href="{% static 'leo/css/font-farsi.css' %}" rel="stylesheet" />
+  {% endif %}
+
+  <link href="{% static 'leo/css/style.css' %}" rel="stylesheet" />
+  <meta name="csrf_token" content="{{ csrf_token }}" />
+
+  <meta name="theme-color" content="#181676" />
+  <meta name="application-name" content="آی‌بولک" />
+  <meta name="apple-mobile-web-app-title" content="آی‌بولک" />
+  <meta name="generator" content="avocado" />
+  <meta
+    property="og:title"
+    content="فروشگاه اینترنتی پوشاک بانوان و آقایان | آی‌بولک"
+  />
+  <meta
+    property="og:image"
+    content="https://ibolak.com/storage/image/2024/6/1718807353-TCMlDRbPFbA1CHFG.svg"
+  />
+  <meta
+    property="og:description"
+    content="خرید لباس زنانه و مردانه | شلوار جین زنانه، خرید مانتو، لباس راحتی زنانه، شلوار مام فیت و مام استایل، دورس زنانه، هودی زنانه، بافت زنانه"
+  />
+  <meta
+    property="og:site_name"
+    content="فروشگاه اینترنتی پوشاک بانوان و آقایان | آی‌بولک"
+  />
+  <meta property="og:locale" content="fa_IR" />
+  <meta property="og:country-name" content="Iran" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ibolak.com" />
+  <meta
+    name="twitter:title"
+    content="فروشگاه اینترنتی پوشاک بانوان و آقایان | آی‌بولک"
+  />
+  <meta
+    name="twitter:description"
+    content="خرید لباس زنانه و مردانه | شلوار جین زنانه، خرید مانتو، لباس راحتی زنانه، شلوار مام فیت و مام استایل، دورس زنانه، هودی زنانه، بافت زنانه"
+  />
+  <meta name="twitter:url" content="https://ibolak.com" />
+  <meta name="twitter:card" content="summary" />
+  <link
+    rel="apple-touch-icon"
+    href="https://ibolak.com/storage/image/2024/6/optimized/1718807146-KwE2ZaFXjN8RC0p9.webp"
+  />
+  <link rel="canonical" href="https://ibolak.com" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "http://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "آی‌بولک",
+          "logo": "https://ibolak.com/storage/image/2024/6/1718807353-TCMlDRbPFbA1CHFG.svg",
+          "foundingDate": "2016",
+          "founders": [{ "@type": "Person", "name": "IBolak" }],
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "گرگان، بلوار ناهارخوران، بالاتر از عدالت ۵۶، نرسیده به میدان گلشهر، فروشگاه آی‌بولک",
+            "addressCountry": "IR",
+            "addressLocality": "Tehran,Iran"
+          },
+          "description": "خرید لباس زنانه و مردانه | شلوار جین زنانه، خرید مانتو، لباس راحتی زنانه، شلوار مام فیت و مام استایل، دورس زنانه، هودی زنانه، بافت زنانه",
+          "url": "https://ibolak.com",
+          "sameAs": [
+            "https://www.instagram.com/ibolak",
+            "https://www.pinterest.com/ibolakshop",
+            "https://www.t.me/ibolak",
+            "https://www.bale.com/ble.ir/join/HN5dcnXqdp"
+          ],
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "Customer service",
+            "telephone": "01732534106-9"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "url": "https://ibolak.com",
+          "name": "آی‌بولک",
+          "sameAs": [
+            "https://www.instagram.com/ibolak",
+            "https://www.pinterest.com/ibolakshop",
+            "https://www.t.me/ibolak",
+            "https://www.bale.com/ble.ir/join/HN5dcnXqdp"
+          ],
+          "copyrightHolder": {
+            "@type": "Corporation",
+            "@id": "https://ibolak.com#corporation",
+            "name": "آی‌بولک",
+            "alternateName": "فروشگاه اینترنتی پوشاک بانوان و آقایان | آی‌بولک",
+            "legalName": "",
+            "url": "https://ibolak.com",
+            "email": "info@ibolak.com",
+            "founders": [{ "@type": "Person", "name": "IBolak" }],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "Customer service",
+              "telephone": "01732534106-9"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "گرگان، بلوار ناهارخوران، بالاتر از عدالت ۵۶، نرسیده به میدان گلشهر، فروشگاه آی‌بولک",
+              "addressCountry": "IR",
+              "addressLocality": "Tehran,Iran",
+              "postalCode": "4916713124"
+            }
+          },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://ibolak.com/products/search?=search_key={search_term_string}"
+            },
+            "query-input": "required name=search_term_string"
+          },
+          "creator": {
+            "@type": "Corporation",
+            "@id": "https://ibolak.com#corporation",
+            "name": "آی‌بولک",
+            "alternateName": "فروشگاه اینترنتی پوشاک بانوان و آقایان | آی‌بولک",
+            "legalName": "",
+            "url": "https://ibolak.com",
+            "email": "info@ibolak.com",
+            "founders": [{ "@type": "Person", "name": "IBolak" }],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "Customer service",
+              "telephone": "01732534106-9"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "گرگان، بلوار ناهارخوران، بالاتر از عدالت ۵۶، نرسیده به میدان گلشهر، فروشگاه آی‌بولک",
+              "addressCountry": "IR",
+              "addressLocality": "Tehran,Iran",
+              "postalCode": "4916713124"
+            }
+          }
+        }
+      ]
+    }
+  </script>
+
+  <link
+    rel="icon"
+    href="https://ibolak.com/storage/image/2024/6/thumbnail/1718807146-KwE2ZaFXjN8RC0p9.webp"
+    type="image/png"
+  />
+  <link
+    rel="stylesheet"
+    href="https://ibolak.com/assets/css/style.css?v=1796651267"
+  />
+  <link
+    rel="stylesheet"
+    href="https://ibolak.com/assets/css/toastr.min.css?v=1796651267"
+  />
+  <!-- Google Tag Manager -->
+  <script>
+    (function (w, d, s, l, i) {
+      w[l] = w[l] || [];
+      w[l].push({
+        "gtm.start": new Date().getTime(),
+        event: "gtm.js",
+      });
+      var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s),
+        dl = l != "dataLayer" ? "&l=" + l : "";
+      j.async = true;
+      j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+      f.parentNode.insertBefore(j, f);
+    })(window, document, "script", "dataLayer", "GTM-NNQPHJHT");
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <script>
+    window.NAJVA = {};
+    var s = document.createElement("script");
+    s.src = "https://van.najva.com/static/js/main-script.js";
+    s.defer = !0;
+    s.id = "najva-mini-script";
+    s.setAttribute("data-najva-id", "be1ea704-b56b-4d7e-b449-136fd8943fa0");
+    document.head.appendChild(s);
+  </script>
+
+  <script>
+    !(function (t, e, n) {
+      ((t.yektanetAnalyticsObject = n),
+        (t[n] =
+          t[n] ||
+          function () {
+            t[n].q.push(arguments);
+          }),
+        (t[n].q = t[n].q || []));
+      var a = new Date(),
+        r =
+          a.getFullYear().toString() +
+          "0" +
+          a.getMonth() +
+          "0" +
+          a.getDate() +
+          "0" +
+          a.getHours(),
+        c = e.getElementsByTagName("script")[0],
+        s = e.createElement("script");
+      s.id = "ua-script-3Qco2nZ0";
+      s.dataset.analyticsobject = n;
+      s.async = 1;
+      s.type = "text/javascript";
+      ((s.src =
+        "https://cdn.yektanet.com/rg_woebegone/scripts_v3/3Qco2nZ0/rg.complete.js?v=" +
+        r),
+        c.parentNode.insertBefore(s, c));
+    })(window, document, "yektanet");
+  </script>
+</head>

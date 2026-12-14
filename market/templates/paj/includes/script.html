@@ -1,0 +1,354 @@
+ 
+    <script
+      type="text/javascript"
+      src="https://ibolak.com/assets/js/jquery.min.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="https://ibolak.com/assets/js/bootstrap.min.js"
+      defer
+    ></script>
+    <script>
+      $(function () {
+        const landingBanners = [
+          {
+            id: 1127,
+            file_id: 267398,
+            url: "https:\/\/ibolak.com\/link\/redirect\/dmwx8",
+            title: "yaldajabeshans1405",
+            image:
+              "https:\/\/ibolak.com\/storage\/image\/2026\/12\/01M9FS7ZNY1AMJZP5KDJY3M6PA.webp",
+          },
+        ];
+        const showEachBannerOnlyOnce = 2 === 1;
+
+        const SEEN_STORAGE_KEY_PREFIX = "landing-banners-seen_";
+        const LEGACY_STORAGE_KEY_PREFIX = "landing-banner-";
+
+        const $bannerModal = $("#landing-banner-modal");
+        const $bannerImage = $bannerModal.find("#landing-banner-img");
+        const $bannerLink = $bannerModal.find("#landing-banner-link");
+
+        const getStorageItem = (key) => {
+          try {
+            return localStorage.getItem(key);
+          } catch (error) {
+            return null;
+          }
+        };
+
+        const seenBannerKey = (id) => SEEN_STORAGE_KEY_PREFIX + id;
+
+        const hasSeenBanner = (banner) => {
+          const id = String(banner.id);
+
+          return Boolean(
+            getStorageItem(seenBannerKey(id)) ||
+            getStorageItem(LEGACY_STORAGE_KEY_PREFIX + String(banner.file_id)),
+          );
+        };
+
+        const markBannerAsSeen = (banner) => {
+          try {
+            localStorage.setItem(seenBannerKey(String(banner.id)), "true");
+          } catch (error) {}
+        };
+
+        let selectedBanner;
+
+        if (showEachBannerOnlyOnce) {
+          selectedBanner = landingBanners.find(
+            (landingBanner) => !hasSeenBanner(landingBanner),
+          );
+
+          if (!selectedBanner) {
+            $bannerModal.remove();
+            return;
+          }
+
+          markBannerAsSeen(selectedBanner);
+        } else {
+          selectedBanner =
+            landingBanners[Math.floor(Math.random() * landingBanners.length)];
+        }
+
+        $bannerImage
+          .attr("src", selectedBanner.image)
+          .attr("alt", selectedBanner.title || "");
+
+        if (selectedBanner.url) {
+          $bannerLink.attr("href", selectedBanner.url);
+        } else {
+          $bannerLink.removeAttr("href");
+        }
+
+        $bannerModal.modal("show");
+      });
+    </script>
+    <script>
+      $(function () {
+        let $items = $(".top-banner-rotator .top-banner-item");
+        let index = 0;
+        let interval = 7000;
+
+        setInterval(function () {
+          $items.eq(index).removeClass("active");
+          index = (index + 1) % $items.length;
+          $items.eq(index).addClass("active");
+        }, interval);
+      });
+    </script>
+    <script
+      type="text/javascript"
+      src="/assets/js/nouislider.min.js?v=1796651267"
+      defer
+    ></script>
+    <script
+      type="text/javascript"
+      src="/assets/js/swiper-bundle.min.js?v=1796651267"
+      defer
+    ></script>
+    <script
+      type="text/javascript"
+      src="/assets/js/lottie-player.min.js?v=1796651267"
+      defer
+    ></script>
+    <script
+      type="text/javascript"
+      src="/assets/js/main.js?v=1796651267"
+      defer
+    ></script>
+    <script
+      type="text/javascript"
+      src="/assets/js/toastr.min.js?v=1796651267"
+      defer
+    ></script>
+    <script>
+      let priceUnit = "تومان";
+      let typingTimer; // Timer identifier
+      const doneTypingInterval = 500; // Time in milliseconds, adjust as needed
+
+      $(function () {
+        $("[data-search-input]").on("keyup", function () {
+          clearTimeout(typingTimer);
+          let $input = $(this);
+          let url = $input.data("url");
+          if ($input.val().length == 0) {
+            $(".search-autocomplete").hide();
+          } else {
+            $(".search-autocomplete").show();
+          }
+          if ($input.val().length >= 2) {
+            typingTimer = setTimeout(function () {
+              sendSearchRequest(url, $input.val());
+            }, doneTypingInterval);
+          }
+        });
+      });
+      let toast = function (title, msg, type, options) {
+        if (typeof toastr === "undefined") {
+          return;
+        }
+
+        const defaults = {
+          closeButton: false,
+          progressBar: false,
+          positionClass: "toast-bottom-left",
+          onclick: null,
+          timeOut: 0,
+          rtl: true,
+          extendedTimeOut: 0,
+          closeOnHover: false,
+          tapToDismiss: true,
+          escapeHtml: false,
+        };
+
+        toastr.options = { ...defaults, ...(options || {}) };
+
+        toastr[type](msg, title);
+      };
+      function renderCategories(categories) {
+        let categories_struct = "";
+        var categoryTag = $(".autocomplete-categories").find(
+          ".autocomplete-tags",
+        );
+        if (categories.length > 0) {
+          $(categories).each(function (key, category) {
+            categories_struct += `
+                <a href="${category.url}" title="" target="_self">
+                    <span>${category.title}</span>
+                    <img src="https://ibolak.com/assets/icons/arrow-left-simple.svg" alt="" />
+                </a>`;
+          });
+          categoryTag.html(categories_struct);
+        } else {
+          categoryTag.html(`<span>موردی یافت نشد!</span>`);
+        }
+      }
+      function renderProducts(products) {
+        let products_struct = "";
+        var productTag = $(".autocomplete-products");
+        if (products.length > 0) {
+          $(products).each(function (key, product) {
+            let mainCategory = product.mainCategory;
+            let priceColumn = "";
+            if (product.discounted_price != null) {
+              const discount_percent =
+                product.discount_percent != null ? product.discount_percent : 0;
+              priceColumn = `
+                        <div class="d-flex flex-column align-items-end gap-1">
+                            <div class="product-old-price-row d-flex align-items-center justify-content-end gap-2 flex-wrap">
+                                <p class="product-before-discount mb-0 text-muted text-small persian-number">${numberFormat(product.original_price)} ${priceUnit}</p>
+                                <span class="product-discount-small persian-number m-0">${discount_percent} ٪</span>
+                            </div>
+                            <strong class="text-primary persian-number">${numberFormat(product.final_price)} ${priceUnit}</strong>
+                        </div>`;
+            } else {
+              priceColumn = `<strong class="text-primary persian-number">${numberFormat(product.final_price)} ${priceUnit}</strong>`;
+            }
+            products_struct += `
+                <a href="${product.share_url}" title="" target="_self" class="autocomplete-product">
+                    <div class="autocomplete-product-image">
+                        <img src="${product.image_urls ? product.image_urls.url : null}" alt="" />
+                    </div>
+                    <div class="autocomplete-product-body">
+                        <p class="fw-bold">${product.title}</p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="text-muted text-small">${mainCategory ? mainCategory.title : ""}</span>
+                            ${priceColumn}
+                        </div>
+                    </div>
+                </a>`;
+          });
+          productTag.html(`<strong>محصولات</strong>` + products_struct);
+        } else if (products.suggestions) {
+          let suggestions = products.suggestions["highlighted"];
+          var text = `<strong>محصولات</strong><br><span>موردی یافت نشد!</span>`;
+          if (suggestions) {
+            text = "آیا منظورتان " + suggestions + " بود؟";
+          }
+          productTag.html(text);
+        } else {
+          productTag.html(
+            `<strong>محصولات</strong><br><span>موردی یافت نشد!</span>`,
+          );
+        }
+      }
+      function renderArticles(articles) {
+        let articles_struct = "";
+        var articleTag = $(".autocomplete-articles");
+        if (articles.length > 0) {
+          $(articles).each(function (key, article) {
+            let mainCategory = article.mainCategory[0];
+            articles_struct += `
+                        <a href="${article.url}" title="" target="_self"
+                            class="autocomplete-product autocomplete-article">
+                            <div class="autocomplete-product-image">
+                                <img src="${article.image ? article.image.url : null}" alt="" />
+                            </div>
+                            <div class="autocomplete-product-body">
+                                <p class="fw-bold">${article.title}</p>
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <span class="text-muted text-small">${mainCategory ? mainCategory.title : ""}</span>
+                                    <strong class="text-muted">${article.published_at}</strong>
+                                </div>
+                            </div>
+                        </a>`;
+          });
+          articleTag.html(`<strong>مقالات</strong>` + articles_struct);
+        } else {
+          articleTag.html(
+            `<strong>مقالات</strong><br><span>موردی یافت نشد!</span>`,
+          );
+        }
+      }
+      function sendSearchRequest(url, query) {
+        $.ajax({
+          url: url,
+          method: "GET",
+          data: {
+            search_key: query,
+            includes: "category,article",
+          },
+          success: function (response) {
+            let data = response.data;
+            renderProducts(data.products);
+            renderArticles(data.articles);
+            renderCategories(data.categories);
+          },
+          error: function (xhr, status, error) {
+            var errors = JSON.parse(xhr.responseText);
+            if (errors.message) {
+              var e = errors.errors;
+            } else {
+              var e = errors.meta.status.messages;
+            }
+            for (message in e) {
+              console.log(e[message]);
+            }
+          },
+        });
+      }
+
+      function numberFormat(number) {
+        var locale = "fa";
+        var options = { minimumFractionDigits: 0, maximumFractionDigits: 2 };
+        var formatter = new Intl.NumberFormat(locale, options);
+        return formatter.format(number);
+      }
+      function ShowGeneralModalExternal(tag, title, url) {
+        let element = $(tag);
+        element.find(".modal-body").html("در حال پردازش...");
+        element.find("#generalModalLabel").text(title);
+        element.modal("show");
+
+        element.find(".modal-body").load(url, "", function () {});
+      }
+      $(".product-like").on("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        $(this).closest(".col-lg-4").addClass("fadeInOutLoading");
+        let type = $(this).data("type");
+        let id = $(this).data("id");
+        handleBookmark(this, id, type);
+      });
+      let handleBookmark = function (
+        element,
+        itemId,
+        itemType,
+        method = "attach",
+      ) {
+        let url = "https://ibolak.com/bookmark/:model_id/sync";
+        url = url.replace(":model_id", itemId);
+        $.ajax({
+          url: url,
+          type: "POST",
+          context: this,
+          data: {
+            _token: $('meta[name="csrf-token"]').attr("content"),
+            model_type: itemType,
+          },
+          success: function (response, textStatus, jqXHR) {
+            let data = response.data;
+            const message = response.meta.status.messages[0];
+            toast("", message, "success", {
+              timeOut: 10000,
+              progressBar: true,
+              positionClass: "toast-bottom-right",
+            });
+            if (data.state === "delete") {
+              $(element).closest(".col-lg-4").remove();
+            }
+          },
+          error: function (xhr, status, error) {
+            const data = JSON.parse(xhr.responseText);
+            const message = data.meta.status.messages[0];
+            toast("", message, "error", {
+              timeOut: 10000,
+              progressBar: true,
+              positionClass: "toast-bottom-right",
+            });
+          },
+        });
+      };
+    </script>
