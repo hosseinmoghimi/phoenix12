@@ -816,8 +816,8 @@ class CustomersView(View):
         context['customers_s']=customers_s
         if request.user.has_perm(APP_NAME+'.add_customer'):
             context.update(AddCustomerContext(request=request))
-  
-        return render(request,TEMPLATE_ROOT+"customers.html",context) 
+        TEMPLATE_ROOT1="market/"
+        return render(request,TEMPLATE_ROOT1+"customers.html",context) 
 
 
 class CustomerView(View):
@@ -839,9 +839,9 @@ class CustomerView(View):
         context['cart_items_s']=cart_items_s     
 
 
+        TEMPLATE_ROOT1="market/"
  
- 
-        return render(request,TEMPLATE_ROOT+"customer.html",context) 
+        return render(request,TEMPLATE_ROOT1+"customer.html",context) 
      
 
 class CartView(View):

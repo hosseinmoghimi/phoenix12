@@ -234,21 +234,27 @@
           </div>
 
           <div class="d-flex align-items-center">
-            <a
-              href="https://ibolak.com/panel/dashboard"
-              title=""
-              target="_self"
-              class="btn btn-primary btn-with-icon fs-7 mx-2 ps-4"
-            >
-              <img
-                src="https://ibolak.com/assets/icons/user.svg"
-                alt="User icon"
-              />
-              <span> ورود / ثبت نام </span>
-            </a>
+            {% if me_customer %}
 
             <a
-              href="https://ibolak.com/basket"
+              href="{{me_customer.get_absolute_url}}"
+              title=""
+              target="_self"
+              class="btn btn-outline-secondary btn-with-icon fs-7 mx-2"
+            >
+              <img
+              class="rounded-circle"
+                src="{{me_customer.person_account.person.image}}"
+                width="25"
+                alt="Basket icon"
+              />
+              <span>
+                {{me_customer.person_account.person.full_name}}
+              </span> 
+            </a>
+
+              <a
+              href="{% url 'market:cart' customer_id=me_customer.id %}"
               title=""
               target="_self"
               class="btn btn-outline-secondary btn-with-icon fs-7"
@@ -260,6 +266,22 @@
               <span>سبد خرید</span>
               <span class="btn-badge bg-light" id="basket-count-badge">0</span>
             </a>
+            {% else %}
+            <a
+              href="{% url 'authentication:login' %}"
+              title=""
+              target="_self"
+              class="btn btn-primary btn-with-icon fs-7 mx-2 ps-4"
+            >
+              <img
+                src="https://ibolak.com/assets/icons/user.svg"
+                alt="User icon"
+              />
+              <span> ورود / ثبت نام </span>
+            </a>
+
+            {% endif %}
+            
           </div>
         </div>
         <nav class="header-nav">
