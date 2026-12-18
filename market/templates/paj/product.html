@@ -1,4 +1,6 @@
-{% extends "paj/layout.html" %} {% block breadcrumb %}
+{% extends "paj/layout.html" %} 
+{% load static %}
+{% block breadcrumb %}
 <div id="breadcrumbs">
   <div>{{product.category_set.last.get_market_breadcrumb_link|safe}}</div>
   <div class="d-flex align-items-center container mb-4 gap-3 py-3">
@@ -1838,27 +1840,27 @@
 </script>
 <script
   type="text/javascript"
-  src="/assets/js/nouislider.min.js?v=1796651267"
+  src="{% static 'paj/assets/js/nouislider.min.js' %}"
   defer
 ></script>
 <script
   type="text/javascript"
-  src="/assets/js/swiper-bundle.min.js?v=1796651267"
+  src="{% static 'paj/assets/js/swiper-bundle.min.js' %}"
   defer
 ></script>
 <script
   type="text/javascript"
-  src="/assets/js/lottie-player.min.js?v=1796651267"
+  src="{% static 'paj/assets/js/lottie-player.min.js' %}"
   defer
 ></script>
 <script
   type="text/javascript"
-  src="/assets/js/main.js?v=1796651267"
+  src="{% static 'paj/assets/js/main.js' %}"
   defer
 ></script>
 <script
   type="text/javascript"
-  src="/assets/js/toastr.min.js?v=1796651267"
+  src="{% static 'paj/assets/js/toastr.min.js' %}"
   defer
 ></script>
 <script>
