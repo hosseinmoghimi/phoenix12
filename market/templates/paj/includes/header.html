@@ -183,50 +183,20 @@
                 <div class="autocomplete-categories">
                   <strong>دسته‌بندی‌ها</strong>
                   <div class="autocomplete-tags">
-                    <a
-                      href="https://ibolak.com/shop/categories/jbqkb/%D9%84%D8%A8%D8%A7%D8%B3-%D8%B2%D9%86%D8%A7%D9%86%D9%87"
+                   
+                    {% for root_category in root_categories %}
+                       <a
+                      href="{{root_category.get_market_absolute_url}}"
                       title=""
                       target="_self"
                     >
-                      <span>زنانه</span>
+                      <span>{{root_category.title}}</span>
                       <img
                         src="https://ibolak.com/assets/icons/arrow-left-simple.svg"
                         alt=""
                       />
                     </a>
-                    <a
-                      href="https://ibolak.com/shop/categories/ker1b/man"
-                      title=""
-                      target="_self"
-                    >
-                      <span>مردانه</span>
-                      <img
-                        src="https://ibolak.com/assets/icons/arrow-left-simple.svg"
-                        alt=""
-                      />
-                    </a>
-                    <a
-                      href="https://ibolak.com/shop/categories/pdv6b/kids"
-                      title=""
-                      target="_self"
-                    >
-                      <span>بچگانه</span>
-                      <img
-                        src="https://ibolak.com/assets/icons/arrow-left-simple.svg"
-                        alt=""
-                      />
-                    </a>
-                    <a
-                      href="https://ibolak.com/shop/categories/dxnpb/others"
-                      title=""
-                      target="_self"
-                    >
-                      <span>سایر محصولات</span>
-                      <img
-                        src="https://ibolak.com/assets/icons/arrow-left-simple.svg"
-                        alt=""
-                      />
-                    </a>
+                    {% endfor %}
                   </div>
                 </div>
               </div>
@@ -300,9 +270,10 @@
               <div class="megamenu">
                 <div class="megamenu-col megamenu-col--roots">
                   <ul class="megamenu-roots">
+                    {% for root_category in root_categories %}
                     <li>
                       <a
-                        href="https://ibolak.com/link/redirect/ey2zb"
+                        href="{{root_category.get_market_absolute_url}}"
                         title=""
                         target="_self"
                         class="dots-vertical py-2"
@@ -311,65 +282,11 @@
                         <span class="dots-vertical-dots"></span>
                         <span class="dots-vertical-dots"></span>
 
-                        زنانه
+                        {{root_category.title}}
                       </a>
                     </li>
-                    <li>
-                      <a
-                        href="https://ibolak.com/link/redirect/dz3ke"
-                        title=""
-                        target="_self"
-                        class="dots-vertical py-2"
-                      >
-                        <span class="dots-vertical-dots"></span>
-                        <span class="dots-vertical-dots"></span>
-                        <span class="dots-vertical-dots"></span>
-
-                        مردانه
-                      </a>
-                    </li>
-                    <li>
-                      <a
-                        href="https://ibolak.com/link/redirect/d4v8d"
-                        title=""
-                        target="_self"
-                        class="dots-vertical py-2"
-                      >
-                        <span class="dots-vertical-dots"></span>
-                        <span class="dots-vertical-dots"></span>
-                        <span class="dots-vertical-dots"></span>
-
-                        بچگانه
-                      </a>
-                    </li>
-                    <li>
-                      <a
-                        href="https://ibolak.com/link/redirect/d1p2d"
-                        title=""
-                        target="_self"
-                        class="dots-vertical py-2"
-                      >
-                        <span class="dots-vertical-dots"></span>
-                        <span class="dots-vertical-dots"></span>
-                        <span class="dots-vertical-dots"></span>
-
-                        شلوار جین
-                      </a>
-                    </li>
-                    <li>
-                      <a
-                        href="https://ibolak.com/link/redirect/e8844"
-                        title=""
-                        target="_self"
-                        class="dots-vertical py-2"
-                      >
-                        <span class="dots-vertical-dots"></span>
-                        <span class="dots-vertical-dots"></span>
-                        <span class="dots-vertical-dots"></span>
-
-                        کیف
-                      </a>
-                    </li>
+                       
+                     {% endfor %}
                     <li>
                       <a
                         href="https://ibolak.com/link/redirect/err3e"
