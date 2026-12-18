@@ -190,25 +190,38 @@
       <div>
         <ul class="mobile-categories">
           {% for root_category in root_categories %}
-            
+
           <li class="has-children" data-collapsible>
             <div class="mobile-category-header" data-collapsible-header>
               <a
                 title="زنانه"
                 target="_self"
-              
                 href="{{root_category.get_market_absolute_url}}"
-                >
-                {{root_category.title}}
-                </a
               >
-              
+                {{root_category.title}}
+              </a>
+              <img
+                src="https://ibolak.com/assets/icons/arrow-left-simple.svg"
+                alt="Arrow left icon"
+              />
             </div>
-            
+
+            <ul data-collapsible-body="" style="display: none">
+              {% for categ in root_category.category_set.all %}
+              <li>
+                <a
+                  href="{{categ.get_market_absolute_url}}"
+                  title=""
+                  target="_self"
+                >
+                  {{categ.title}}
+                </a>
+              </li>
+              {% endfor %}
+            </ul>
           </li>
           {% endfor %}
-           
-         
+
           <li>
             <a
               href="https://ibolak.com/link/redirect/e3rge"
@@ -423,12 +436,8 @@
       <strong>دسته‌بندی‌ها</strong>
       <div class="autocomplete-tags">
         {% for root_category in root_categories %}
-          
-        <a
-          href="{{root_category.get_absolute_url}}"
-          title=""
-          target="_self"
-        >
+
+        <a href="{{root_category.get_absolute_url}}" title="" target="_self">
           <span>{{root_category.title}}</span>
           <img
             src="https://ibolak.com/assets/icons/arrow-left-simple.svg"
@@ -436,7 +445,6 @@
           />
         </a>
         {% endfor %}
- 
       </div>
     </div>
   </div>
