@@ -5,6 +5,12 @@ class AddShopToMenuForm(forms.Form):
     title=forms.CharField(max_length=100, required=True)
     supplier_id=forms.IntegerField(required=True)
 
+class AddProductGroupForm(forms.Form):
+    name=forms.CharField(max_length=100, required=True)
+    product_ids=forms.CharField(max_length=1000, required=False)
+    priority=forms.IntegerField(required=False)
+    for_home=forms.BooleanField(required=False)
+
     
 class AddShopForm(forms.Form): 
     unit_name=forms.CharField(max_length=100, required=True)

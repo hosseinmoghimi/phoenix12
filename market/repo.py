@@ -1,4 +1,4 @@
-from .models import SupplierGroup
+from .models import SupplierGroup,ProductGroup
 from .models import Shop,ShopPackage,Supplier,Customer,CartItem,Shipper,CustomerGroup,Ship,Package
 
 from .apps import APP_NAME
@@ -16,6 +16,78 @@ from authentication.repo import PersonRepo
 from accounting.repo import PersonCategoryEnum
 from .constants import EXCEL_SHOPS_DATA_START_ROW
 from core.repo import Repo
+
+
+class ProductGroupRepo():
+    def __init__(self,request,*args, **kwargs):
+        self.request=request
+        self.me=None
+        self.objects=ProductGroup.objects
+    def list(self,*args, **kwargs):
+        objects=self.objects
+        if "search_for" in kwargs:
+            search_for=kwargs["search_for"]
+
+            objects=objects.filter(title__contains=search_for) 
+        if "for_home" in kwargs:
+            objects=objects.filter(for_home=kwargs["for_home"])
+        return objects.all()
+     
+    def product_group(self,*args, **kwargs):
+        if "product_group_id" in kwargs and kwargs["product_group_id"] is not None:
+            return self.objects.filter(pk=kwargs['product_group_id']).first()
+        if "pk" in kwargs and kwargs["pk"] is not None:
+            return self.objects.filter(pk=kwargs['pk']).first() 
+        if "id" in kwargs and kwargs["id"] is not None:
+            return self.objects.filter(pk=kwargs['id']).first() 
+        if "code" in kwargs and kwargs["code"] is not None:
+            return self.objects.filter(code=kwargs['code']).first()
+             
+        if "account_code" in kwargs and kwargs["account_code"] is not None:
+            a= self.objects.filter(code=kwargs['account_code']).first() 
+            if a is not None:
+                return a
+            else:
+                try:
+                    a= self.objects.filter(pure_code=filter_number(kwargs['account_code'])).first() 
+                    if a is not None:
+                        return a
+                except:
+                    pass
+     
+ 
+    def add_product_group(self,*args,**kwargs):
+        result,message,product_group=FAILED,"",None
+        if not self.request.user.has_perm(APP_NAME+".add_product_group") :
+            message="دسترسی غیر مجاز"
+            return result,message,product_group
+        
+
+        product_group=ProductGroup() 
+        if 'name' in kwargs and kwargs['name'] is not None and kwargs['name']>0:
+            name=kwargs["name"]
+            product_group.name=name
+            if len(ProductGroup.objects.filter(name=name))>0:
+                message='قبلا گروهی با همین عنوان ایجاد شده است.'
+                return result,message,None
+         
+        (result,message,product_group)=product_group.save() 
+
+
+        if 'for_home' in kwargs:
+            product_group.for_home=kwargs["for_home"]
+
+        if 'priority' in kwargs:
+            product_group.priority=kwargs["priority"]
+
+        if 'product_ids' in kwargs:
+            product_ids=kwargs["product_ids"]
+            for product_id in product_ids:
+                product_group.products.add(product_id)
+
+        return result,message,product_group
+
+
 
 class ShopPackageRepo():
     def __init__(self,request,*args, **kwargs):

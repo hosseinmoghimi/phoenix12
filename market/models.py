@@ -1,11 +1,11 @@
 from django.db import models
-from utility.models import _,LinkHelper,DateTimeHelper
+from utility.models import _,LinkHelper,DateTimeHelper,ImageHelper
 from accounting.models import UnitNameEnum,CorePage,FAILED,SUCCEED,FinancialEvent
 from .apps import APP_NAME
 from utility.enums import ColorEnum
 from .enums import *
 
-
+IMAGE_FOLDER=APP_NAME+"/images/"
 
 class MarketPerson(models.Model,LinkHelper):
     titlee=models.CharField(_("title"),null=True,blank=True, max_length=50)
@@ -63,6 +63,7 @@ class Customer(MarketPerson):
 
 
 class Supplier(MarketPerson):
+    category=models.CharField(_("category"), max_length=50)
     grade=models.CharField(_("grade"),choices=SupplierGradeEnum.choices,default=SupplierGradeEnum.NEW, max_length=50)
     class_name="supplier"
     class Meta:
@@ -251,6 +252,24 @@ class CartItem(models.Model,DateTimeHelper):
         sum=self.shop.unit_price*self.quantity
         return sum
 
+
+class ProductGroup(models.Model,LinkHelper,ImageHelper):
+    thumbnail_origin=models.ImageField(_("thumbnail"), upload_to=IMAGE_FOLDER+"productgroup/", height_field=None, width_field=None, max_length=None,null=True,blank=True)
+    name=models.CharField(_("title"), max_length=50)
+    bg_color=models.CharField(_("bg_color"),default="#fff", max_length=30)
+    products=models.ManyToManyField("accounting.product",blank=True, verbose_name=_("products"))
+    for_home=models.BooleanField(_("for_home"),default=False)
+    priority=models.IntegerField(_("priority"),default=100)
+    app_name=APP_NAME
+    class_name="productgroup"
+
+    class Meta:
+        verbose_name = _("ProductGroup")
+        verbose_name_plural = _("ProductGroup")
+
+    def __str__(self):
+        return self.name
+ 
 
 class CustomerGroup(models.Model,LinkHelper):
     name=models.CharField(_("name"), max_length=50)

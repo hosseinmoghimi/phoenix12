@@ -1,11 +1,14 @@
 from core.serializers import serializers
 from utility.serializers import RegionSerializer
-from .models import ShopPackage,Shop,Supplier,Customer,CartItem,Shipper,CustomerGroup,Ship,Package
+from .models import ProductGroup,ShopPackage,Shop,Supplier,Customer,CartItem,Shipper,CustomerGroup,Ship,Package
 from accounting.serializers import InvoiceSerializer,Category,Product,AccountBriefSerializer,PersonSerializer,PersonAccountSerializer,AccountSerializer
 
 
-
-
+class ProductGroupSerializer(serializers.ModelSerializer):
+    class Meta:
+        model=ProductGroup
+        fields=['id','name','thumbnail','for_home','priority', 'get_absolute_url', 'get_edit_url','get_delete_url']
+ 
 
 class CustomerGroupSerializer(serializers.ModelSerializer):
     class Meta:
@@ -23,13 +26,13 @@ class ProductWithPriceSerializer(serializers.ModelSerializer):
     class Meta:
         model=Product
         fields=['id', 'available','discount_percentage','title','unit_name','unit_price','unit_price_','barcode','thumbnail','get_market_absolute_url',  'get_edit_url','get_delete_url']
+
  
 class CategorySerializer(serializers.ModelSerializer):
     class Meta:
         model=Category
         fields=['id', 'title','thumbnail','get_market_absolute_url' , 'get_edit_url','get_delete_url']
 
- 
 
 class SupplierSerializer(serializers.ModelSerializer):
     person_account=PersonAccountSerializer()
@@ -81,11 +84,13 @@ class CartItemSerializer(serializers.ModelSerializer):
         model=CartItem
         fields=['id','row', 'shop','quantity','customer','persian_date_added']
 
+
 class PackageSerializer(serializers.ModelSerializer):
     invoice=InvoiceSerializer()
     class Meta:
         model = Package
         fields = ['id','code','status','status_color','invoice','title','weight','colour','dimensions','volume','get_absolute_url','get_edit_url','get_delete_url']
+
 
 class ShipSerializer(serializers.ModelSerializer):
     shipper=ShipperSerializer()

@@ -2,8 +2,8 @@ from django.shortcuts import render,redirect
 from utility.constants import INDEX_FOR_ALL_CHOICES
 from phoenix.server_settings import DEBUG,ADMIN_URL,MEDIA_URL,SITE_URL,STATIC_URL
 from accounting.views import ProductRepo,PersonAccountRepo,AddPersonAccountContext,PersonAccountSerializer,FinancialEventContext
-from .serializers import CartItemSerializer,ShopPackageSerializer,ProductSerializer,SupplierSerializer,ShopSerializer,CategorySerializer,ShipSerializer,PackageSerializer
-from .repo import CartItemRepo,ShopPackageRepo,SupplierRepo,ShopRepo,CustomerRepo,ShipperRepo,ShipRepo,PackageRepo
+from .serializers import ProductGroupSerializer,CartItemSerializer,ShopPackageSerializer,ProductSerializer,SupplierSerializer,ShopSerializer,CategorySerializer,ShipSerializer,PackageSerializer
+from .repo import ProductGroupRepo,CartItemRepo,ShopPackageRepo,SupplierRepo,ShopRepo,CustomerRepo,ShipperRepo,ShipRepo,PackageRepo
 from .forms import *
 from .apps import APP_NAME
 from accounting.views import InvoiceLineItemContext,ProductSpecificationSerializer,PageContext
@@ -214,6 +214,9 @@ class IndexView(View):
         context['products']=products
         products_s=json.dumps(ProductWithPriceSerializer(products,many=True).data)
         context['products_s']=products_s
+
+        product_groups=ProductGroupRepo(request=request).list(for_home=True,*args,**kwargs)
+        context['product_groups']=product_groups
 
 
         categories=CategoryRepo(request=request).list(for_home=True)
@@ -614,7 +617,9 @@ class SuppliersView(View):
         context['SUPPLIERS_ACTIVE_LINK']=True
         if request.user.has_perm(APP_NAME+".add_supplier"):
             context.update(AddSupplierContext(request=request))
-        return render(request,TEMPLATE_ROOT+"suppliers.html",context) 
+            
+        TEMPLATE_ROOT1='market/'
+        return render(request,TEMPLATE_ROOT1+"suppliers.html",context) 
 
      
 class SupplierView(View):
@@ -665,9 +670,9 @@ class SupplierView(View):
         context['shop_packages_s']=shop_packages_s
         if len(shops)>0:
             context['expand_shops']=True
-         
+        TEMPLATE_ROOT1='market/'
 
-        return render(request,TEMPLATE_ROOT+"supplier.html",context) 
+        return render(request,TEMPLATE_ROOT1+"supplier.html",context) 
 
         
 class SupplierAdminView(View):
@@ -720,7 +725,8 @@ class SupplierAdminView(View):
             context['groups']=CustomerGroupRepo(request=request).list()
             context['regions']=RegionRepo(request=request).list()
 
-        return render(request,TEMPLATE_ROOT+"supplier-admin.html",context) 
+        TEMPLATE_ROOT1='market/'
+        return render(request,TEMPLATE_ROOT1+"supplier-admin.html",context) 
 
     
 class ShopPackagesView(View):
@@ -931,3 +937,44 @@ class PackagesView(View):
         context['packages_s']=packages_s
         return render(request,TEMPLATE_ROOT+"packages.html",context) 
 
+   
+class ProductGroupsView(View):
+    def get(self,request,*args,**kwargs):
+        context=getContext(request=request)
+        product_groups=ProductGroupRepo(request=request).list(*args,**kwargs)
+        product_groups_s=json.dumps(ProductGroupSerializer(product_groups,many=True).data)
+        context['product_groups']=product_groups
+        context['product_groups_s']=product_groups_s
+        context['LAYOUT_PARENT']=LAYOUT_PARENT
+         
+        if request.user.has_perm(APP_NAME+".add_product_group"):
+            context['add_product_group_form']=AddProductGroupForm()
+            
+        TEMPLATE_ROOT1='paj/'
+        return render(request,TEMPLATE_ROOT1+"product-groups.html",context) 
+
+     
+class ProductGroupView(View):
+    def get(self,request,*args,**kwargs):
+        context=getContext(request=request)
+        product_group=ProductGroupRepo(request=request).product_group(force=True,*args,**kwargs)
+        if product_group is None:
+            mv=MessageView()
+            mv.title="خطا"
+            mv.body="گروه مورد نظر وجود ندارد."
+            return mv.get(request=request)
+        product_group_s=json.dumps(ProductGroupSerializer(product_group,many=False).data)
+        context['product_group']=product_group
+        context['product_group_s']=product_group_s
+         
+        
+        products=product_group.products.all()
+        products_s=json.dumps(ProductSerializer(products,many=True).data)
+        context['products']=products
+        context['products_s']=products_s
+  
+        TEMPLATE_ROOT1='paj/'
+
+        return render(request,TEMPLATE_ROOT1+"product-group.html",context) 
+
+        

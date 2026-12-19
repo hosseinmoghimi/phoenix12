@@ -10,6 +10,10 @@ urlpatterns = [
     path('links/',login_required(views.LinksView.as_view()),name="links"),
     path('settings/',login_required(views.IndexView.as_view()),name="settings"),
     path('search/',(views.SearchView.as_view()),name="search"),
+
+    path('product-groups/',login_required(views.ProductGroupsView.as_view()),name="product_groups"),
+    path('product-group/<int:pk>/',login_required(views.ProductGroupView.as_view()),name="productgroup"),
+
     path('shops/',login_required(views.ShopsView.as_view()),name="shops"),
     path('products/',login_required(views.ProductsView.as_view()),name="products"),
     path('export-shops-to-excel/',login_required(views.ExportShopsToExcelView.as_view()),name="export_shops_to_excel"),
