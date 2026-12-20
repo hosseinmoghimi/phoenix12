@@ -276,7 +276,8 @@
 
 <div class="mobile-search mobile-only">
   <div class="mobile-search-header">
-    <form method="get" action="https://ibolak.com/products" class="w-100">
+    <form method="post" action="{% url 'market:search' %}" class="w-100">
+      {% csrf_token %}
       <div class="mobile-search-input">
         <button class="mobile-search-button">
           <img
@@ -285,13 +286,14 @@
           />
         </button>
         <input
-          name="search_key"
+          name="search_for"
           autocomplete="off"
           maxlength="100"
           data-url="https://ibolak.com/products/search"
           data-search-input
           type="text"
-          placeholder="جستجو در آی‌بولک"
+
+          placeholder="جستجو در دیکو ..."
         />
       </div>
     </form>

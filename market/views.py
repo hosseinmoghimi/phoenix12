@@ -61,6 +61,11 @@ def getContext(request,*args, **kwargs):
     root_categories=CategoryRepo(request=request).list(for_home=True)
     context['root_categories']=root_categories  
 
+    sub_categories=[]
+    for root_category in root_categories:
+        cats=root_category.category_set.all()
+        sub_categories.append(cats)
+    context['sub_categories']=sub_categories 
 
     me_supplier=SupplierRepo(request=request).me
     me_customer=CustomerRepo(request=request).me
@@ -226,6 +231,8 @@ class IndexView(View):
 
 
 
+
+
         suppliers=SupplierRepo(request=request).list(for_home=True)
         context['suppliers']=suppliers
         suppliers_s=json.dumps(SupplierSerializer(suppliers,many=True).data)
@@ -357,8 +364,9 @@ class SearchView(View):
         context['log']=log
         context['result']=result
         if WAS_FOUND:
-               context['WAS_FOUND']=WAS_FOUND
-        return render(request, TEMPLATE_ROOT+"search.html",context)
+            context['WAS_FOUND']=WAS_FOUND
+        TEMPLATE_ROOT1='market/'
+        return render(request, TEMPLATE_ROOT1+"search.html",context)
 
 
 class ProductsView(View):
