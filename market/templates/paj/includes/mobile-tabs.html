@@ -1,5 +1,5 @@
 <div class="mobile-tabs">
-  <a href="/" title="رفتن به صفحه اصلی" target="_self" class="active">
+  <a href="{% url 'market:home' %}" title="رفتن به صفحه اصلی" target="_self" class="active">
     <svg
       width="24"
       height="24"
@@ -23,6 +23,12 @@
     target="_self"
     data-bs-target="#categoriesModal"
     data-bs-toggle="modal"
+
+
+    
+    data-toggle="modal"
+    data-target="#categoriesModal"
+
   >
     <svg
       width="24"
@@ -177,7 +183,10 @@
             target="_self"
             class="mobile-modal-close"
             data-bs-dismiss="modal"
-          >
+            data-dismiss="modal"
+ 
+          
+            >
             <img
               src="https://ibolak.com/assets/icons/close.svg"
               alt="Close Icon"
@@ -194,7 +203,7 @@
           <li class="has-children" data-collapsible>
             <div class="mobile-category-header" data-collapsible-header>
               <a
-                title="زنانه"
+                title="{{root_category.title}}"
                 target="_self"
                 href="{{root_category.get_market_absolute_url}}"
               >
