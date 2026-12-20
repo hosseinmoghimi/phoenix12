@@ -241,40 +241,7 @@ class IndexView(View):
         context['home_products']=products
         return render(request,TEMPLATE_ROOT+"index.html",context) 
  
-
-class HomeView(View):
-    def get(self,request,*args, **kwargs):
-        context=getContext(request=request)
-        context[WIDE_LAYOUT]=True
-        
-        context['NO_FILTER']=True
-        
-        products=ProductRepo(request=request).list(for_home=True)
-        for product in products:
-            primary_shop=ShopRepo(request=request).primary_shop(product)
-            if primary_shop is None:
-                product.available=False
-            else:
-                pass
-                product.available=True
-                product.unit_name=primary_shop.unit_name
-                product.unit_price=primary_shop.unit_price*(100-primary_shop.discount_percentage)/100
-           
-        categories=CategoryRepo(request=request).list(for_home=True)
-        context['categories']=categories  
-
-
-        categories_s=json.dumps(CategorySerializer(categories,many=True).data)
-        context['categories_s']=categories_s
-           
-        context['products']=products
-        products_s=json.dumps(ProductWithPriceSerializer(products,many=True).data)
-        context['products_s']=products_s
-        TEMPLATE_ROOT=context['TEMPLATE_ROOT']
-        leolog(TEMPLATE_ROOT=TEMPLATE_ROOT)
-        return render(request,TEMPLATE_ROOT+"home.html",context) 
-    
-
+ 
 class LinksView(View):
     def get(self,request,*args, **kwargs):
         context=getContext(request=request) 
