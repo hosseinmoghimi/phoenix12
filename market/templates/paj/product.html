@@ -414,7 +414,18 @@
       <div class="col pe-4">
         <div class="d-flex justify-content-between align-items-center">
           <div>
-            <h1 class="fs-3">{{product.title}}</h1>
+            <h1 class="fs-3">{{product.title}}
+              {% if perms.accounting.change_product %}
+                <a target="_blank" title="حسابداری" class="mx-2" href="{{product.get_absolute_url}}">
+                  <i class="fa fa-edit text-info"></i>
+                  <!-- <span class="text-info">
+                    حسابداری
+                  </span> -->
+                </a>
+              {% endif %}
+
+
+            </h1>
             <p class="text-muted">کد محصول : <strong>1016825</strong></p>
           </div>
           <div class="d-flex align-items-center gap-2">
@@ -923,22 +934,27 @@
 
         <div class="comments-list">
           <div data-comments-list>
+            {% for comment in comments %}
+              
             <div class="comment-wrapper">
               <div class="comment">
                 <div class="comment-avatar">
                   <img
-                    src="https://www.gravatar.com/avatar/496600833c4c595f0acf65b737cf8f34/?s=200&amp;d=identicon"
-                    alt="سیده زهرا توکلی"
+                    src="{{comment.person.image}}"
+                    alt="{{comment.person.full_name}}"
                   />
                 </div>
                 <div class="comment-body-wrapper">
                   <div class="comment-body">
                     <div class="d-flex align-items-center gap-3">
-                      <strong class="fw-medium fs-4">سیده زهرا توکلی</strong>
-                      <span class="text-muted fs-6">2 ماه پیش</span>
+                      <strong class="fw-medium fs-4">{{comment.person.full_name}}</strong>
+                      <span class="text-muted fs-6">
+                        {% load to_persian_date %}
+                        {{comment.datetime_added|to_persian_datetime|safe}}
+                      </span>
                     </div>
-                    <p class="mt-3">چری رو موجود کنین لطفا</p>
-                    <div class="replies">
+                    <p class="mt-3">{{comment.comment}}</p>
+                    <!-- <div class="replies">
                       <div
                         class="comment-reply bg-yellow-light mt-2 mb-0 rounded p-3"
                       >
@@ -949,49 +965,20 @@
                           قرار گیرد.
                         </p>
                       </div>
-                    </div>
+                    </div> -->
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="comment-wrapper">
-              <div class="comment">
-                <div class="comment-avatar">
-                  <img
-                    src="https://www.gravatar.com/avatar/e2b059fc2558c60b665fd9d105f84e82/?s=200&amp;d=identicon"
-                    alt="شیوا معصومی"
-                  />
-                </div>
-                <div class="comment-body-wrapper">
-                  <div class="comment-body">
-                    <div class="d-flex align-items-center gap-3">
-                      <strong class="fw-medium fs-4">شیوا معصومی</strong>
-                      <span class="text-muted fs-6">4 هفته پیش</span>
-                    </div>
-                    <p class="mt-3">
-                      امکانش هست قد دورس ها رو یه مقدار بلند بگیرین🥺من چری رو
-                      میخواستم قد رو میبینم منصرف میشم ..خیلی خوشگلن 🥰
-                    </p>
-                    <div class="replies">
-                      <div
-                        class="comment-reply bg-yellow-light mt-2 mb-0 rounded p-3"
-                      >
-                        <p class="m-0">
-                          سلام وقت بخیر پیشنهاد شما مورد بررسی قرار میگیرد سپاس
-                          از همراهی شما 🌹
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            </div> 
+            {% endfor %}
           </div>
         </div>
       </section>
     </div>
   </div>
 
+{% if related_products %}
+  
   <section class="products-section my-4" style="background-color: #ffffffff">
     <div
       class="products-section-header d-flex align-items-center justify-content-between"
@@ -1004,9 +991,11 @@
     </div>
     <div class="swiper-wrapper-outer products-section-body pt-3" data-carousel>
       <div class="swiper-wrapper">
+        {% for related_product in related_products %}
+          
         <div class="swiper-slide col-3">
           <a
-            href="https://ibolak.com/shop/products/7zg2z/%D9%BE%D9%84%DB%8C%D9%88%D8%B1-%D8%A8%D8%A7%D9%81%D8%AA-%D8%B2%D9%86%D8%A7%D9%86%D9%87-%DB%8C%D9%82%D9%87-%D8%AF%DA%A9%D9%85%D9%87-%D8%A2%DB%8C-%D8%A8%D9%88%D9%84%DA%A9"
+            href="{{related_product.get_market_absolute_url}}"
             target="_self"
             class="product"
           >
@@ -1033,20 +1022,20 @@
                 </span>
               </div>
               <img
-                src=" https://ibolak.com/storage/image/2026/12/optimized/01M9SZR9TQETTWSMEWS1PNY649.webp"
+                src="{{related_product.thumbnail}}"
                 alt="Product title"
               />
               <div class="product-image-gallery">
                 <div class="product-image-gallery-item">
                   <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9SZRA21BAT15X6JRA5R10SH.webp"
-                    alt="پلیور بافت زنانه یقه دکمه | آی بولک"
+                    src="{{related_product.thumbnail}}"
+                    alt="{{related_product.title}}"
                   />
                 </div>
                 <div class="product-image-gallery-item">
                   <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9SZRA5TN03SQS2TTSF6F26V.webp"
-                    alt="پلیور بافت زنانه یقه دکمه | آی بولک"
+                    src="{{related_product.thumbnail}}"
+                    alt="{{related_product.title}}"
                   />
                 </div>
               </div>
@@ -1054,7 +1043,9 @@
             <div class="product-body d-flex justify-content-between">
               <div class="product-body-right">
                 <strong class="product-title"
-                  >پلیور بافت زنانه یقه دکمه | آی بولک</strong
+                  >
+                  {{related_product.title}}
+                  </strong
                 >
               </div>
               <div class="product-body-left">
@@ -1066,734 +1057,8 @@
               </div>
             </div>
           </a>
-        </div>
-        <div class="swiper-slide col-3">
-          <a
-            href="https://ibolak.com/shop/products/5k5l5/%D8%A8%D9%84%D9%88%D8%B2-%D8%AF%D9%88%D8%B1%D8%B3-%D8%B2%D9%86%D8%A7%D9%86%D9%87-new-%D8%A2%DB%8C-%D8%A8%D9%88%D9%84%DA%A9"
-            target="_self"
-            class="product"
-          >
-            <div class="product-image">
-              <div class="product-image-meta">
-                <span class="product-like" data-type="30" data-id="5k5l5">
-                  <svg
-                    width="25"
-                    height="24"
-                    viewBox="0 0 25 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                      d="M15.8743 4C19.0493 4 21.1783 6.98 21.1783 9.755C21.1783 15.388 12.3393 20 12.1783 20C12.0173 20 3.17834 15.388 3.17834 9.755C3.17834 6.98 5.30734 4 8.48234 4C10.2973 4 11.4893 4.905 12.1783 5.711C12.8673 4.905 14.0593 4 15.8743 4Z"
-                      stroke="#323232"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </span>
-              </div>
-              <img
-                src=" https://ibolak.com/storage/image/2026/12/optimized/01M9SZ70W1AH4SYEHJECM765V8.webp"
-                alt="Product title"
-              />
-              <div class="product-image-gallery">
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9SZ70XE47V0D9CSZ18XM7ZG.webp"
-                    alt="بلوز دورس زنانه New | آی بولک"
-                  />
-                </div>
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9SZ70YQ1BM1JQF5FPJREDBM.webp"
-                    alt="بلوز دورس زنانه New | آی بولک"
-                  />
-                </div>
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9SZ70W926ATMT06EJPG7K8F.webp"
-                    alt="بلوز دورس زنانه New | آی بولک"
-                  />
-                </div>
-              </div>
-            </div>
-            <div class="product-body d-flex justify-content-between">
-              <div class="product-body-right">
-                <strong class="product-title"
-                  >بلوز دورس زنانه New | آی بولک</strong
-                >
-              </div>
-              <div class="product-body-left">
-                <strong class="text-primary persian-number"> 3,639,000 </strong>
-                <span class="text-muted">تومان</span>
-                <div class="product-discount horizontal persian-number">
-                  100 ٪
-                </div>
-              </div>
-            </div>
-          </a>
-        </div>
-        <div class="swiper-slide col-3">
-          <a
-            href="https://ibolak.com/shop/products/w65jk/%DA%A9%D8%A7%D8%B1%D8%AF%DB%8C%DA%AF%D9%86-%D8%A8%D8%A7%D9%81%D8%AA-%D8%B2%D9%86%D8%A7%D9%86%D9%87-%D8%AC%D9%84%D9%88-%D8%AF%DA%A9%D9%85%D9%87-%D8%A2%DB%8C-%D8%A8%D9%88%D9%84%DA%A9"
-            target="_self"
-            class="product"
-          >
-            <div class="product-image">
-              <div class="product-image-meta">
-                <span class="product-like" data-type="30" data-id="w65jk">
-                  <svg
-                    width="25"
-                    height="24"
-                    viewBox="0 0 25 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                      d="M15.8743 4C19.0493 4 21.1783 6.98 21.1783 9.755C21.1783 15.388 12.3393 20 12.1783 20C12.0173 20 3.17834 15.388 3.17834 9.755C3.17834 6.98 5.30734 4 8.48234 4C10.2973 4 11.4893 4.905 12.1783 5.711C12.8673 4.905 14.0593 4 15.8743 4Z"
-                      stroke="#323232"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </span>
-              </div>
-              <img
-                src=" https://ibolak.com/storage/image/2026/12/optimized/01M9SDZGYDN9H40T07T3N1JF5Q.webp"
-                alt="Product title"
-              />
-              <div class="product-image-gallery">
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9SDZGTTV78EPYV5MDY7ZRKQ.webp"
-                    alt="کاردیگن بافت زنانه جلو دکمه | آی بولک"
-                  />
-                </div>
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9SDZGTD8MT5ZAHZXF67V8FS.webp"
-                    alt="کاردیگن بافت زنانه جلو دکمه | آی بولک"
-                  />
-                </div>
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9SDZGVYM96QFSEFV68QDRTE.webp"
-                    alt="کاردیگن بافت زنانه جلو دکمه | آی بولک"
-                  />
-                </div>
-              </div>
-            </div>
-            <div class="product-body d-flex justify-content-between">
-              <div class="product-body-right">
-                <strong class="product-title"
-                  >کاردیگن بافت زنانه جلو دکمه | آی بولک</strong
-                >
-              </div>
-              <div class="product-body-left">
-                <strong class="text-primary persian-number"> 1,199,000 </strong>
-                <span class="text-muted">تومان</span>
-                <div class="product-discount horizontal persian-number">
-                  100 ٪
-                </div>
-              </div>
-            </div>
-          </a>
-        </div>
-        <div class="swiper-slide col-3">
-          <a
-            href="https://ibolak.com/shop/products/q3py1/%D9%BE%D9%84%DB%8C%D9%88%D8%B1-%D8%A8%D8%A7%D9%81%D8%AA-%D8%B2%D9%86%D8%A7%D9%86%D9%87-%DA%AF%D9%88%D8%B2%D9%86-%D8%A8%D8%B1%D9%81%DB%8C-%D8%A2%DB%8C-%D8%A8%D9%88%D9%84%DA%A9"
-            target="_self"
-            class="product"
-          >
-            <div class="product-image">
-              <div class="product-image-meta">
-                <span class="product-like" data-type="30" data-id="q3py1">
-                  <svg
-                    width="25"
-                    height="24"
-                    viewBox="0 0 25 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                      d="M15.8743 4C19.0493 4 21.1783 6.98 21.1783 9.755C21.1783 15.388 12.3393 20 12.1783 20C12.0173 20 3.17834 15.388 3.17834 9.755C3.17834 6.98 5.30734 4 8.48234 4C10.2973 4 11.4893 4.905 12.1783 5.711C12.8673 4.905 14.0593 4 15.8743 4Z"
-                      stroke="#323232"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </span>
-              </div>
-              <img
-                src=" https://ibolak.com/storage/image/2026/12/optimized/01M9QKQC550EGM3BVGWQS7P5FS.webp"
-                alt="Product title"
-              />
-              <div class="product-image-gallery">
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9QKQC84RNYEHQ2HZXGKH5D2.webp"
-                    alt="پلیور بافت زنانه گوزن برفی | آی بولک"
-                  />
-                </div>
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9QKQC988V691SMNDA7EFS7V.webp"
-                    alt="پلیور بافت زنانه گوزن برفی | آی بولک"
-                  />
-                </div>
-              </div>
-            </div>
-            <div class="product-body d-flex justify-content-between">
-              <div class="product-body-right">
-                <strong class="product-title"
-                  >پلیور بافت زنانه گوزن برفی | آی بولک</strong
-                >
-              </div>
-              <div class="product-body-left">
-                <strong class="text-primary persian-number"> 3,299,000 </strong>
-                <span class="text-muted">تومان</span>
-                <div class="product-discount horizontal persian-number">
-                  100 ٪
-                </div>
-              </div>
-            </div>
-          </a>
-        </div>
-        <div class="swiper-slide col-3">
-          <a
-            href="https://ibolak.com/shop/products/p5mx3/%D8%A8%D9%84%D9%88%D8%B2-%D8%AF%D9%88%D8%B1%D8%B3-%D8%B2%D9%86%D8%A7%D9%86%D9%87-%D8%AA%D9%88%DA%A9%D8%B1%DA%A9-%DB%8C%D9%82%D9%87-%DA%AF%D8%B1%D8%AF-%D8%A2%DB%8C-%D8%A8%D9%88%D9%84%DA%A9"
-            target="_self"
-            class="product"
-          >
-            <div class="product-image">
-              <div class="product-image-meta">
-                <span class="product-like" data-type="30" data-id="p5mx3">
-                  <svg
-                    width="25"
-                    height="24"
-                    viewBox="0 0 25 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                      d="M15.8743 4C19.0493 4 21.1783 6.98 21.1783 9.755C21.1783 15.388 12.3393 20 12.1783 20C12.0173 20 3.17834 15.388 3.17834 9.755C3.17834 6.98 5.30734 4 8.48234 4C10.2973 4 11.4893 4.905 12.1783 5.711C12.8673 4.905 14.0593 4 15.8743 4Z"
-                      stroke="#323232"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </span>
-              </div>
-              <img
-                src=" https://ibolak.com/storage/image/2026/12/optimized/01M9PZ9RCVN5N3W9JJQDJ96JE1.webp"
-                alt="Product title"
-              />
-              <div class="product-image-gallery">
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9PZ9R9688RRX46FYMJ7Z9NP.webp"
-                    alt="بلوز دورس زنانه توکرک یقه گرد | آی بولک"
-                  />
-                </div>
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9PZ9RARF9YYK1B36BD9GV96.webp"
-                    alt="بلوز دورس زنانه توکرک یقه گرد | آی بولک"
-                  />
-                </div>
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9PZ9RD4283QWAPJG1ATCYYC.webp"
-                    alt="بلوز دورس زنانه توکرک یقه گرد | آی بولک"
-                  />
-                </div>
-              </div>
-            </div>
-            <div class="product-body d-flex justify-content-between">
-              <div class="product-body-right">
-                <strong class="product-title"
-                  >بلوز دورس زنانه توکرک یقه گرد | آی بولک</strong
-                >
-              </div>
-              <div class="product-body-left">
-                <strong class="text-primary persian-number"> 1,748,000 </strong>
-                <span class="text-muted">تومان</span>
-                <div class="product-discount horizontal persian-number">
-                  100 ٪
-                </div>
-              </div>
-            </div>
-          </a>
-        </div>
-        <div class="swiper-slide col-3">
-          <a
-            href="https://ibolak.com/shop/products/jm1jl/%D9%BE%D9%84%DB%8C%D9%88%D8%B1-%D8%A8%D8%A7%D9%81%D8%AA-%D8%B2%D9%86%D8%A7%D9%86%D9%87-%D9%85%D9%88%D9%87%D8%B1-%D8%B7%D8%B1%D8%AD-%D9%84%D9%88%D8%B2%DB%8C-%D8%A2%DB%8C-%D8%A8%D9%88%D9%84%DA%A9"
-            target="_self"
-            class="product"
-          >
-            <div class="product-image">
-              <div class="product-image-meta">
-                <span class="product-like" data-type="30" data-id="jm1jl">
-                  <svg
-                    width="25"
-                    height="24"
-                    viewBox="0 0 25 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                      d="M15.8743 4C19.0493 4 21.1783 6.98 21.1783 9.755C21.1783 15.388 12.3393 20 12.1783 20C12.0173 20 3.17834 15.388 3.17834 9.755C3.17834 6.98 5.30734 4 8.48234 4C10.2973 4 11.4893 4.905 12.1783 5.711C12.8673 4.905 14.0593 4 15.8743 4Z"
-                      stroke="#323232"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </span>
-              </div>
-              <img
-                src=" https://ibolak.com/storage/image/2026/12/optimized/01M9MWVYFAMFXVFDQY6775KGXP.webp"
-                alt="Product title"
-              />
-              <div class="product-image-gallery">
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9MWVY68KDEBECA2GZGYSFMS.webp"
-                    alt="پلیور بافت زنانه موهر طرح لوزی | آی بولک"
-                  />
-                </div>
-              </div>
-            </div>
-            <div class="product-body d-flex justify-content-between">
-              <div class="product-body-right">
-                <strong class="product-title"
-                  >پلیور بافت زنانه موهر طرح لوزی | آی بولک</strong
-                >
-              </div>
-              <div class="product-body-left">
-                <strong class="text-primary persian-number"> 3,599,000 </strong>
-                <span class="text-muted">تومان</span>
-                <div class="product-discount horizontal persian-number">
-                  100 ٪
-                </div>
-              </div>
-            </div>
-          </a>
-        </div>
-        <div class="swiper-slide col-3">
-          <a
-            href="https://ibolak.com/shop/products/g9r18/%D9%BE%D9%84%DB%8C%D9%88%D8%B1-%D8%AF%D9%88%D8%B1%D8%B3-%D9%86%DB%8C%D9%85-%D8%B2%DB%8C%D9%BE-%D8%B2%D9%86%D8%A7%D9%86%D9%87-%D8%AA%D9%88-%DA%A9%D8%B1%DA%A9-%D8%A2%DB%8C-%D8%A8%D9%88%D9%84%DA%A9"
-            target="_self"
-            class="product"
-          >
-            <div class="product-image">
-              <div class="product-image-meta">
-                <span class="product-like" data-type="30" data-id="g9r18">
-                  <svg
-                    width="25"
-                    height="24"
-                    viewBox="0 0 25 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                      d="M15.8743 4C19.0493 4 21.1783 6.98 21.1783 9.755C21.1783 15.388 12.3393 20 12.1783 20C12.0173 20 3.17834 15.388 3.17834 9.755C3.17834 6.98 5.30734 4 8.48234 4C10.2973 4 11.4893 4.905 12.1783 5.711C12.8673 4.905 14.0593 4 15.8743 4Z"
-                      stroke="#323232"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </span>
-              </div>
-              <img
-                src=" https://ibolak.com/storage/image/2026/12/optimized/01M9MPZD0AMKSTNW8R2K50GJA6.webp"
-                alt="Product title"
-              />
-              <div class="product-image-gallery">
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9MPZCZCXA9FXPQ4ZXN382V1.webp"
-                    alt="پلیور دورس نیم زیپ زنانه تو کرک | آی بولک"
-                  />
-                </div>
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9MPZD2SGJWSYNE0JPES113Y.webp"
-                    alt="پلیور دورس نیم زیپ زنانه تو کرک | آی بولک"
-                  />
-                </div>
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9MPZD4SM7HWSSZQ4BZERMR6.webp"
-                    alt="پلیور دورس نیم زیپ زنانه تو کرک | آی بولک"
-                  />
-                </div>
-              </div>
-            </div>
-            <div class="product-body d-flex justify-content-between">
-              <div class="product-body-right">
-                <strong class="product-title"
-                  >پلیور دورس نیم زیپ زنانه تو کرک | آی بولک</strong
-                >
-              </div>
-              <div class="product-body-left">
-                <strong class="text-primary persian-number"> 3,299,000 </strong>
-                <span class="text-muted">تومان</span>
-                <div class="product-discount horizontal persian-number">
-                  100 ٪
-                </div>
-              </div>
-            </div>
-          </a>
-        </div>
-        <div class="swiper-slide col-3">
-          <a
-            href="https://ibolak.com/shop/products/88k2p/%D9%BE%D9%84%DB%8C%D9%88%D8%B1-%D8%A8%D8%A7%D9%81%D8%AA-%D8%B2%D9%86%D8%A7%D9%86%D9%87-%DB%8C%D9%82%D9%87-%DA%AF%D8%B1%D8%AF-%D8%B3%D8%B1%D9%85%D9%87-%D8%A7%DB%8C-%D8%A2%DB%8C-%D8%A8%D9%88%D9%84%DA%A9"
-            target="_self"
-            class="product"
-          >
-            <div class="product-image">
-              <div class="product-image-meta">
-                <span class="product-like" data-type="30" data-id="88k2p">
-                  <svg
-                    width="25"
-                    height="24"
-                    viewBox="0 0 25 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                      d="M15.8743 4C19.0493 4 21.1783 6.98 21.1783 9.755C21.1783 15.388 12.3393 20 12.1783 20C12.0173 20 3.17834 15.388 3.17834 9.755C3.17834 6.98 5.30734 4 8.48234 4C10.2973 4 11.4893 4.905 12.1783 5.711C12.8673 4.905 14.0593 4 15.8743 4Z"
-                      stroke="#323232"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </span>
-              </div>
-              <img
-                src=" https://ibolak.com/storage/image/2026/12/optimized/01M9MNFK7B4J88NPM66HQTWAMY.webp"
-                alt="Product title"
-              />
-              <div class="product-image-gallery">
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9MNFK93KYB0ZMEGT5TB82N4.webp"
-                    alt="پلیور بافت زنانه یقه گرد سرمه ای | آی بولک"
-                  />
-                </div>
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9MNFK5QF3EWHMQM6992W8A2.webp"
-                    alt="پلیور بافت زنانه یقه گرد سرمه ای | آی بولک"
-                  />
-                </div>
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9MNFK8PM3ZPQCNGSCKBYG36.webp"
-                    alt="پلیور بافت زنانه یقه گرد سرمه ای | آی بولک"
-                  />
-                </div>
-              </div>
-            </div>
-            <div class="product-body d-flex justify-content-between">
-              <div class="product-body-right">
-                <strong class="product-title"
-                  >پلیور بافت زنانه یقه گرد سرمه ای | آی بولک</strong
-                >
-              </div>
-              <div class="product-body-left">
-                <strong class="text-primary persian-number"> 2,199,000 </strong>
-                <span class="text-muted">تومان</span>
-                <div class="product-discount horizontal persian-number">
-                  100 ٪
-                </div>
-              </div>
-            </div>
-          </a>
-        </div>
-        <div class="swiper-slide col-3">
-          <a
-            href="https://ibolak.com/shop/products/6y7z3/%D8%AF%D9%88%D8%B1%D8%B3-%D8%B2%D9%86%D8%A7%D9%86%D9%87-%D8%AA%D9%88-%DA%A9%D8%B1%DA%A9-%DB%8C%D9%82%D9%87-%DA%AF%D8%B1%D8%AF-%D8%A2%DB%8C-%D8%A8%D9%88%D9%84%DA%A9"
-            target="_self"
-            class="product"
-          >
-            <div class="product-image">
-              <div class="product-image-meta">
-                <span class="product-like" data-type="30" data-id="6y7z3">
-                  <svg
-                    width="25"
-                    height="24"
-                    viewBox="0 0 25 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                      d="M15.8743 4C19.0493 4 21.1783 6.98 21.1783 9.755C21.1783 15.388 12.3393 20 12.1783 20C12.0173 20 3.17834 15.388 3.17834 9.755C3.17834 6.98 5.30734 4 8.48234 4C10.2973 4 11.4893 4.905 12.1783 5.711C12.8673 4.905 14.0593 4 15.8743 4Z"
-                      stroke="#323232"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </span>
-              </div>
-              <img
-                src=" https://ibolak.com/storage/image/2026/12/optimized/01M9MKM2PX4KHP0GCE88CQ4194.webp"
-                alt="Product title"
-              />
-              <div class="product-image-gallery">
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9MKM2PNY1QXB8FG8T852FJ7.webp"
-                    alt="دورس زنانه تو کرک یقه گرد | آی بولک"
-                  />
-                </div>
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9MKM2R81447XDBS42T16HN0.webp"
-                    alt="دورس زنانه تو کرک یقه گرد | آی بولک"
-                  />
-                </div>
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9MKM2Q59F8861RTRB03G0S0.webp"
-                    alt="دورس زنانه تو کرک یقه گرد | آی بولک"
-                  />
-                </div>
-              </div>
-            </div>
-            <div class="product-body d-flex justify-content-between">
-              <div class="product-body-right">
-                <strong class="product-title"
-                  >دورس زنانه تو کرک یقه گرد | آی بولک</strong
-                >
-              </div>
-              <div class="product-body-left">
-                <strong class="text-primary persian-number"> 2,459,000 </strong>
-                <span class="text-muted">تومان</span>
-                <div class="product-discount horizontal persian-number">
-                  100 ٪
-                </div>
-              </div>
-            </div>
-          </a>
-        </div>
-        <div class="swiper-slide col-3">
-          <a
-            href="https://ibolak.com/shop/products/5k5yp/%D9%BE%D9%84%DB%8C%D9%88%D8%B1-%D8%AF%D9%88%D8%B1%D8%B3-%D8%B2%D9%86%D8%A7%D9%86%D9%87-%D8%AA%D9%88%DA%A9%D8%B1%DA%A9-%D8%B1%DA%AF%D9%84%D8%A7%D9%86-%D8%A2%DB%8C-%D8%A8%D9%88%D9%84%DA%A9"
-            target="_self"
-            class="product"
-          >
-            <div class="product-image">
-              <div class="product-image-meta">
-                <span class="product-like" data-type="30" data-id="5k5yp">
-                  <svg
-                    width="25"
-                    height="24"
-                    viewBox="0 0 25 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                      d="M15.8743 4C19.0493 4 21.1783 6.98 21.1783 9.755C21.1783 15.388 12.3393 20 12.1783 20C12.0173 20 3.17834 15.388 3.17834 9.755C3.17834 6.98 5.30734 4 8.48234 4C10.2973 4 11.4893 4.905 12.1783 5.711C12.8673 4.905 14.0593 4 15.8743 4Z"
-                      stroke="#323232"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </span>
-              </div>
-              <img
-                src=" https://ibolak.com/storage/image/2026/12/optimized/01M9MJTYXDJ9TP9Q2T69YXQCPY.webp"
-                alt="Product title"
-              />
-              <div class="product-image-gallery">
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9MJTYXX7FYA1DWY8A3XQP11.webp"
-                    alt="پلیور دورس زنانه توکرک رگلان | آی بولک"
-                  />
-                </div>
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9MJTYYY134YKM4AM7VRDC1M.webp"
-                    alt="پلیور دورس زنانه توکرک رگلان | آی بولک"
-                  />
-                </div>
-              </div>
-            </div>
-            <div class="product-body d-flex justify-content-between">
-              <div class="product-body-right">
-                <strong class="product-title"
-                  >پلیور دورس زنانه توکرک رگلان | آی بولک</strong
-                >
-              </div>
-              <div class="product-body-left">
-                <strong class="text-primary persian-number"> 2,699,000 </strong>
-                <span class="text-muted">تومان</span>
-                <div class="product-discount horizontal persian-number">
-                  100 ٪
-                </div>
-              </div>
-            </div>
-          </a>
-        </div>
-        <div class="swiper-slide col-3">
-          <a
-            href="https://ibolak.com/shop/products/zvkjy/%D9%BE%D9%84%DB%8C%D9%88%D8%B1-%D8%A8%D8%A7%D9%81%D8%AA-%D8%B2%D9%86%D8%A7%D9%86%D9%87-%DB%8C%D9%82%D9%87-%DA%AF%D8%B1%D8%AF-%D8%B3%D8%A7%D8%AF%D9%87-%D8%A2%DB%8C-%D8%A8%D9%88%D9%84%DA%A9"
-            target="_self"
-            class="product"
-          >
-            <div class="product-image">
-              <div class="product-image-meta">
-                <span class="product-like" data-type="30" data-id="zvkjy">
-                  <svg
-                    width="25"
-                    height="24"
-                    viewBox="0 0 25 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                      d="M15.8743 4C19.0493 4 21.1783 6.98 21.1783 9.755C21.1783 15.388 12.3393 20 12.1783 20C12.0173 20 3.17834 15.388 3.17834 9.755C3.17834 6.98 5.30734 4 8.48234 4C10.2973 4 11.4893 4.905 12.1783 5.711C12.8673 4.905 14.0593 4 15.8743 4Z"
-                      stroke="#323232"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </span>
-              </div>
-              <img
-                src=" https://ibolak.com/storage/image/2026/12/optimized/01M9MFNQ2HQ4HK81RJJN1T72GZ.webp"
-                alt="Product title"
-              />
-              <div class="product-image-gallery">
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9MFNQ1FGPHGJE179RHEHGWD.webp"
-                    alt="پلیور بافت زنانه یقه گرد ساده | آی بولک"
-                  />
-                </div>
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9MFNQ1Y60S37HNCYYHJR6S1.webp"
-                    alt="پلیور بافت زنانه یقه گرد ساده | آی بولک"
-                  />
-                </div>
-              </div>
-            </div>
-            <div class="product-body d-flex justify-content-between">
-              <div class="product-body-right">
-                <strong class="product-title"
-                  >پلیور بافت زنانه یقه گرد ساده | آی بولک</strong
-                >
-              </div>
-              <div class="product-body-left">
-                <strong class="text-primary persian-number"> 3,499,000 </strong>
-                <span class="text-muted">تومان</span>
-                <div class="product-discount horizontal persian-number">
-                  100 ٪
-                </div>
-              </div>
-            </div>
-          </a>
-        </div>
-        <div class="swiper-slide col-3">
-          <a
-            href="https://ibolak.com/shop/products/w651w/%D9%BE%D9%84%DB%8C%D9%88%D8%B1-%D8%AF%D9%88%D8%B1%D8%B3-%D8%B2%D9%86%D8%A7%D9%86%D9%87-%D8%AA%D9%88-%DA%A9%D8%B1%DA%A9-%D8%A8%DB%8C%D8%B3%DB%8C%DA%A9-%D8%A2%DB%8C-%D8%A8%D9%88%D9%84%DA%A9"
-            target="_self"
-            class="product"
-          >
-            <div class="product-image">
-              <div class="product-image-meta">
-                <span class="product-like" data-type="30" data-id="w651w">
-                  <svg
-                    width="25"
-                    height="24"
-                    viewBox="0 0 25 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                      d="M15.8743 4C19.0493 4 21.1783 6.98 21.1783 9.755C21.1783 15.388 12.3393 20 12.1783 20C12.0173 20 3.17834 15.388 3.17834 9.755C3.17834 6.98 5.30734 4 8.48234 4C10.2973 4 11.4893 4.905 12.1783 5.711C12.8673 4.905 14.0593 4 15.8743 4Z"
-                      stroke="#323232"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </span>
-              </div>
-              <img
-                src=" https://ibolak.com/storage/image/2026/12/optimized/01M9MEA9PQBAA3649ZHMRK1Y2F.webp"
-                alt="Product title"
-              />
-              <div class="product-image-gallery">
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9MEA9WH53TZF7DEN34W4753.webp"
-                    alt="پلیور دورس زنانه تو کرک بیسیک | آی بولک"
-                  />
-                </div>
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9MEA9SVCHG68TG454RPT8XJ.webp"
-                    alt="پلیور دورس زنانه تو کرک بیسیک | آی بولک"
-                  />
-                </div>
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9MEA9YW3010ST4STMZ5B8R2.webp"
-                    alt="پلیور دورس زنانه تو کرک بیسیک | آی بولک"
-                  />
-                </div>
-              </div>
-            </div>
-            <div class="product-body d-flex justify-content-between">
-              <div class="product-body-right">
-                <strong class="product-title"> {{product.title}} </strong>
-              </div>
-              <div class="product-body-left">
-                <strong class="text-primary persian-number"> 2,199,000 </strong>
-                <span class="text-muted">تومان</span>
-                <div class="product-discount horizontal persian-number">
-                  100 ٪
-                </div>
-              </div>
-            </div>
-          </a>
-        </div>
+        </div> 
+        {% endfor %}
       </div>
       <div class="swiper-button-next">
         <a href="#" title="" target="_self">
@@ -1813,8 +1078,10 @@
       </div>
     </div>
   </section>
+{% endif %}
 </main>
 {% endblock content %} {% block script %}
+ 
 
 <script
   type="text/javascript"
