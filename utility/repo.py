@@ -1,4 +1,4 @@
-from .models import Parameter,Picture,Region
+from .models import Parameter,Picture,Region,FAQ
 from utility.constants import *
 from django.db.models import Q
 from core.repo import Repo 
@@ -183,4 +183,23 @@ class RegionRepo():
             return Region.objects.filter(pk=kwargs['id']).first()
         if 'pk' in kwargs:
             return Region.objects.filter(pk=kwargs['pk']).first()
+
+class FaqRepo():
+    def __init__(self,request,app_name,*args, **kwargs):
+        self.app_name=app_name
+        self.request=request
+        self.objects=FAQ.objects.filter(app_name=app_name)
+
+    def list(self):
+        objects=self.objects
+        return objects.all().order_by('priority')
      
+
+    def faq(self,*args, **kwargs):
+        if 'faq_id' in kwargs:
+            return Region.objects.filter(pk=kwargs['faq_id']).first()
+        if 'id' in kwargs:
+            return Region.objects.filter(pk=kwargs['id']).first()
+        if 'pk' in kwargs:
+            return Region.objects.filter(pk=kwargs['pk']).first()
+          

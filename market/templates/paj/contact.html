@@ -1,0 +1,46 @@
+{% extends "paj/layout.html" %} {% block content %}
+<main>
+    <div class="container">
+        <div class="card contact-card">
+            <div id="map-wrapper">
+                <div id="app" style="width: 100%; height: 100%"></div>
+            </div>
+            <div class="d-flex">
+                <h1 class="fs-3 white-space-nowrap flex-none pt-5">ارتباط با ما</h1>
+                <div class="contact-card-overlap">
+                    <div class="d-flex align-items-center my-4">
+                        <div class="d-flex align-items-center justify-content-center rounded-4 bg-lighter h-44 w-44">
+                            <img src="https://ibolak.com/assets/icons/location.svg" alt="Location icon" />
+                        </div>
+                        <p class="me-2 mb-0">خراسان رضوی - خواف - خیابان شهاب</p>
+                    </div>
+                    <a href="mailto:info@ibolak.com" title="" target="_self" class="d-flex align-items-center my-4">
+                        <div class="d-flex align-items-center justify-content-center rounded-4 bg-lighter h-44 w-44">
+                            <img src="https://ibolak.com/assets/icons/email.svg" alt="Email icon" />
+                        </div>
+                        <p class="me-2 mb-0">info@dikoo24.ir.com</p>
+                    </a>
+                    <a href="tel:09155323633" title="" target="_self" class="d-flex align-items-center my-4">
+                        <div class="d-flex align-items-center justify-content-center rounded-4 bg-lighter h-44 w-44">
+                            <img src="https://ibolak.com/assets/icons/phone.svg" alt="Phone icon" />
+                        </div>
+                        <p class="me-2 mb-0">09155323633</p>
+                    </a>
+                </div>
+            </div>
+            <form class="mt-5" action="https://ibolak.com/panel/store" method="POST">
+                <input type="hidden" name="_token" value="jNTb9tMkKvZ4jRIyjQ4iHc2x82ddaePXLbDBi3Z6" autocomplete="off">
+                <input type="hidden" name="category_slug" value="contact" />
+
+                <div class="d-flex align-items-center justify-content-end">
+                    <a class="btn btn-primary btn-flex justify-content-center w-100 text-center"
+                        href="https://ibolak.com/login?redirect_url=eyJpdiI6IkRlZTVMMHlZYkpWaEFYOWdsVnNsQVE9PSIsInZhbHVlIjoiajZLMHBsWGtua2NOUXkrR2FadFVVNjUyVzlyaGc1S2k5Qk5lcnljNDFlYz0iLCJtYWMiOiIxOGFhZGYyYzA0Yjk0M2ZmNDBmN2RkZGMzYjVhOGRmZGM3N2YyN2NmYzg5ZGUzNWMxODlmM2JlNDk4OTRhOTkxIiwidGFnIjoiIn0%3D">
+                        <span>برای ثبت پیام ابتدا وارد حساب کاربری شوید</span>
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+{% endblock content %} {% block script %} {% endblock script %}

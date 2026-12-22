@@ -3,13 +3,18 @@
     <div class="row rtl">
         <div class="col-9">
             <div class="form-group">
-                <label for=""> <a title="ویرایش" target="_blank" :href="parameter.get_edit_url">
-                        <i class="fa fa-edit text-warning"></i>
-                    </a>
-                    <a title="حذف" target="_blank" :href="parameter.get_delete_url">
-                        <i class="fa fa-trash text-danger"></i>
-                    </a>
+                <label for=""> 
                     <span v-text="parameter.name"></span>
+                    <a title="ویرایش" target="_blank"  class="px-2" :href="parameter.get_edit_url">
+                        <i class="fa fa-edit text-warning"></i>
+                        
+                        <span class="text-warning">ویرایش</span>
+                    </a>
+                    <a title="حذف" target="_blank" class="px-2"  :href="parameter.get_delete_url">
+                        <i class="fa fa-trash text-danger"></i>
+                        <span class="text-danger">حذف</span>
+
+                    </a>
                 </label>
                 <input type="text" class="form-control" v-model="parameter.value">
             </div>

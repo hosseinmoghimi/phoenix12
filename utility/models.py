@@ -242,7 +242,24 @@ class Parameter(models.Model):
                 <i class="fa fa-edit text-info mx-2"></i>
             </a>
         """
-  
+
+
+class FAQ(models.Model):
+    question=models.CharField(_("question"), max_length=500)
+    answer=models.CharField(_("question"), max_length=5000)
+    app_name=models.CharField(_("app_name"), max_length=50)
+    priority=models.IntegerField(_("priority"),default=100)
+    color=models.CharField(_("color"), max_length=50)
+    class Meta:
+        verbose_name = _("FAQ")
+        verbose_name_plural = _("FAQs")
+
+    def __str__(self):
+        return self.name
+
+    def get_absolute_url(self):
+        return reverse("FAQ_detail", kwargs={"pk": self.pk})
+
     
 class Region(models.Model,LinkHelper):
     # city=models.ForeignKey("city", verbose_name=_("city"), on_delete=models.CASCADE)

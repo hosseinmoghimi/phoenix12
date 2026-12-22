@@ -19,7 +19,7 @@
                     <ul data-collapsible-body style="display: block !important">
                       <li>
                         <a
-                          href="https://ibolak.com/"
+                          href="{% url 'market:home' %}"
                           title=""
                           target="_self"
                           class="dots-vertical"
@@ -58,7 +58,7 @@
                       </li>
                       <li>
                         <a
-                          href="https://ibolak.com/link/redirect/wd6nb"
+                          href="{% url 'market:contact' %}"
                           title=""
                           target="_self"
                           class="dots-vertical"
@@ -71,7 +71,7 @@
                       </li>
                       <li>
                         <a
-                          href="https://ibolak.com/page/about"
+                          href="{% url 'market:about' %}"
                           title=""
                           target="_self"
                           class="dots-vertical"
@@ -223,6 +223,9 @@
         <div class="container">
           کلیه حقوق متعلق به سایت دیکو می‌باشد. | طراحی و توسعه:
           <a target="_blank" href="https://dikoo24.ir/">حسین مقیمی</a>
+          <span class="mx-4">
+            ورژن {{VERSION}}
+          </span>
         </div>
       </div>
     </footer>

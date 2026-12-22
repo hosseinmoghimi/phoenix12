@@ -242,6 +242,48 @@ class IndexView(View):
         return render(request,TEMPLATE_ROOT+"index.html",context) 
  
  
+class AboutView(View):
+    def get(self,request,*args, **kwargs):
+        context=getContext(request=request)
+        context[WIDE_LAYOUT]=True
+        
+        context['NO_FILTER']=True
+        from utility.repo import ParameterRepo
+        about_text=ParameterRepo(request=request,app_name=APP_NAME).parameter(name="متن درباره ما",default="متن درباره ما").value
+         
+        context['about_text']=about_text
+
+        return render(request,TEMPLATE_ROOT+"about.html",context) 
+
+ 
+class FAQView(View):
+    def get(self,request,*args, **kwargs):
+        context=getContext(request=request)
+        context[WIDE_LAYOUT]=True
+        
+        context['NO_FILTER']=True
+        from utility.repo import ParameterRepo
+        faq_text=ParameterRepo(request=request,app_name=APP_NAME).parameter(name="متن سوالات متداول",default="سوالات متداول").value
+         
+        context['faq_text']=faq_text
+
+        return render(request,TEMPLATE_ROOT+"faq.html",context) 
+
+ 
+class ContactView(View):
+    def get(self,request,*args, **kwargs):
+        context=getContext(request=request)
+        context[WIDE_LAYOUT]=True
+        
+        context['NO_FILTER']=True
+        from utility.repo import ParameterRepo
+        contact_text=ParameterRepo(request=request,app_name=APP_NAME).parameter(name="متن تماس با ما",default="متن تماس با ما").value
+         
+        context['contact_text']=contact_text
+
+        return render(request,TEMPLATE_ROOT+"contact.html",context) 
+
+   
 class LinksView(View):
     def get(self,request,*args, **kwargs):
         context=getContext(request=request) 

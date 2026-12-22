@@ -1,0 +1,18 @@
+{% extends "paj/layout.html" %} {% block content %}
+<main>
+    <div class="container pt-3">
+        {{faq_text|safe}}
+
+
+    </div>
+</main>
+ 
+
+{% endblock content %} {% block script %} 
+ <script>
+        $('.faq-wrapper>div:first-child').on('click', function (e) {
+            e.preventDefault();
+            $(this).parent().find('.faq-inner').slideToggle(200);
+        });
+    </script>
+{% endblock script %}
