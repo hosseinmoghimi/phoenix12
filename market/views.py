@@ -50,8 +50,8 @@ def getContext(request,*args, **kwargs):
     context['LAYOUT_PARENT']=LAYOUT_PARENT
     param_repo=ParameterRepo(request=request,app_name=APP_NAME)
     pic_repo=PictureRepo(request=request,app_name=APP_NAME)
-    market_site_title=param_repo.parameter(name="عنوان سایت فروشگاه",default="فونیکس")
-    market_site_description=param_repo.parameter(name="درباره سایت فروشگاه",default="فونیکس")
+    market_site_title=param_repo.parameter(name="عنوان سایت فروشگاه در قالب عمومی",default="فونیکس")
+    market_site_description=param_repo.parameter(name="درباره سایت فروشگاه در قالب عمومی ",default="فونیکس")
     market_site_logo=pic_repo.picture(name="لوگوی سایت فروشگاه")
     context['market_site_title']=market_site_title.value
     context['market_site_description']=market_site_description.value
@@ -87,6 +87,20 @@ def getContext(request,*args, **kwargs):
     if param.value==CURRENCY_TUMAN:
         context['SHOW_TUMAN']=True
     context['LAYOUT_PARENT']=LAYOUT_PARENT
+
+    
+    parameter_repo=ParameterRepo(request=request,app_name=APP_NAME)
+
+    contact_email=parameter_repo.parameter(name="ایمیل تماس با ما",default="ایمیل تماس با ما").value
+    contact_tel=parameter_repo.parameter(name="تلفن تماس با ما",default="تلفن تماس با ما").value
+    contact_mobile=parameter_repo.parameter(name="موبایل تماس با ما",default="موبایل تماس با ما").value
+    contact_address=parameter_repo.parameter(name="آدرس تماس با ما",default="آدرس تماس با ما").value
+        
+    context['contact_email']=contact_email
+    context['contact_tel']=contact_tel
+    context['contact_mobile']=contact_mobile
+    context['contact_address']=contact_address
+
     return context
 
 def ProductContext(request,product,*args, **kwargs):
@@ -277,9 +291,10 @@ class ContactView(View):
         
         context['NO_FILTER']=True
         from utility.repo import ParameterRepo
-        contact_text=ParameterRepo(request=request,app_name=APP_NAME).parameter(name="متن تماس با ما",default="متن تماس با ما").value
-         
-        context['contact_text']=contact_text
+        parameter_repo=ParameterRepo(request=request,app_name=APP_NAME)
+
+        contact_location=parameter_repo.parameter(name="لوکیشن تماس با ما",default="لوکیشن تماس با ما").value
+        context['contact_location']=contact_location
 
         return render(request,TEMPLATE_ROOT+"contact.html",context) 
 

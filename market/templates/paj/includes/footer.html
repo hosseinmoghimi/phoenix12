@@ -163,26 +163,26 @@
                 <strong>فروشگاه اینترنتی پوشاک دیکو</strong>
                 <p>
                   <b>آدرس فروشگاه:</b>
-              خواف - خیابان شهاب 
+            {% if contact_address %}{{contact_address}}{% endif %}
                 </p>
                 <div class="row">
                   <div class="col-12">
                     <p>
                       <b>آدرس ایمیل: </b>
                       <a
-                        href="mailto:info@ibolak.com"
+                        href="mailto:{% if contact_email %}{{contact_email}}{% endif %}"
                         title="ارسال ایمیل به دیکو"
                         target="_self"
-                        >info@dikoo24.ir</a
+                        >{% if contact_email %}{{contact_email}}{% endif %}</a
                       >
                     </p>
-                    <p><b>شماره‌های تماس: </b>  <a dir="ltr" href="tel:09155323633" target="_self"
-                        >09155323633</a
+                    <p><b>شماره‌های تماس: </b>  <a dir="ltr" href="tel:{% if contact_mobile %}{{contact_mobile}}{% endif %}" target="_self"
+                        >{% if contact_mobile %}{{contact_mobile}}{% endif %}</a
                       ></p>
                     <p class="mb-1">
                       <b>پشتیبانی : </b>
-                      <a dir="ltr" href="tel:09155323633" target="_self"
-                        >09155323633</a
+                      <a dir="ltr" href="tel:{% if contact_tel %}{{contact_tel}}{% endif %}" target="_self"
+                        >{% if contact_tel %}{{contact_tel}}{% endif %}</a
                       >
                     </p>
                   </div>

@@ -107,17 +107,21 @@ class ParameterRepo(Repo):
     def set_parameter(self,*args, **kwargs):
          
         value=kwargs['value']
+        if value is None:
+            value=""
         name=kwargs['name']
         app_name=kwargs['app_name']
         if not self.request.user.has_perm(APP_NAME+'.change_parameter'):
             message='مجوز دسترسی شما برای این کار کافی نمی باشد. '
             return FAILED,message,None
-        Parameter.objects.filter(app_name=app_name).filter(name=name).delete()
-        if value is None:
-            value=name
-        parameter=self.parameter()
-        parameter.name=name
-        parameter.app_name=app_name
+        parameter=Parameter.objects.filter(app_name=app_name).filter(name=name).first()
+        if parameter is not None:
+            parameter.origin_value=""
+            parameter.save()
+            parameter.name=name
+            parameter.app_name=app_name
+        else:
+            parameter=self.parameter()
         parameter.origin_value=value
         parameter.save()
         message="پارامتر با موفقیت تغییر یافت."
