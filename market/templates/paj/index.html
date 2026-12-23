@@ -9,11 +9,15 @@
           href="{{product.get_market_absolute_url}}"
           title="{{product.title}}" 
           class="basic story-circle mb-1 flex-shrink-0 flex-grow-0"
-          
         >
           <img class="mb-0" src="{{product.thumbnail}}" />
         </a>
-        <span class="fw-bold"> {{product.title}} </span>
+             <a
+          href="{{product.get_market_absolute_url}}"
+          title="{{product.title}}" 
+          >
+          <span class="fw-bold"> {{product.title}} </span>
+        </a>
       </div>
       {% endfor %}
     </div>
