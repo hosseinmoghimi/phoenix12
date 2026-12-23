@@ -1,6 +1,4 @@
-{% extends "paj/layout.html" %} 
-{% load static %}
-{% block breadcrumb %}
+{% extends "paj/layout.html" %} {% load static %} {% block breadcrumb %}
 <div id="breadcrumbs">
   <div>{{product.category_set.last.get_market_breadcrumb_link|safe}}</div>
   <div class="d-flex align-items-center container mb-4 gap-3 py-3">
@@ -414,17 +412,20 @@
       <div class="col pe-4">
         <div class="d-flex justify-content-between align-items-center">
           <div>
-            <h1 class="fs-3">{{product.title}}
-              {% if perms.accounting.change_product %}
-                <a target="_blank" title="حسابداری" class="mx-2" href="{{product.get_absolute_url}}">
-                  <i class="fa fa-edit text-info"></i>
-                  <!-- <span class="text-info">
+            <h1 class="fs-3">
+              {{product.title}} {% if perms.accounting.change_product %}
+              <a
+                target="_blank"
+                title="حسابداری"
+                class="mx-2"
+                href="{{product.get_absolute_url}}"
+              >
+                <i class="fa fa-edit text-info"></i>
+                <!-- <span class="text-info">
                     حسابداری
                   </span> -->
-                </a>
+              </a>
               {% endif %}
-
-
             </h1>
             <p class="text-muted">کد محصول : <strong>1016825</strong></p>
           </div>
@@ -654,8 +655,10 @@
               <p
                 class="text-primary single-product-price fw-bold fs-3 persian-number m-0"
               >
-                {{product.unit_price}} {{CURRENCY}}
-              </p>
+ 
+                {% include "paj/includes/product-app/main-shop.html" %}
+
+              </p> 
             </div>
 
             <div class="d-flex justify-content-end align-items-center gap-2">
@@ -674,12 +677,10 @@
                 />
                 <span>جدول سایزبندی</span>
               </a>
-              <a
-                href="#"
-                title=""
-                target="_self"
-                class="btn btn-primary buy-action disabled px-5 py-3"
-                rel="nofollow"
+              
+              <btn   
+                class="btn btn-primary buy-action   {% if primary_shop %} {% else %}disabled {% endif %} px-5 py-3"
+                 
                 id="buy-action-btn"
               >
                 <img
@@ -687,8 +688,14 @@
                   class="ms-2"
                   alt="Basket icon"
                 />
+                {% if primary_shop %} 
                 <span>افزودن به سبد خرید</span>
-              </a>
+                {% else %}
+                <span>ناموجود</span>
+                {% endif %}
+
+                
+            </btn>
             </div>
           </div>
         </section>
@@ -747,20 +754,13 @@
             <td>{{product_specification.value}}</td>
           </tr>
 
-             
-           {% endfor %}
+          {% endfor %}
         </tbody>
       </table>
 
       <section class="single-product-content">
-        <div class="tinymce-content"  >
-          
-          {% if product.description %}
-            
-          
-          {{product.description|safe}}
-          {% else %}
-          
+        <div class="tinymce-content">
+          {% if product.description %} {{product.description|safe}} {% else %}
           {% endif %}
         </div>
       </section>
@@ -815,7 +815,7 @@
         <div class="comments-list">
           <div data-comments-list>
             {% for comment in comments %}
-              
+
             <div class="comment-wrapper">
               <div class="comment">
                 <div class="comment-avatar">
@@ -827,7 +827,9 @@
                 <div class="comment-body-wrapper">
                   <div class="comment-body">
                     <div class="d-flex align-items-center gap-3">
-                      <strong class="fw-medium fs-4">{{comment.person.full_name}}</strong>
+                      <strong class="fw-medium fs-4"
+                        >{{comment.person.full_name}}</strong
+                      >
                       <span class="text-muted fs-6">
                         {% load to_persian_date %}
                         {{comment.datetime_added|to_persian_datetime|safe}}
@@ -849,7 +851,7 @@
                   </div>
                 </div>
               </div>
-            </div> 
+            </div>
             {% endfor %}
           </div>
         </div>
@@ -857,8 +859,8 @@
     </div>
   </div>
 
-{% if related_products %}
-  
+  {% if related_products %}
+
   <section class="products-section my-4" style="background-color: #ffffffff">
     <div
       class="products-section-header d-flex align-items-center justify-content-between"
@@ -872,7 +874,7 @@
     <div class="swiper-wrapper-outer products-section-body pt-3" data-carousel>
       <div class="swiper-wrapper">
         {% for related_product in related_products %}
-          
+
         <div class="swiper-slide col-3">
           <a
             href="{{related_product.get_market_absolute_url}}"
@@ -901,10 +903,7 @@
                   </svg>
                 </span>
               </div>
-              <img
-                src="{{related_product.thumbnail}}"
-                alt="Product title"
-              />
+              <img src="{{related_product.thumbnail}}" alt="Product title" />
               <div class="product-image-gallery">
                 <div class="product-image-gallery-item">
                   <img
@@ -922,11 +921,9 @@
             </div>
             <div class="product-body d-flex justify-content-between">
               <div class="product-body-right">
-                <strong class="product-title"
-                  >
+                <strong class="product-title">
                   {{related_product.title}}
-                  </strong
-                >
+                </strong>
               </div>
               <div class="product-body-left">
                 <strong class="text-primary persian-number"> 2,989,000 </strong>
@@ -937,7 +934,7 @@
               </div>
             </div>
           </a>
-        </div> 
+        </div>
         {% endfor %}
       </div>
       <div class="swiper-button-next">
@@ -958,10 +955,28 @@
       </div>
     </div>
   </section>
-{% endif %}
+  {% endif %} {% if add_shop_form %}
+  <section class="products-section my-4" style="background-color: #ffffffff">
+    <div class="col-md-12">
+      {% include "market/includes/add-shop-app/template.html" %}
+    </div>
+  </section>
+  {% endif %}
+
+
+  {% if shops %}
+  
+  <section class="products-section my-4" style="background-color: #ffffffff">
+    <div class="col-md-12">
+      {% include 'market/includes/product-shops-app/template.html' %} 
+    </div>
+  </section>
+  {% endif %}
+
+
 </main>
-{% endblock content %} {% block script %}
- 
+{% endblock content %} 
+{% block script %}
 
 <script
   type="text/javascript"
@@ -1232,5 +1247,15 @@
     });
   };
 </script>
+
+{% include "market/includes/product-app/script.html" %} 
+{% if add_shop_form %}
+{% include "market/includes/add-shop-app/script.html" %} 
+{% endif %}
+
+  {% if shops %}
+  
+      {% include 'market/includes/product-shops-app/script.html' %} 
+  {% endif %}
 
 {% endblock script %}

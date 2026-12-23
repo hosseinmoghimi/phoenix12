@@ -91,14 +91,19 @@
     </svg>
 
     <span>جستجو</span>
-  </a>
+  </a> 
+    {% if me_customer %}
+      
   <a
-    href="https://ibolak.com/basket"
+    href="{% url 'market:cart' customer_id=me_customer.id %}"
     title="سبد خرید شما"
     target="_self"
     class=""
   >
-    <span class="mobile-basket-badge">0</span>
+  {% if items_in_cart_count %}
+    
+  <span class="mobile-basket-badge">{{items_in_cart_count}}</span>
+  {% endif %}
     <svg
       width="24"
       height="24"
@@ -133,8 +138,144 @@
 
     <span>سبد خرید</span>
   </a>
+   
+    {% elif me_supplier %}
+      
   <a
-    href="{{me_person.get_absolute_url}}"
+    href="{% url 'market:supplier_admin' pk=me_supplier.id %}"
+    title="سبد خرید شما"
+    target="_self"
+    class=""
+  > 
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        fill-rule="evenodd"
+        clip-rule="evenodd"
+        d="M19.6001 6.467L17.9001 4.2C17.3331 3.445 16.4441 3 15.5001 3H8.50006C7.55606 3 6.66706 3.445 6.10006 4.2L4.40006 6.467C4.14006 6.813 4.00006 7.234 4.00006 7.667V18C4.00006 19.657 5.34306 21 7.00006 21H17.0001C18.6571 21 20.0001 19.657 20.0001 18V7.667C20.0001 7.234 19.8601 6.813 19.6001 6.467Z"
+        stroke="#323232"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M15.0001 10C15.0001 11.657 13.6571 13 12.0001 13C10.3431 13 9.00006 11.657 9.00006 10"
+        stroke="#323232"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M19.8802 7H4.12018"
+        stroke="#323232"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+
+    <span>
+      {{me_supplier.title}}
+    </span>
+  </a>
+   
+    {% elif perms.authentication.change_person %}
+    
+  <a
+    href="{% url 'market:links' %}"
+    title="لینک های ادمین "
+    target="_self"
+    class=""
+  > 
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        fill-rule="evenodd"
+        clip-rule="evenodd"
+        d="M19.6001 6.467L17.9001 4.2C17.3331 3.445 16.4441 3 15.5001 3H8.50006C7.55606 3 6.66706 3.445 6.10006 4.2L4.40006 6.467C4.14006 6.813 4.00006 7.234 4.00006 7.667V18C4.00006 19.657 5.34306 21 7.00006 21H17.0001C18.6571 21 20.0001 19.657 20.0001 18V7.667C20.0001 7.234 19.8601 6.813 19.6001 6.467Z"
+        stroke="#323232"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M15.0001 10C15.0001 11.657 13.6571 13 12.0001 13C10.3431 13 9.00006 11.657 9.00006 10"
+        stroke="#323232"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M19.8802 7H4.12018"
+        stroke="#323232"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+
+    <span>
+      لینک های ادمین
+    </span>
+  </a>
+    {% else %}
+       
+  <a
+    href="{% url 'authentication:login' %}"
+    title="سبد خرید شما"
+    target="_self"
+    class=""
+  > 
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        fill-rule="evenodd"
+        clip-rule="evenodd"
+        d="M19.6001 6.467L17.9001 4.2C17.3331 3.445 16.4441 3 15.5001 3H8.50006C7.55606 3 6.66706 3.445 6.10006 4.2L4.40006 6.467C4.14006 6.813 4.00006 7.234 4.00006 7.667V18C4.00006 19.657 5.34306 21 7.00006 21H17.0001C18.6571 21 20.0001 19.657 20.0001 18V7.667C20.0001 7.234 19.8601 6.813 19.6001 6.467Z"
+        stroke="#323232"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M15.0001 10C15.0001 11.657 13.6571 13 12.0001 13C10.3431 13 9.00006 11.657 9.00006 10"
+        stroke="#323232"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M19.8802 7H4.12018"
+        stroke="#323232"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+
+    <span>
+      ورود
+    </span>
+  </a>
+    {% endif %}
+
+  <a
+    href="{% if me_person %}{{me_person.get_absolute_url}}{% else %}{% url 'authentication:login' %}{% endif %}"
     title="پروفایل کاربری"
     target="_self"
     class=""

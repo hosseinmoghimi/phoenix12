@@ -910,8 +910,8 @@ class CartView(View):
         context['cart_items']=cart_items
         context['cart_items_s']=cart_items_s
         context['cart_items_navbar_s']=cart_items_s
- 
-        return render(request,TEMPLATE_ROOT+"cart.html",context) 
+        TEMPLATE_ROOT1='market/'
+        return render(request,TEMPLATE_ROOT1+"cart.html",context) 
        
        
 class ShipView(View):
