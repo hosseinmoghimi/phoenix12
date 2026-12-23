@@ -1,4 +1,4 @@
-
+{% load static %}
     <header>
       <div class="container">
         <div class="d-flex align-items-center justify-content-between mb-3">
@@ -426,14 +426,14 @@
               <span>اپلیکیشن</span>
             </a>
             <a
-              href="https://www.instagram.com/ibolak"
+              href="{{instagram_link}}"
               title=""
               target="_blank"
               class="btn btn-light fs-7 me-2"
             >
               <img
-                src="https://ibolak.com/assets/icons/instagram.svg"
-                alt="آی‌بولک در اینستاگرام"
+                src="{% static 'img/icons/instagram.svg' %}"
+                alt="اینستاگرام"
                 class="ms-2"
               />
               <span>اینستاگرام </span>
