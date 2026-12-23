@@ -344,7 +344,7 @@ def ProductContext(request,product,*args, **kwargs):
     
     if request.user.has_perm(APP_NAME+".add_productspecification"):
         context["add_product_specification_form"]=AddProductSpecificationForm()
-        specification_names=['رنگ','وزن','اندازه','جرم','نوع','حجم',]
+        specification_names=['رنگ','وزن','اندازه','جرم','نوع','حجم','ابعاد',]
         context['specification_names']=specification_names
     context['product']=product
 
