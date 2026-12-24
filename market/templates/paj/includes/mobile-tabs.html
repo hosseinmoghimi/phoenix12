@@ -275,7 +275,7 @@
     {% endif %}
 
   <a
-    href="{% if me_person %}{{me_person.get_absolute_url}}{% else %}{% url 'authentication:login' %}{% endif %}"
+    href="{% if me_customer %}{{me_customer.get_absolute_url}}{% else %}{% url 'authentication:login' %}{% endif %}"
     title="پروفایل کاربری"
     target="_self"
     class=""
