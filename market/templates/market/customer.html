@@ -36,6 +36,12 @@
           <a href="{% url 'market:cart' customer_id=customer.id %}">سبد خرید</a>
         </h6>
 
+
+          <h6>
+          <a href="{% url 'accounting:invoices' %}">خرید های من</a>
+        </h6>
+
+
         {% if customer.person_account %}
         <h6>
           <small class="text-muted"> حساب : </small>

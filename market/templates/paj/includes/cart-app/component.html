@@ -1,0 +1,87 @@
+<div
+  class="product-horizontal"
+  data-role="product"
+  data-id="vr3y1"
+  data-variant-id="265595"
+>
+  <div class="product-horizontal-image">
+    <img
+    :src="cart_item.shop.product.thumbnail"
+    :alt="cart_item.shop.product.title"
+    />
+  </div>
+  <div class="product-horizontal-body">
+    <div class="row justify-content-between w-100">
+      <div
+        class="d-flex align-items-center product-horizontal-title-outer col-auto"
+      >
+        <a
+          :href="cart_item.shop.product.get_market_absolute_url"
+          :title="cart_item.shop.product.title"
+
+          target="_blank"
+          class="product-horizontal-title"
+          ><strong class="fs-5">
+            <span v-text="cart_item.shop.product.title"></span>
+          </strong></a>
+      </div>
+      <div
+        class="d-flex align-items-center justify-content-end product-horizontal-variants col-auto gap-2 ps-0"
+      >
+      <a :href="cart_item.shop.supplier.get_absolute_url" target="_blank">
+
+        <span class="bg-lighter rounded-2 px-3 py-2">فروشنده: 
+          <img :src="cart_item.shop.supplier.person_account.person.image" width="24" alt="">
+          <span v-text="cart_item.shop.supplier.title"></span>
+        </span>
+      </a>
+        <span class="bg-lighter rounded-2 px-3 py-2">سایز: فری سایز</span>
+        <button
+          class="rounded-2 bg-light-red border-none px-3 py-2"
+          data-remove="product"
+        >
+          <img
+            src="{{STATIC_URL}}img/icons/trash.svg"
+            alt="Remove item from basket"
+          />
+        </button>
+      </div>
+    </div>
+    <div class="d-flex align-items-center justify-content-between mt-3 ps-2">
+      <div class="count-wrapper" data-max="20" data-min="1">
+        <input
+          type="hidden"
+          :value="cart_item.quantity"
+          data-id="vr3y1"
+          data-variant-id="265595"
+        />
+        <div class="count-wrapper-inner">
+          <button data-count-increase="" @click="change_quantity(cart_item.shop,cart_item.quantity+1)">
+            <img
+              src="{{STATIC_URL}}img/icons/plus.svg"
+              alt="Increase count"
+            />
+          </button>
+          <span class="persian-number" data-count-indicator=""> 
+            <span v-text="cart_item.quantity"></span>
+          </span>
+          <button data-count-decrease="" @click="change_quantity(cart_item.shop,cart_item.quantity-1)">
+            <img
+              src="{{STATIC_URL}}img/icons/minus.svg"
+              alt="Increase count"
+            />
+          </button>
+        </div>
+      </div>
+
+      <div class="product-horizontal-price d-flex flex-column align-items-end">
+        <div>
+          <strong class="text-primary fs-5 persian-number"> 
+            <span v-text="to_price(cart_item.quantity*cart_item.shop.unit_price*(100-cart_item.shop.discount_percentage)/100)"></span>  
+          </strong>
+          <span class="text-primary">تومان</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
