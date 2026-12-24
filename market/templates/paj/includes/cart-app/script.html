@@ -111,6 +111,8 @@
       },
       to_price: (vv) => to_price(vv),
       checkout_cart: function () {
+            console.log("checkout_cart")
+
         this.can_checkout=false
         this.waiting=true
 
@@ -136,7 +138,7 @@
           this.waiting=false
           if (data.result === "SUCCEED") {
             cart_app.confirmed=true
-
+            console.log("done")
             this.can_checkout=false
             show_message(
               cart_app,
