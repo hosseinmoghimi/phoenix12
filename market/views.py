@@ -525,8 +525,9 @@ class ShopsView(View):
             context['suppliers']=SupplierRepo(request=request).list()
             context['groups']=CustomerGroupRepo(request=request).list()
             context['regions']=RegionRepo(request=request).list()
+        TEMPLATE_ROOT1='market/'
 
-        return render(request,TEMPLATE_ROOT+"shops.html",context) 
+        return render(request,TEMPLATE_ROOT1+"shops.html",context) 
      
 
 class InvoicesView(View):
