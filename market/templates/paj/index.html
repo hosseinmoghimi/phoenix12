@@ -1,5 +1,6 @@
 {% extends "paj/layout.html" %} {% block content %}
-<main class="container">
+<div class="container">
+<main class="pb-5">
   <div class="basics-outer p-0">
     <div class="basics justify-content-start flex-nowrap overflow-auto p-2">
       {% for product in home_products %}
@@ -436,5 +437,6 @@
     </div>
   </section>
 </main>
+</div>
 
 {% endblock content %} {% block script %} {% endblock script %}

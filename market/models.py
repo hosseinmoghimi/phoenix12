@@ -1,11 +1,20 @@
 from django.db import models
-from utility.models import _,LinkHelper,DateTimeHelper,ImageHelper
-from accounting.models import UnitNameEnum,CorePage,FAILED,SUCCEED,FinancialEvent
+from utility.models import _,LinkHelper,DateTimeHelper,ImageHelper,STATIC_URL
+from accounting.models import UnitNameEnum,CorePage,Category as CategoryOrigin,FAILED,SUCCEED,FinancialEvent
 from .apps import APP_NAME
 from utility.enums import ColorEnum
 from .enums import *
 
 IMAGE_FOLDER=APP_NAME+"/images/"
+def breadcrumb(category):
+    seperator=f"""<img src="{STATIC_URL}img/icons/arrow-left.svg" alt="Arrow left icon">"""
+    a=f""" <a href="{category.get_market_absolute_url()}"><h1 class="fs-6 fw-normal m-0">{category.title}</h1></a>"""
+    
+    if category.parent is None:
+        return a
+    else:
+        # return breadcrumb(category.parent)+"""<span class="mx-2">/</span>"""+a
+        return breadcrumb(category.parent)+f"""<span class="mx-2 text-muted">{seperator}</span>"""+a
 
 class MarketPerson(models.Model,LinkHelper):
     titlee=models.CharField(_("title"),null=True,blank=True, max_length=50)

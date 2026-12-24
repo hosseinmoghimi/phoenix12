@@ -413,6 +413,9 @@ class CategoryView(View):
         context=getContext(request=request)
         category_repo=CategoryRepo(request=request)
         category=category_repo.category(*args, **kwargs)
+        from .models import breadcrumb
+        breadcrumb= breadcrumb(category)
+        context['breadcrumb']=breadcrumb
         context['category']=category
         from .serializers import CategorySerializer
         category_s=json.dumps(CategorySerializer(category,many=False).data)
@@ -460,6 +463,14 @@ class ProductView(View):
         product_repo=ProductRepo(request=request)
         product =product_repo.product(*args, **kwargs)
         context['product']=product
+
+        
+        category=product.category_set.first()
+        if category is not None:
+            from .models import breadcrumb
+            breadcrumb= breadcrumb(category)
+            context['breadcrumb']=breadcrumb
+
         context.update(ProductContext(request=request,product=product))
         context[WIDE_LAYOUT]=True
         primary_shop=ShopRepo(request=request).primary_shop(product=product)
@@ -914,6 +925,7 @@ class CartView(View):
         context['cart_items_s']=cart_items_s
         context['cart_items_navbar_s']=cart_items_s
         TEMPLATE_ROOT1='market/'
+        TEMPLATE_ROOT1=TEMPLATE_ROOT
         return render(request,TEMPLATE_ROOT1+"cart.html",context) 
        
        

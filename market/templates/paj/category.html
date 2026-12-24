@@ -1,4 +1,34 @@
-{% extends "paj/layout.html" %} {% block content %}
+{% extends "paj/layout.html" %} 
+{%load static %}
+{% block content %}
+<div id="breadcrumbs">
+    <div class="d-flex align-items-center container mb-4 gap-3 py-3">
+        <a class="fs-6 text-muted" href="{% url 'market:home' %}" title="" target="_self">فروشگاه دیکو</a>
+        <img src="{% static 'img/icons/arrow-left.svg' %}" alt="Arrow left icon">
+            {{breadcrumb|safe}}
+            {% if perms.accounting.change_category %}
+            <a title="ویرایش" href="{{category.get_edit_url}}" class="mx-2" target="_blank">
+              <span class="text-warning">
+                <i class="fa fa-edit"></i>
+              </span>
+
+            </a>
+
+             <a title="حسابداری" href="{{category.get_absolute_url}}" class="mx-2" target="_blank">
+              <span class="text-info">
+                <i class="fa fa-edit"></i>
+              </span>
+
+            </a>
+
+              
+            {% endif %}
+        
+    </div>
+</div>
+<div class="container">
+  
+<main class="pb-5">
 <div class="row">
   <aside class="col-lg-3 col-sm-12 page-mobile" id="filters-wrapper">
     <a class="close-mobile mobile-only" href="#" title="" target="_self">
@@ -91,409 +121,16 @@
       </button>
     </form>
   </aside>
-  <content class="col-lg-9 col-sm-12">
-    <div class="d-flex justify-content-between mobile-only mb-2">
-      <div class="d-flex align-items-center gap-2">
-        <a
-          href="javascript:;"
-          class="d-flex align-items-center mobile-filters-toggle gap-1 rounded border bg-white px-3 py-3"
-        >
-          <div>
-            <span class="mobile-active-filters-count">0</span>
-            <img
-              src="https://ibolak.com/assets/icons/filters.svg"
-              alt="Filters icon"
-            />
-          </div>
-          فیلتر‌ها
-        </a>
-        <a
-          href="javascript:;"
-          class="d-flex align-items-center mobile-sort-toggle gap-1 rounded border bg-white px-3 py-3"
-        >
-          <img
-            src="https://ibolak.com/assets/icons/sort.svg"
-            alt="Filters icon"
-          />
-          جدیدترین
-        </a>
-      </div>
-      <div>
-        <a
-          href="javascript:;"
-          title=""
-          target="_self"
-          class="d-flex product-type align-items-center justify-content-center h-100 rounded border bg-white px-4 py-3"
-          data-target="row"
-        >
-          <img
-            src="https://ibolak.com/assets/icons/rows.svg"
-            data-row-src="https://ibolak.com/assets/icons/rows.svg"
-            data-column-src="https://ibolak.com/assets/icons/columns.svg"
-            alt="View mode"
-          />
-        </a>
-      </div>
-    </div>
-    <div
-      class="card sort-types-wrapper d-flex align-items-center justify-content-between"
-    >
-      <div class="d-flex align-items-center justify-content-start sort-types">
-        <span class="text-muted">مرتب‌سازی بر اساس:</span>
+   <content class="col-lg-9 col-sm-12">
 
-        <a
-          href="#"
-          data-active="true"
-          data-filter="sort-type"
-          data-field="published_at"
-          data-type="desc"
-          title=""
-          target="_self"
-          >جدیدترین</a
-        >
-        <a
-          href="#"
-          data-field="price"
-          data-filter="sort-type"
-          data-type="desc"
-          title=""
-          target="_self"
-          >گران‌ترین</a
-        >
-        <a
-          href="#"
-          data-field="price"
-          data-filter="sort-type"
-          data-type="asc"
-          title=""
-          target="_self"
-          >ارزان‌ترین</a
-        >
-        <a
-          href="#"
-          data-field="visit_count"
-          data-filter="sort-type"
-          data-type="desc"
-          title=""
-          target="_self"
-          >محبوب‌ترین</a
-        >
-      </div>
-      <div
-        class="d-flex align-items-center justify-content-end desktop-only gap-3"
-      >
-        <a href="#" class="product-type" data-target="column" data-active>
-          <img
-            src="https://ibolak.com/assets/icons/columns.svg"
-            alt="Columns icon"
-          />
-        </a>
-        <a href="#" class="product-type" data-target="row">
-          <img src="https://ibolak.com/assets/icons/rows.svg" alt="Rows icon" />
-        </a>
-        <div class="available-toggle">
-          <div class="form-check form-switch">
-            <input
-              class="form-check-input"
-              data-filter="quantity"
-              type="checkbox"
-              role="switch"
-            />
-            <label class="form-check-label">نمایش محصولات موجود</label>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="row rtl">
-     {% for category in categories %}
-      <div class="col-3 col-md-3 col-lg-3 my-2">
-      <div class="banner">
-        <a
-          href="{{category.get_market_absolute_url}}"
-          title="{{category.title}}"
-          target="_self"
-        >
-          <picture>
-            <!-- Source for desktop devices -->
-            <source
-              media="(min-width: 1024px)"
-              srcset="{{category.thumbnail}}"
-            />
+     {% include "paj/includes/products-app/list.html" %}
+    </content>
 
-            <!-- Source for mobile devices -->
-            <img
-              style="width: 100%"
-              src="{{category.thumbnail}}"
-              alt="{{category.title}}"
-            />
-          </picture>
-          <h5 class="text-center">
-            {{category.title}}  
-          </h5>
-        </a>
-      </div>
-    </div>
-    {% endfor %}
-
-    </div>
-
-    <div class="row" data-products>
-       
-      {% for product in category.products.all %}
-        <div class="col-lg-3 col-6 py-4">
-        <a
-          href=" {{product.get_market_absolute_url}}"
-          target="_self"
-          class="product"
-        >
-          <div class="product-image">
-            <div class="product-image-meta">
-              <span class="product-like" data-type="30" data-id="zvkmm">
-                <svg
-                  width="25"
-                  height="24"
-                  viewBox="0 0 25 24"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M15.8743 4C19.0493 4 21.1783 6.98 21.1783 9.755C21.1783 15.388 12.3393 20 12.1783 20C12.0173 20 3.17834 15.388 3.17834 9.755C3.17834 6.98 5.30734 4 8.48234 4C10.2973 4 11.4893 4.905 12.1783 5.711C12.8673 4.905 14.0593 4 15.8743 4Z"
-                    stroke="#323232"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </span>
-            </div>
-            <img
-              src="{{product.thumbnail}}"
-              alt="Product title"
-            />
-            <div class="product-image-gallery">
-              <div class="product-image-gallery-item">
-                <img
-                  src="{{product.thumbnail}}"
-                  alt="کت زنانه فوتر لامر پرنس | آی بولک"
-                />
-              </div>
-              <div class="product-image-gallery-item">
-                <img
-                  src="{{product.thumbnail}}"
-                  alt="کت زنانه فوتر لامر پرنس | آی بولک"
-                />
-              </div>
-              <div class="product-image-gallery-item">
-                <img
-                  src="{{product.thumbnail}}"
-                  alt="کت زنانه فوتر لامر پرنس | آی بولک"
-                />
-              </div>
-            </div>
-          </div>
-          <div class="product-body d-flex justify-content-between">
-            <div class="product-body-right">
-              <strong class="product-title"
-                > 
-            {{product.title}}
-                </strong
-              >
-            </div>
-            <div class="product-body-left">
-                {% if product.available %}
-                  <strong class="text-primary persian-number"> 
-            {{product.unit_price}}    
-            </strong>
-              <span class="text-muted">تومان</span>
-                {% else %}
-              <span class="text-danger">ناموجود</span>
-
-                {% endif %}
-              
-              <div class="product-discount horizontal persian-number">
-                100 ٪
-              </div>
-            </div>
-          </div>
-        </a>
-      </div>
-      {% endfor %}
-    </div>
-      <div class="pagination-wrapper">
-        <div class="ui pagination menu" role="navigation">
-          <a
-            class="item active"
-            href="https://ibolak.com/shop/categories/nb1kd/cover?page=1"
-            aria-current="page"
-            >1</a
-          >
-          <a
-            class="item"
-            href="https://ibolak.com/shop/categories/nb1kd/cover?page=2"
-            >2</a
-          >
-          <a
-            class="item"
-            href="https://ibolak.com/shop/categories/nb1kd/cover?page=3"
-            >3</a
-          >
-          <a
-            class="item"
-            href="https://ibolak.com/shop/categories/nb1kd/cover?page=4"
-            >4</a
-          >
-          <a
-            class="item"
-            href="https://ibolak.com/shop/categories/nb1kd/cover?page=5"
-            >5</a
-          >
-          <a
-            class="item"
-            href="https://ibolak.com/shop/categories/nb1kd/cover?page=6"
-            >6</a
-          >
-          <a
-            class="item"
-            href="https://ibolak.com/shop/categories/nb1kd/cover?page=7"
-            >7</a
-          >
-          <a
-            class="item"
-            href="https://ibolak.com/shop/categories/nb1kd/cover?page=8"
-            >8</a
-          >
-          <a
-            class="item"
-            href="https://ibolak.com/shop/categories/nb1kd/cover?page=9"
-            >9</a
-          >
-          <a
-            class="item"
-            href="https://ibolak.com/shop/categories/nb1kd/cover?page=10"
-            >10</a
-          >
-
-          <a class="icon item disabled" aria-disabled="true">...</a>
-
-          <a
-            class="item"
-            href="https://ibolak.com/shop/categories/nb1kd/cover?page=113"
-            >113</a
-          >
-          <a
-            class="item"
-            href="https://ibolak.com/shop/categories/nb1kd/cover?page=114"
-            >114</a
-          >
-
-          <a
-            class="icon item next"
-            href="https://ibolak.com/shop/categories/nb1kd/cover?page=2"
-            rel="next"
-            aria-label="بعدی"
-          >
-            بعدی</a
-          >
-        </div>
-      </div>
-  </content>
 </div>
 
 <div class="row mt-4">
-  <span
-    ><h2 data-start="226" data-end="290">
-      خرید لباس زنانه شیک، ترند و باکیفیت 1404 از فروشگاه لباس آی بولک<br /><br />
-    </h2>
-    <p class="" data-start="292" data-end="846">
-      اگر به دنبال تنوع، زیبایی، کیفیت و قیمت مناسب هستی، این دسته‌بندی دقیقاً
-      همون چیزیه که می‌خوای. در این صفحه از فروشگاه آی بولک، مجموعه‌ای کامل و
-      متنوع از
-      <strong data-start="446" data-end="460">لباس زنانه</strong> رو آماده کردیم
-      تا بتونی متناسب با استایل و سلیقه‌ت، بهترین انتخاب رو داشته باشی. فرقی
-      نمی‌کنه که دنبال یه تیپ راحتی خونگی باشی یا یه استایل ترند و مجلسی؛ اینجا
-      همه چیز هست. از
-      <strong data-start="637" data-end="658">تاپ و تیشرت زنانه</strong>
-      گرفته تا
-      <strong data-start="668" data-end="701"
-        >شلوار جین، مام استایل، بوتکات</strong
-      >،
-      <strong data-start="703" data-end="768"
-        >پیراهن و تونیک، شومیز، بادی، کاپشن، ترنچ‌کت، وست، شال و روسری</strong
-      >
-      و حتی
-      <strong data-start="775" data-end="798">لباس زیر و ست راحتی</strong>، همه
-      رو در یک دسته کامل و یک‌جا برات جمع کردیم. آی بولک با درک نیازهای خانم‌های
-      خوش‌سلیقه‌ای مثل تو، سعی کرده کالکشن‌هایی ارائه بده که هم مطابق با ترندهای
-      روز دنیا باشه، هم برای استفاده روزمره، مهمونی، محل کار یا دورهمی مناسب
-      باشه. تمام لباس‌ها با دقت از بین بهترین تولیدکننده‌ها و برندهای ایرانی و
-      خارجی انتخاب شدن، تا هم از نظر
-      <strong data-start="1130" data-end="1145">جنس و کیفیت</strong>
-      عالی باشن و هم از نظر
-      <strong data-start="1168" data-end="1184">طراحی و دوخت</strong>، سلیقه
-      سخت‌گیرانه‌ی خانم‌ها رو راضی کنند.
-    </p>
-    <p class="" data-start="848" data-end="1225"></p>
-    <p class="" data-start="848" data-end="1225">
-      
-    </p>
-    <p class="" data-start="848" data-end="1225"></p>
-    <p class="" data-start="1227" data-end="1974">
-      یکی از ویژگی‌های اصلی دسته‌بندی لباس زنانه آی بولک، تنوع بالا در سبک، رنگ
-      و سایز هست. چه به استایل مینیمال علاقه داشته باشی، چه عاشق رنگ‌های جسورانه
-      باشی یا دنبال لباس‌هایی با برش خاص، اینجا گزینه‌های زیادی برات وجود داره.
-      ما به خوبی می‌دونیم که هر زنی منحصر به‌فرده، پس در انتخاب محصولات سعی
-      کردیم نیاز همه تیپ‌ها و سلیقه‌ها رو پوشش بدیم. برای مثال، اگر دنبال
-      لباس‌های راحتی هستی، می‌تونی سراغ انواع
-      <strong data-start="1632" data-end="1698"
-        >ست تیشرت و شلوار، لگ، شلوارک، لباس خانگی و بادی‌های نرم و لطیف</strong
-      >
-      بری. اگر تیپ رسمی یا نیمه‌رسمی می‌خوای، بخش‌های مربوط به
-      <strong data-start="1756" data-end="1804"
-        >شومیز، بلوز، پیراهن، کت زنانه، سرهمی و پالتو</strong
-      >
-      رو از دست نده. حتی برای استایل خیابونی و ترندی، ما یه کالکشن کامل از
-      <strong data-start="1874" data-end="1942"
-        >هودی، سویشرت، جین نیم بگ و مام فیت، اورال اسپرت و وست گلدوزی
-        شده</strong
-      >
-      داریم که استایلت رو خاص می‌کنه.<br /><br />
-    </p>
-    <p class="" data-start="1976" data-end="2391">
-      از نظر
-      <strong data-start="1983" data-end="2002">قیمت لباس زنانه</strong>
-      هم آی بولک همیشه تلاش کرده تا با حفظ کیفیت، قیمت‌ها رو رقابتی نگه داره.
-      یعنی چی؟ یعنی شما می‌تونی با خیال راحت، از بین لباس‌های خوش‌دوخت، ترند و
-      با کیفیت، انتخاب کنی بدون اینکه نگران قیمت‌های نجومی باشی. در کنار قیمت
-      منصفانه، ما مرتب تخفیف‌های ویژه هم داریم که خرید رو برات شیرین‌تر می‌کنه.
-      ضمن اینکه ارسال سریع، پشتیبانی آنلاین و ضمانت بازگشت کالا، خیال تو رو از
-      خرید اینترنتی راحت کرده. اگر بارها و بارها لباس از سایت‌های مختلف سفارش
-      دادی ولی از فیت بودن، جنس یا حتی رنگ واقعی‌ش ناراضی بودی، آی بولک اینجاست
-      تا تجربه‌ای متفاوت از خرید لباس زنانه آنلاین بهت بده. عکس‌ها واقعی، سایزها
-      استاندارد و اطلاعات هر محصول دقیق نوشته شده، تا بتونی با اطمینان بیشتر
-      انتخاب کنی. حتی در صورتی که سوال یا تردیدی داشتی، تیم پشتیبانی ما همیشه
-      آماده راهنمایی هست.
-    </p>
-    <p class="" data-start="1976" data-end="2391"></p>
-    <p class="" data-start="1976" data-end="2391"></p>
-    <p class="" data-start="1976" data-end="2391">
-      
-    </p>
-    <p class="" data-start="1976" data-end="2391"></p>
-    <p class="" data-start="1976" data-end="2391"></p>
-    <p class="" data-start="2753" data-end="3019">
-      ما در آی بولک باور داریم که لباس فقط پوشش نیست؛ یه ابزار قدرتمنده برای
-      نشون دادن شخصیت، اعتمادبه‌نفس و حال خوب یک زن. برای همین، این دسته‌بندی
-      طوری طراحی شده که نه‌تنها همه نیازهای پوششی شما رو جواب بده، بلکه بتونه
-      توی استایل، حس و حال و حتی روزت هم تاثیر بذاره. حالا وقتشه بدون استرس و
-      وقت تلف کردن بین فروشگاه‌های مختلف، بیای و از بین این همه مدل، اون
-      لباس‌هایی که منتظرشن تو بهشون استایل بدی رو انتخاب کنی. این دسته‌بندی،
-      همه‌ی لباس‌هایی که برای کامل کردن کمدت نیاز داری، یک‌جا و طبقه‌بندی‌شده
-      برات آورده تا خریدت سریع‌تر، راحت‌تر و حرفه‌ای‌تر بشه.
-    </p>
-    <p class="" data-start="3021" data-end="3309"></p>
-    <h3 class="" data-start="3316" data-end="3356"></h3
-  ></span>
+   {{category.description|safe}}
+</div>
+</main>
 </div>
 {% endblock content %}

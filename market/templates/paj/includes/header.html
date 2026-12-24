@@ -5,7 +5,7 @@
           <div class="d-flex align-items-center">
             <a href="/" title="" target="_self">
               <img
-                src="https://ibolak.com/storage/image/2024/6/1718807353-TCMlDRbPFbA1CHFG.svg"
+                src="{% static 'img/icons/logo.svg' %}"
                 height="50"
                 alt="آی‌بولک"
               />
@@ -230,13 +230,39 @@
               class="btn btn-outline-secondary btn-with-icon fs-7"
             >
               <img
-                src="https://ibolak.com/assets/icons/basket.svg"
+                src="{% static 'img/icons/basket.svg' %}"
                 alt="Basket icon"
               />
               <span>سبد خرید</span>
-              <span class="btn-badge bg-light" id="basket-count-badge">0</span>
+              {% if items_in_cart_count %}
+                
+              <span class="btn-badge bg-light" id="basket-count-badge">
+                {{items_in_cart_count}}
+              </span>
+              {% endif %}
             </a>
-            {% else %}
+            {% endif %}
+
+            {% if me_supplier %}
+                <a
+              href="{{me_supplier.get_absolute_url}}"
+              title=""
+              target="_self"
+              class="btn btn-outline-secondary btn-with-icon fs-7 mx-2"
+            >
+              <img
+              class="rounded-circle"
+                src="{{me_supplier.person_account.person.image}}"
+                width="25"
+                alt="Basket icon 22"
+              />
+              <span>
+                {{me_supplier.person_account.person.full_name}}
+              </span> 
+            </a>
+            {% endif %}
+            
+            {% if not me_person %}
             <a
               href="{% url 'authentication:login' %}"
               title=""

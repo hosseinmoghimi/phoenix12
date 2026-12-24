@@ -1,55 +1,18 @@
-{% extends "paj/layout.html" %} {% load static %} {% block breadcrumb %}
+{% extends "paj/layout.html" %} {% load static %}  {% block content %}
+{% if breadcrumb %}
 <div id="breadcrumbs">
-  <div>{{product.category_set.last.get_market_breadcrumb_link|safe}}</div>
-  <div class="d-flex align-items-center container mb-4 gap-3 py-3">
-    <a class="fs-6 text-muted" href="https://ibolak.com" title="" target="_self"
-      >فروشگاه آی‌بولک</a
-    >
-    <img
-      src="https://ibolak.com/assets/icons/arrow-left.svg"
-      alt="Arrow left icon"
-    />
-    <a
-      href="https://ibolak.com/shop/categories/jbqkb/%D9%84%D8%A8%D8%A7%D8%B3-%D8%B2%D9%86%D8%A7%D9%86%D9%87"
-      title="زنانه"
-      target="_self"
-      >زنانه</a
-    >
-    <img
-      src="https://ibolak.com/assets/icons/arrow-left.svg"
-      alt="Arrow left icon"
-    />
-    <a
-      href="https://ibolak.com/shop/categories/nb1kd/cover"
-      title="بالاپوش"
-      target="_self"
-      >بالاپوش</a
-    >
-    <img
-      src="https://ibolak.com/assets/icons/arrow-left.svg"
-      alt="Arrow left icon"
-    />
-    <a
-      href="https://ibolak.com/shop/categories/wd3wb/sweater"
-      title="پلیور، دورس، بافت"
-      target="_self"
-      >پلیور، دورس، بافت</a
-    >
-    <img
-      src="https://ibolak.com/assets/icons/arrow-left.svg"
-      alt="Arrow left icon"
-    />
-    <span> {{product.title}} </span>
-  </div>
+    <div class="d-flex align-items-center container mb-4 gap-3 py-3">
+        <a class="fs-6 text-muted" href="{% url 'market:home' %}" title="" target="_self">فروشگاه دیکو</a>
+        <img src="{% static 'img/icons/arrow-left.svg' %}" alt="Arrow left icon">
+            {{breadcrumb|safe}}
+        
+    </div>
 </div>
-
-<p class="bg-lighter mobile-only color-diff-warning col-12 rounded p-4">
-  با توجه به تفاوت رنگ در صفحه نمایش و واقعیت، ممکن است رنگ محصولات تا ۲۰٪ متغیر
-  باشد
-</p>
-
-{% endblock breadcrumb %} {% block content %}
-<main class="container">
+  
+{% endif %}
+<div class="container">
+  
+<main class="pb-5">
   <div class="card single-product-header">
     <div class="row flex-nowrap">
       <div class="col-lg-5">
@@ -975,6 +938,7 @@
 
 
 </main>
+</div>
 {% endblock content %} 
 {% block script %}
 

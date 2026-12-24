@@ -769,7 +769,7 @@ class Category(models.Model,LinkHelper,ImageHelper):
     thumbnail_origin = models.ImageField(_("Thumbnail"), upload_to=IMAGE_FOLDER+'category/thumbnail/',null=True, blank=True, height_field=None, width_field=None, max_length=None)
     products=models.ManyToManyField("product",blank=True, verbose_name=_("products"))
     header_origin = models.ImageField(_("تصویر سربرگ"), upload_to=IMAGE_FOLDER+'category/header/',null=True, blank=True, height_field=None, width_field=None, max_length=None)
-
+    description=HTMLField(_("description"),null=True,blank=True, max_length=5000)
     def delete(self):
         if self.parent is not None:
             for p in self.products.all():
