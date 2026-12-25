@@ -4,8 +4,16 @@
 {% include "paj/includes/head.html" %}
 
   <body class="home-page farsi"> 
-{% include "paj/includes/banner.html" %}
-{% include "paj/includes/header.html" %}
+    
+    {% if not NO_BANNER %}
+    {% include "paj/includes/banner.html" %}
+    {% endif %}
+
+    
+    
+    {% if not NO_HEADER %}
+    {% include "paj/includes/header.html" %}
+    {% endif %}
 
 
   {% block content %}
@@ -16,7 +24,11 @@
 {% include "paj/includes/modals.html" %}
   
 {% endif %}
+
+{% if not NO_FOOTER %}
 {% include "paj/includes/footer.html" %}
+{% endif %}
+
 {% include "paj/includes/mobile-tabs.html" %}
   
 

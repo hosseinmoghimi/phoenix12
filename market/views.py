@@ -901,6 +901,9 @@ class CartView(View):
     def get(self,request,*args, **kwargs):
         context=getContext(request=request)
         customer =CustomerRepo(request=request).customer(*args, **kwargs)
+        context['NO_FOOTER']=True
+        context['NO_BANNER']=True
+        context['NO_HEADER']=True
         context['customer']=customer
         if customer is None:
             msg={}
