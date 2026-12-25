@@ -483,13 +483,13 @@ class ProductView(View):
         me_customer=CustomerRepo(request=request).me
         shops=ShopRepo(request=request).list(product_id=product.id)
         if len(shops)>0:
-            context['expand_shops']=True
+            context['expand_shops']=True 
 
         if me_supplier is not None:
             context.update(AddShopContext(request=request))
 
 
-        if me_customer is not None:
+        if me_customer is not None and len(shops)>0:
             context['add_cart_line_form']=AddCartLineForm()
  
 

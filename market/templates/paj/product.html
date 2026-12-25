@@ -624,30 +624,22 @@
               </p> 
             </div>
 
-            <div class="d-flex justify-content-end align-items-center gap-2">
-              <a
-                href="javascript:;"
-                title=""
-                target="_self"
-                class="btn btn-lighter desktop-only px-5 py-3"
-                data-bs-toggle="modal"
-                data-bs-target="#sizingModal"
-              >
-                <img
-                  src="https://ibolak.com/assets/icons/ruler.svg"
-                  alt="Ruler icon"
-                  class="ms-2"
-                />
-                <span>جدول سایزبندی</span>
-              </a>
-              
-              <btn   
+{% if add_cart_line_form %}
+  
+  
+            <div class="d-flex justify-content-end align-items-center gap-2" id="add-to-cart-app">
+               <select class="form-control" name="" id="">
+                <option v-for="shop in shops" :value="shop.supplier.id" v-text="shop.supplier.title"></option>
+               </select>
+              <span v-text="message"></span>
+              <button 
+              @click="add_to_cart()"
                 class="btn btn-primary buy-action   {% if primary_shop %} {% else %}disabled {% endif %} px-5 py-3"
                  
                 id="buy-action-btn"
               >
                 <img
-                  src="https://ibolak.com/assets/icons/basket.svg"
+                  src="{{STATIC_URL}}img/icons/basket.svg"
                   class="ms-2"
                   alt="Basket icon"
                 />
@@ -658,8 +650,9 @@
                 {% endif %}
 
                 
-            </btn>
+            </button>
             </div>
+{% endif %}
           </div>
         </section>
       </div>
@@ -1220,6 +1213,13 @@
   {% if shops %}
   
       {% include 'market/includes/product-shops-app/script.html' %} 
+  {% endif %}
+
+
+  
+  {% if add_cart_line_form %}
+  
+      {% include 'paj/includes/add-to-cart-app/script.html' %} 
   {% endif %}
 
 {% endblock script %}
