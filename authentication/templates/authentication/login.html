@@ -13,6 +13,18 @@
 
     <title>Login</title>
     <meta charset="utf-8">
+
+    
+  {% if farsi_font_name %}
+  <link
+    href="{{STATIC_URL}}leo/css/font-farsi-{{farsi_font_name}}.css"
+    rel="stylesheet"
+  />
+  {% else %}
+  <link href="{% static 'leo/css/font-farsi.css' %}" rel="stylesheet" />
+  {% endif %}
+
+
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'vendor/css/font-awesome.min.css' %}">
@@ -42,19 +54,10 @@
                             
                             <div class="d-flex">
                                 <div class="w-100">
-                                    <h3 class="mb-4 text-center">ورود به حساب کاربری دیکو</h3>
+                                    <h3 class="mb-4 text-center farsi">ورود به حساب کاربری دیکو</h3>
 
                                 </div>
-                                <div class="w-100">
-                                    <p class="social-media d-flex justify-content-end">
-                                        <a href="#"
-                                            class="social-icon d-flex align-items-center justify-content-center"><span
-                                                class="fa fa-facebook"></span></a>
-                                        <a href="#"
-                                            class="social-icon d-flex align-items-center justify-content-center"><span
-                                                class="fa fa-twitter"></span></a>
-                                    </p>
-                                </div>
+                                 
                             </div>
 
                             {% if messages %}
@@ -67,7 +70,7 @@
                             </div>
                             {% endif %}
                             <form method="POST" id="login-app" action="{% url 'authentication:login' %}"
-                                class="signin-form">
+                                class="farsi signin-form">
                                 {% csrf_token %}
                                 {% if next %}
 
@@ -75,12 +78,12 @@
                                 {% endif %}
                                 <div class="form-group mt-3">
                                     <input type="text" class="form-control" name="username" required>
-                                    <label class="form-control-placeholder" for="username">Username</label>
+                                    <label class="form-control-placeholder" for="username">نام کاربری</label>
                                 </div>
                                 <div class="form-group">
                                     <input id="password-field" type="password" name="password" class="form-control"
                                         required>
-                                    <label class="form-control-placeholder" for="password-field">Password</label>
+                                    <label class="form-control-placeholder" for="password-field">کلمه عبور</label>
                                     <span toggle="#password-field"
                                         class="fa fa-fw fa-eye field-icon toggle-password"></span>
                                 </div>
@@ -90,26 +93,34 @@
                                         <img v-if="!show_login_btn" alt="loading, Please wait" width="48" src="{% static 'leo/img/loading.gif' %}" alt="">
                                     </div>
                                     <button type="submit" v-show="show_login_btn" @click="show_login_btn=false"
-                                        class="form-control btn btn-primary rounded submit px-3">Sign
-                                        In</button>
+                                        class="farsi form-control btn btn-primary rounded submit px-3">
+                                        ورود
+                                        </button>
                                 </div>
                                 <div class="form-group d-md-flex">
                                     <div class="w-50 text-left">
-                                        <label class="checkbox-wrap checkbox-primary mb-0">Remember Me
+                                        <label class="checkbox-wrap checkbox-primary mb-0">
+                                            مرا بخاطر بسپار
                                             <input type="checkbox" checked>
                                             <span class="checkmark"></span>
                                         </label>
                                     </div>
                                     <div class="w-50 text-md-right">
-                                        <a href="{% url 'authentication:change_password' %}">Forgot Password</a>
+                                        <a href="{% url 'authentication:change_password' %}">
+                                            کلمه عبور را فراموش کرده ام.
+                                             
+                                        </a>
                                     </div>
                                 </div>
                             </form>
-                            <p class="text-center">Not a member? <a href="{% url 'authentication:register' %}">Sign
-                                    Up</a></p>
+                            <p class="text-center farsi"> <a href="{% url 'authentication:register' %}">
+                                ثبت نام میکنم
+                                </a></p>
 
-                            <p class="text-center">change password? <a
-                                    href="{% url 'authentication:change_password' %}">Change Password</a></p>
+                            <p class="text-center farsi"> <a
+                                    href="{% url 'authentication:change_password' %}">
+                                میخوام پسوردمو عوض کنم.
+                                </a></p>
                         </div>
                     </div>
                 </div>
