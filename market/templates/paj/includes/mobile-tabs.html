@@ -231,7 +231,7 @@
     {% else %}
        
   <a
-    href="{% url 'authentication:login' %}"
+    href="{% url 'authentication:login' %}?next=/market/"
     title="سبد خرید شما"
     target="_self"
     class=""
@@ -275,7 +275,7 @@
     {% endif %}
 
   <a
-    href="{% if me_customer %}{{me_customer.get_absolute_url}}{% else %}{% url 'authentication:login' %}{% endif %}"
+    href="{% if me_customer %}{{me_customer.get_absolute_url}}{% else %}{% url 'authentication:login' %}?next=/market/{% endif %}"
     title="پروفایل کاربری"
     target="_self"
     class=""
