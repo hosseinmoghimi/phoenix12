@@ -50,7 +50,7 @@ class ShopSerializer(serializers.ModelSerializer):
     group=CustomerGroupSerializer()
     class Meta:
         model=Shop
-        fields=['id','group','region','specifications','supplier','discount_percentage','unit_price','product','unit_name','quantity','available','persian_start_date','persian_end_date', 'get_absolute_url','get_edit_url','get_delete_url']
+        fields=['id','group','region','specifications','available','supplier','discount_percentage','unit_price','product','unit_name','quantity','available','persian_start_date','persian_end_date', 'get_absolute_url','get_edit_url','get_delete_url']
  
 
 class CustomerSerializer(serializers.ModelSerializer):

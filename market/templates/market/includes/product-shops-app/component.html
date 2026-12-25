@@ -86,7 +86,7 @@
     <div class="col-md-2">
  <div>
             <small class="text-muted"> گروه </small>
-            <a
+            <a  
               :href="shop.group.get_absolute_url"
               :class="'badge badge-'+shop.group.color"
             >
@@ -100,6 +100,11 @@
               <small class=" " v-text="shop.specifications"></small>
 
           </div>
+            
+            <span v-text="shop.available">
+          </span>
+          عدد موجود در انبار
+         
     </div>
     <div class="col-md-3">
       <div v-if="shop.available>0">
