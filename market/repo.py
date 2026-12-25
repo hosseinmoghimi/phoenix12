@@ -666,6 +666,8 @@ class CartItemRepo():
             cart_item=CartItem(customer_id=me_customer.id,quantity=0) 
 
         cart_item.shop_id=shop_id
+        if cart_item.quantity>cart_item.shop.available:
+            return FAILED,'موجودی کالا در انبار کمتر از صفارش شماست.',None,None
         cart_item.quantity=quantity
         (result,message,cart_item)=cart_item.save() 
         cart_items=CartItem.objects.filter(customer_id=me_customer.id)
