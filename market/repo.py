@@ -669,6 +669,8 @@ class CartItemRepo():
         cart_item.quantity=quantity
         (result,message,cart_item)=cart_item.save() 
         cart_items=CartItem.objects.filter(customer_id=me_customer.id)
+        if result==SUCCEED:
+            message='با موفقیت به سبد خرید شما اضافه شد.'
 
         return result,message,cart_item,cart_items
  

@@ -611,47 +611,12 @@
               </p>
             </template>
 
-            <div
-              id="product-price-wrapper"
-              class="d-flex flex-column align-items-end"
-            >
-              <p
-                class="text-primary single-product-price fw-bold fs-3 persian-number m-0"
-              >
- 
-                {% include "paj/includes/product-app/main-shop.html" %}
-
-              </p> 
-            </div>
+           
 
 {% if add_cart_line_form %}
+  {% include "paj/includes/add-to-cart-app/card.html" %}
   
-  
-            <div class="d-flex justify-content-end align-items-center gap-2" id="add-to-cart-app">
-               <select class="form-control" name="" id="">
-                <option v-for="shop in shops" :value="shop.supplier.id" v-text="shop.supplier.title"></option>
-               </select>
-              <span v-text="message"></span>
-              <button 
-              @click="add_to_cart()"
-                class="btn btn-primary buy-action   {% if primary_shop %} {% else %}disabled {% endif %} px-5 py-3"
-                 
-                id="buy-action-btn"
-              >
-                <img
-                  src="{{STATIC_URL}}img/icons/basket.svg"
-                  class="ms-2"
-                  alt="Basket icon"
-                />
-                {% if primary_shop %} 
-                <span>افزودن به سبد خرید</span>
-                {% else %}
-                <span>ناموجود</span>
-                {% endif %}
-
-                
-            </button>
-            </div>
+          
 {% endif %}
           </div>
         </section>

@@ -1,0 +1,65 @@
+<div id="add-to-cart-app" class="row"> 
+
+<div  id="product-price-wrapper" class="col-6  d-flex flex-column align-items-end">
+  <p class="text-primary single-product-price fw-bold fs-3 persian-number m-0">
+    {% load to_price %} {% if primary_shop %} {% if primary_shop.value %}
+    <span style="text-decoration: line-through" class="mx-2">
+      {% if SHOW_TUMAN %} {{primary_shop.unit_price|to_price_tuman}} {% else %}
+      {{primary_shop.unit_price|to_price}} {% endif %}
+    </span>
+    <span>
+      {% if SHOW_TUMAN %} {{primary_shop.value|to_price_tuman}}
+      {{CURRENCY_TUMAN}} {% else %} {{primary_shop.value|to_price}} {{CURRENCY}}
+      {% endif %}
+    </span>
+
+    {% else %}
+    <span>
+      {% if SHOW_TUMAN %} {{primary_shop.unit_price|to_price_tuman}}
+      {{CURRENCY_TUMAN}} {% else %} {{primary_shop.unit_price|to_price}}
+      {{CURRENCY}} {% endif %}
+    </span>
+
+    {% endif %} {% else %} ناموجود {% endif %}
+  </p>
+</div>
+
+<div
+  class="d-flex justify-content-end align-items-center gap-2 col-6"
+  
+>
+  <select class="form-control" name="" id="" v-if="shops.length>1">
+    <option
+      v-for="shop in shops"
+      :value="shop.supplier.id"
+      v-text="shop.supplier.title"
+    ></option>
+  </select>
+
+  <button
+    @click="add_to_cart()"
+    class="btn btn-primary buy-action {% if primary_shop %} {% else %}disabled {% endif %} px-5 py-3"
+    id="buy-action-btn"
+  >
+    <img
+      src="{{STATIC_URL}}img/icons/basket.svg"
+      class="ms-2"
+      alt="Basket icon"
+    />
+    {% if primary_shop %}
+    <span>
+         خرید
+        از 
+        {{primary_shop.supplier.title}}
+        </span>
+    {% else %}
+    <span>ناموجود</span>
+    {% endif %}
+  </button>
+
+</div>
+<div v-if="message.show" class="col-12">
+    
+    {% include "utility/includes/message.html" %}
+</div>
+</div>

@@ -28,9 +28,9 @@
       <div
         class="d-flex align-items-center justify-content-end product-horizontal-variants col-auto gap-2 ps-0"
       >
-      <a :href="cart_item.shop.supplier.get_absolute_url" target="_blank">
+      <a title="فروشنده" :href="cart_item.shop.supplier.get_absolute_url" target="_blank">
 
-        <span class="bg-lighter rounded-2 px-3 py-2">فروشنده: 
+        <span class="bg-lighter rounded-2 px-3 py-2"> 
           <img :src="cart_item.shop.supplier.person_account.person.image" width="24" alt="">
           <span v-text="cart_item.shop.supplier.title"></span>
         </span>

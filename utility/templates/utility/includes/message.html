@@ -5,6 +5,9 @@
         <img src="{% static 'leo/img/loading.gif' %}" width="64" alt="">
     </div>
 </div>
+<div v-if="message.label">
+    <span v-html="message.label"></span>
+</div>
 <div v-if="message.show" :class="'farsi text-right alert alert-'+message.color">
     <h5 :class="'text-'+message.color" v-html="message.title">
     </h5>

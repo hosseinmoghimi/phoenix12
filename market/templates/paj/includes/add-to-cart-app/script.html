@@ -4,13 +4,14 @@
   let add_to_cart_app=new Vue({
     el:"#add-to-cart-app",
     data:{
-      message:"ffffff",
+      message:{show:false},
       shops:shops_for_add_to_cart_app,
       shop_id:0,
+      waiting:false,
     }, 
     methods:{
       add_to_cart:function(){
-        this.message="ddfsdferwtergfds"
+        // this.message="ddfsdferwtergfds"
         console.log(this.shop_id)
 
 
@@ -27,12 +28,13 @@
                         if (typeof cart_items_navbar_app != "undefined") {
                             cart_items_navbar_app.cart_items.push(data.cart_item)
                         }
-                        // show_message(add_to_cart_app, "موفقیت آمیز", data.message, "success", 5000)
+
+                        show_message(add_to_cart_app, "موفقیت آمیز", data.message, "success", 1000)
                     }
 
                     if (data.result != "SUCCEED") {
 
-                        // show_message(add_to_cart_app, "خطا", data.message, "danger", 5000)
+                        show_message(add_to_cart_app, "خطا", data.message, "danger", 5000)
                     }
                 })
 
@@ -47,6 +49,11 @@
         add_to_cart_app.shop_id=0
         if(shops_for_add_to_cart_app.length>0){
             add_to_cart_app.shop_id=shops_for_add_to_cart_app[0].id
+            if(shops_for_add_to_cart_app.length==1){
+                add_to_cart_app.message.label=shops_for_add_to_cart_app[0].supplier.title
+                // add_to_cart_app.message.show=true
+                // add_to_cart_app.message.color="info"
+            }
         }
     })
 </script>
