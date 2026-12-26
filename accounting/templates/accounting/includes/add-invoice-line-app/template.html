@@ -101,7 +101,7 @@
           <div class="row">
 
 
-            <div class="col-md-12">
+            <div class="col-md-6">
               <div class="form-group">
                 <label for="">آیتم</label>
                 <select disabled v-model="invoice_line_item_id" class="form-control">
@@ -113,23 +113,13 @@
             </div>
 
 
-            <div class="col-md-4">
+            <div class="col-md-3">
               <div class="form-group">
                 <label for="">تعداد</label>
                 <input v-model="quantity" type="text" class="form-control" />
               </div>
             </div>
-            <div class="col-md-4">
-              <div class="form-group">
-                <label for="">واحد</label>  
-                <select v-model="unit_name" class="form-control">
-                  <option v-for="unit_name11 in unit_names" :nalue="unit_name11" v-text="unit_name11"></option>
-                </select>
-              <input v-model="unit_name" type="text" class="form-control" />
-
-              </div>
-            </div>
-            <div class="col-md-4">
+            <div class="col-md-3">
               <div class="form-group">
                 <label for="">قیمت
                   <small class="text-secondary my-2">
@@ -140,8 +130,18 @@
                 <input v-model="unit_price" type="number" class="form-control" />
               </div>
             </div>
+            <div class="col-md-3">
+              <div class="form-group">
+                <label for="">واحد</label>  
+                <select v-model="unit_name" class="form-control">
+                  <option v-for="unit_name11 in unit_names" :nalue="unit_name11" v-text="unit_name11"></option>
+                </select>
+              <input v-model="unit_name" type="text" class="form-control" />
 
-            <div class="col-md-4">
+              </div>
+            </div>
+
+            <div class="col-md-3">
               <div class="form-group">
                 <label for="">
                   درصد تخفیف
@@ -153,7 +153,7 @@
                 <input max="100" min="0" v-model="discount_percentage" type="number" class="form-control" />
               </div>
             </div>
-              <div class="col-md-4">
+              <div class="col-md-3">
               <div class="form-group">
                 <label for="">وضعیت</label>
                 <select class="form-control" v-model="status" >
@@ -166,15 +166,15 @@
               </div>
             </div>
 
-            <div class="col-md-12"></div>
-
-            <div class="col-md-4">
+            <div class="col-md-3">
               <div class="form-group">
                 <label for=""> ضریب </label>
                 <input  min="0" v-model="coef" type="number" class="form-control" />
               </div>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-12"></div>
+
+            <div class="col-md-3">
               <div class="form-group">
                 <label for="">ذخیره قیمت در آیتم</label>
                 <input type="checkbox" class="form-control" v-model="save" />
@@ -186,25 +186,21 @@
                 <input type="checkbox" class="form-control" v-model="default_price" />
               </div>
             </div>
+              <div class="col-md-3  text-muted">
+              <span v-text="to_price(unit_price)+'*'+quantity+'='+to_price(unit_price*quantity)"></span>
 
-            <div class="col-md-12">
+              {{CURRENCY}}
+            </div>
+
+            <div class="col-md-3">
                 <div class="form-group">
                   <label for="">توضیحات</label>
                   <input type="text" class="form-control" v-model="description" />
                 </div>
 
             </div>
-            <div class="col-md-12  text-muted">
-              <span v-text="to_price(unit_price)+'*'+quantity+'='+to_price(unit_price*quantity)"></span>
-
-              {{CURRENCY}}
-            </div>
-
-             <div class="col-md-12">
-              <span v-text="to_price(unit_price)+'*'+quantity+'='+to_price(unit_price*quantity*(100-discount_percentage)/100)"></span>
-
-              {{CURRENCY}}
-            </div>
+          
+ 
 
             <div class="col-md-12" v-if="show_add_btn && quantity>0 && unit_price>0">
               <button class="btn btn-success" type="submit">
