@@ -4,6 +4,13 @@
   </div>
 
   <div class="card-body">
+    <h5>
+  <a href="{{product.get_market_absolute_url}}">
+    لینک 
+    فروشگاه  
+  </a>
+</h5>
+
     {% for product_category in product.category_set.all %}
     <div class="rtl text-right">
       دسته بندی : {{product_category.get_breadcrumb_link|safe}}

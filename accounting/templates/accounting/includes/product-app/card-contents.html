@@ -1,3 +1,5 @@
+
+
 {% include "accounting/includes/invoice-line-item-app/card-contents.html" %}
 <h5>
   <a href="{% url 'accounting:product' pk=product.id %}">
@@ -5,11 +7,7 @@
   </a>
 </h5>
 
-<h5>
-  <a href="{{product.get_market_absolute_url}}">
-    فروشگاه  
-  </a>
-</h5>
+
 
 {% if product.brand %}
   
