@@ -35,7 +35,7 @@
       address: "{{invoice.address}}",
       postal_code: "{{invoice.postal_code}}",
       status: "{{invoice.status}}",
-      variz_info: "{{invoice.variz_info}}",
+      variz_info: "{% if invoice.variz_info %}{{invoice.variz_info}}{% endif %}",
       
       bedehkar: edit_invoice_app_bedehkar ,
       bestankar: edit_invoice_app_bestankar ,

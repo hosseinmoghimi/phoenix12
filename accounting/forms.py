@@ -187,8 +187,8 @@ class AddPersonCategoryForm(forms.Form):
  
 class EditInvoiceForm(EditFinancialEventForm):
     invoice_id=forms.IntegerField(required=True)
-    invoice_lines=forms.CharField(max_length=2000, required=False)
-    variz_info=forms.CharField(max_length=200, required=True)
+    invoice_lines=forms.CharField(max_length=2000, required=True)
+    variz_info=forms.CharField(max_length=200, required=False)
 
 
 class AddProductSpecificationForm(forms.Form):
