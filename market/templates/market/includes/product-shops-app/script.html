@@ -24,7 +24,8 @@
           shop_id: shop.id,
           quantity: parseInt(this.quantity),
           csrfmiddlewaretoken: csrfmiddlewaretoken,
-        };
+        }
+        console.log(payload)
         let posting = $.post(url, payload);
         posting.done(function (data) {
           comment_component.waiting = false;

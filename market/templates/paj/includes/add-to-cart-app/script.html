@@ -7,6 +7,7 @@
       message:{show:false},
       shops:shops_for_add_to_cart_app,
       shop_id:0,
+      quantity:1,
       waiting:false,
     }, 
     methods:{
@@ -48,9 +49,9 @@
         
         add_to_cart_app.shop_id=0
         if(shops_for_add_to_cart_app.length>0){
-            add_to_cart_app.shop_id=shops_for_add_to_cart_app[0].id
+            add_to_cart_app.shop_id=parseInt("{{primary_shop.id}}")
             if(shops_for_add_to_cart_app.length==1){
-                add_to_cart_app.message.label=shops_for_add_to_cart_app[0].supplier.title
+                add_to_cart_app.message.label="{{primary_shop.supplier.title}}"
                 // add_to_cart_app.message.show=true
                 // add_to_cart_app.message.color="info"
             }
