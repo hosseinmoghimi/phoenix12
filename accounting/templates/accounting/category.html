@@ -6,11 +6,15 @@
   
   <div class="text-center rtl">
     
+    <a href="{% url 'accounting:category' pk=0 %}">خانه</a>
+    <span class="mx-2">
+    /
+
+    </span>
     {% if category.parent %}
     
     {{category.get_breadcrumb_link|safe}}
     {% else %}
-    <a href="{% url 'accounting:category' pk=0 %}">خانه</a>
     {% endif %}
   </div>
 

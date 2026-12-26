@@ -17,6 +17,29 @@ from .forms import *
 from .repo import FinancialYearRepo,ProductSpecificationRepo,PersonAccountRepo
 from .serializers import FinancialYearSerializer,ProductSpecificationSerializer,PersonAccountSerializer,PersonCategorySerializer
  
+class TransferCategoryProductsToNewCategoryApi(APIView):
+    def post(self,request,*args, **kwargs):
+        context={}
+        result=FAILED
+        message=""
+        log=111
+        context['result']=FAILED 
+        log=223
+        from utility.message import INVALID_FORM_VALUE_MESSAGE
+        message=INVALID_FORM_VALUE_MESSAGE
+        transfer_products_to_category_form=TransferCategoryProductsToNewCategoryForm(request.POST)
+        if transfer_products_to_category_form.is_valid():
+            log=333
+            cd=transfer_products_to_category_form.cleaned_data
+            leolog(cd=cd)
+            result,message,destination_category=CategoryRepo(request=request).transfer_category_products_to_new_category(**cd)
+            if result==SUCCEED:
+                context['destination_category']=CategorySerializer(destination_category,many=False).data
+        context['message']=message
+        context['result']=result
+        context['log']=log
+        return JsonResponse(context)
+
 class AddProductToCategoryApi(APIView):
     def post(self,request,*args, **kwargs):
         context={}

@@ -9,3 +9,4 @@ class CreateFileForm(forms.Form):
 
 class OpenFolderForm(forms.Form):
     folder_id=forms.IntegerField(required=True)
+    

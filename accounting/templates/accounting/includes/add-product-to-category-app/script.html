@@ -5,10 +5,36 @@
             product_id:"",
             product_barcode:"",
             product: {},
+            destination_category_id:0,
             message: { show: false },
         },
         methods: {
-             
+             transfer_my_products_to_category:function(){
+                     let payload = {
+                    csrfmiddlewaretoken: csrfmiddlewaretoken,
+                    destination_category_id: parseInt(this.destination_category_id),
+                    sourse_category_id: parseInt("{{category.id}}"),
+                }
+                console.log(payload)
+                let url = "{% url 'accounting:transfer_category_products_to_new_category' %}"
+                let posting = $.post(url, payload)
+                posting.done(data => {
+                    console.log(data)
+                    console.log(data.destination_category)
+                    if (data.result === "SUCCEED") {
+                        show_message(add_product_to_category_app,'موفقیت آمیز',data.message,"success",3000)
+                        if(typeof products_app != 'undefined')
+                            products_app.products.push(data.product)
+                    }
+                    if (data.result != "SUCCEED") {
+                        show_message(add_product_to_category_app,'خطا',data.message,"danger",3000)
+                         
+                    }
+
+                })
+          
+
+             },
             add_product_to_category: function () {
                 let payload = {
                     csrfmiddlewaretoken: csrfmiddlewaretoken,

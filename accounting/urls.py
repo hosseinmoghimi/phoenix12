@@ -94,6 +94,7 @@ urlpatterns = [
     
     
     path('add-product-to-category/',login_required(apis.AddProductToCategoryApi.as_view()),name="add_product_to_category"),
+    path('transfer-category_products-to-new_category/',login_required(apis.TransferCategoryProductsToNewCategoryApi.as_view()),name="transfer_category_products_to_new_category"),
     
     path('invoices/',login_required(views.InvoicesView.as_view()),name="invoices"),
     path('invoice/<int:pk>/',login_required(views.InvoiceView.as_view()),name="invoice"),

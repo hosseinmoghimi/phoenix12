@@ -3063,6 +3063,7 @@ class CategoryRepo():
             result=SUCCEED
             message="با موفقیت انتخاب شد"
         return result,message,category,categories,products
+    
     def list(self,*args, **kwargs):
         objects=self.objects
         if "search_for" in kwargs:
@@ -3240,6 +3241,38 @@ class CategoryRepo():
         product_categories=product.category_set.all()
         return result,message,product_categories,product,category
     
+    def transfer_category_products_to_new_category(self,*args, **kwargs):
+            result,message,destination_category=FAILED,'',None
+                
+            if not self.request.user.has_perm(APP_NAME+".add_category"):
+                message="دسترسی غیر مجاز"
+                return result,message,destination_category
+            # product_id=0
+            # category_id=0
+            # if 'category_id' in kwargs:
+            #     category_id=kwargs["category_id"]
+            # if 'product_id' in kwargs:
+            #     product_id=kwargs["product_id"]
+            product=ProductRepo(request=self.request).product(*args, **kwargs)
+            sourse_category=self.category(pk=kwargs['sourse_category_id'])
+            destination_category=self.category(pk=kwargs['destination_category_id'])
+          
+             
+            if sourse_category is None:
+                message="دسته بندی پیدا نشد"
+                return result,message,destination_category
+            if destination_category is None:
+                message="دسته بندی پیدا نشد"
+                return result,message,destination_category
+            for product in sourse_category.products.all():
+                leolog(ddd=product.title)
+                if not product in destination_category.products.all():
+                    destination_category.products.add(product.id)
+                sourse_category.products.remove(product.id)
+                message='با موفقیت کالاها از این دسته بندی به دسته جدید منتقل شد.'
+                result=SUCCEED
+            return result,message,destination_category
+        
     def import_categories_from_excel(self,*args,**kwargs):
         result,message,categories=FAILED,"",[]
         imported_ids=[]

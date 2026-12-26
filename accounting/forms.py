@@ -5,7 +5,10 @@ from utility.forms import SearchForm
 class GetInvoiceLineItemUnitsForm(forms.Form):
     invoice_line_item_id=forms.IntegerField(required=True)
 
-
+class TransferCategoryProductsToNewCategoryForm(forms.Form):
+    destination_category_id=forms.IntegerField(required=False)
+    sourse_category_id=forms.IntegerField(required=False)
+ 
 class EditPersonCategoryForm(forms.Form):
     title=forms.CharField(max_length=50, required=True)
     person_category_id=forms.IntegerField(required=True)
