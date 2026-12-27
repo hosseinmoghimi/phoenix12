@@ -4,11 +4,11 @@
   {% if IS_MOBILE %}   {% else %}  
   <div class="container">
     <div class="d-flex align-items-center justify-content-between mb-3">
-      <a href="/" title="" >
-          <img src="{% static 'img/icons/logo.svg' %}" height="50" alt="دیکو" />
-        </a>
+     
       <div class="d-flex align-items-center">
-        
+         <a href="/" title="" >
+          <img src="{{market_site_logo}}" height="50" alt="دیکو" />
+        </a>
         <div class="search-container me-4">
           <form
             method="POST"

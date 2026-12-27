@@ -12,11 +12,11 @@ class RegionSerializer(serializers.ModelSerializer):
 class PictureSerializer(serializers.ModelSerializer):
     class Meta:
         model=Picture
-        fields=['id','name','app_name','image','get_edit_url','get_delete_url']
+        fields=['id','name','app_name','description','image','get_edit_url','get_delete_url']
 
  
  
 class ParameterSerializer(serializers.ModelSerializer):
     class Meta:
         model=Parameter
-        fields=['id','name','app_name','value','get_edit_url','get_delete_url']
+        fields=['id','name','app_name','description','value','get_edit_url','get_delete_url']

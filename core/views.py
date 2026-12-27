@@ -111,12 +111,33 @@ def CoreContext(request,*args, **kwargs):
     parameter_repo=ParameterRepo(request=request,app_name=app_name)
 
  
-    theme=parameter_repo.parameter(app_name=app_name,name=PARAMETER_NAME_ENUM.THEME,default="dark").value
+    theme=parameter_repo.parameter(app_name=app_name,name=PARAMETER_NAME_ENUM.THEME,default="dark",description="""
+    <p>
+             تم ها :
+          <span class="mx-2">dark</span>
+          <span class="mx-2">light</span>
+           
+          </p>
+""").value
+
     context['DARK_THEME']=False
     if theme=="dark":
         context['DARK_THEME']=True
     context['WIDE_LAYOUT']=parameter_repo.parameter(name=PARAMETER_NAME_ENUM.WIDE_LAYOUT,default="0").boolean_value
-    context['farsi_font_name']=parameter_repo.parameter(name=PARAMETER_NAME_ENUM.FARSI_FONT,default="Shabnam").value
+    context['farsi_font_name']=parameter_repo.parameter(name=PARAMETER_NAME_ENUM.FARSI_FONT,default="Shabnam",description="""
+
+ <p>
+
+            فونت های فارسی :
+            <span class="mx-2">Casablanca</span>
+            <span class="mx-2">BAKH</span>
+            <span class="mx-2">Fanoos</span>
+            <span class="mx-2">Farnaz</span>
+            <span class="mx-2">Shabnam</span>
+            <span class="mx-2">Tanha</span>
+            <span class="mx-2">Vazir</span>
+          </p>
+""").value
     parameter_repo.set_parameter(app_name=APP_NAME,name="version",value=VERSION)
      
     # app_background_image=PictureRepo(request=request,app_name=app_name).picture(name=PictureNameEnum.APP_BACKGROUND_IMAGE)

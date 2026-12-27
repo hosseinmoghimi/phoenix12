@@ -54,7 +54,7 @@ def getContext(request,*args, **kwargs):
     instagram_link=param_repo.parameter(name="اینستاگرام فروشگاه",default="instagram_link   ")
     market_site_title=param_repo.parameter(name="عنوان سایت فروشگاه در قالب عمومی",default="فونیکس")
     market_site_description=param_repo.parameter(name="درباره سایت فروشگاه در قالب عمومی ",default="فونیکس")
-    market_site_logo=pic_repo.picture(name="لوگوی سایت فروشگاه")
+    market_site_logo=pic_repo.picture(name="لوگوی سایت فروشگاه",description="50x__")
     context['instagram_link']=instagram_link.value
     context['market_site_title']=market_site_title.value
     context['market_site_description']=market_site_description.value

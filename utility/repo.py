@@ -141,13 +141,15 @@ class ParameterRepo(Repo):
             parameter_name=kwargs['parameter_name']
         if 'name' in kwargs:
             parameter_name=kwargs['name']
+        if 'description' in kwargs:
+            parameter_description=kwargs['description']
         parameter= self.objects.filter(name=parameter_name).first()
         if parameter is None:
             default=parameter_name
             if 'default' in kwargs:
                 default=kwargs['default']
             
-            parameter=Parameter(name=parameter_name,app_name=self.app_name,origin_value=default)
+            parameter=Parameter(name=parameter_name,description=parameter_description,app_name=self.app_name,origin_value=default)
             parameter.save()
 
         if 'id' in kwargs:

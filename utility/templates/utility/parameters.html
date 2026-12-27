@@ -30,10 +30,13 @@
 
         <template v-for="parameter in parameters">
           <parameter-component :parameter="parameter"> </parameter-component>
+          <hr>
         </template>
         <hr />
-        <form
-          v-if="app_name.length>0 && false"
+        <!-- 
+        
+          
+        <form v-if="app_name.length>0 && false"
           @submit.prevent="add_parameter()"
         >
           <div class="row rtl">
@@ -62,6 +65,7 @@
           </div>
         </form>
         <hr />
+           -->
         <div>
           <p>
 

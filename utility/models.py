@@ -161,6 +161,7 @@ class Picture(models.Model, LinkHelper):
     name = models.CharField(_("name"), max_length=50)
     image_origin = models.ImageField(_("image"), upload_to=IMAGE_FOLDER+"pictures/",
                                      null=True, blank=True, height_field=None, width_field=None, max_length=None)
+    description=models.CharField(_("description"),null=True,blank=True, max_length=5000)
     class_name = "picture"
 
     @property
@@ -187,6 +188,8 @@ class Picture(models.Model, LinkHelper):
 class Parameter(models.Model):
     app_name = models.CharField(_("app_name"), max_length=50)
     name = models.CharField(_("نام پارامتر (تغییر ندهید)"), max_length=50)
+    
+    description=models.CharField(_("description"),null=True,blank=True, max_length=5000)
     origin_value = models.CharField(
         _("مقدار پارامتر"), null=True, blank=True, max_length=50000)
     class_name = "parameter"

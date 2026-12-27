@@ -17,6 +17,7 @@
                     </a>
                 </label>
                 <input type="text" class="form-control" v-model="parameter.value">
+                <div class="small text-muted" v-if="parameter.description" v-html="parameter.description"></div>
             </div>
         </div>
         <div class="col-3">
