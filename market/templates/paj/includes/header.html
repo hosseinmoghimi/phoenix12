@@ -1,470 +1,448 @@
 {% load static %}
-    <header>
-      <div class="container">
-        <div class="d-flex align-items-center justify-content-between mb-3">
-          <div class="d-flex align-items-center">
-            <a href="/" title="" target="_self">
+
+<header>
+  {% if IS_MOBILE %}   {% else %}  
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <a href="/" title="" >
+          <img src="{% static 'img/icons/logo.svg' %}" height="50" alt="دیکو" />
+        </a>
+      <div class="d-flex align-items-center">
+        
+        <div class="search-container me-4">
+          <form
+            method="POST"
+            action="{% url 'market:search' %}"
+            class="search-wrapper"
+          >
+            {% csrf_token %}
+            <span class="search-wrapper-icon">
               <img
-                src="{% static 'img/icons/logo.svg' %}"
-                height="50"
-                alt="آی‌بولک"
+                src="https://ibolak.com/assets/icons/search.svg"
+                alt="Search Icon"
               />
-            </a>
-            <div class="search-container me-4">
-              <form
-                method="POST"
-                action="{% url 'market:search' %}"
-                class="search-wrapper"
-              >
-              {% csrf_token %}
-                <span class="search-wrapper-icon">
-                  <img
-                    src="https://ibolak.com/assets/icons/search.svg"
-                    alt="Search Icon"
-                  />
-                </span>
-                <input
-                  name="search_for"
-                  autocomplete="off"
-                  maxlength="100"
-                  type="text"
-                  data-url="https://ibolak.com/products/search"
-                  data-search-input
-                  placeholder="جستجو در دیکو"
-                />
-              </form>
+            </span>
+            <input
+              name="search_for"
+              autocomplete="off"
+              maxlength="100"
+              type="text"
+              data-url="https://ibolak.com/products/search"
+              data-search-input
+              placeholder="جستجو در دیکو"
+            />
+          </form>
 
-              <div class="search-autocomplete">
-                <div class="autocomplete-empty"></div>
-                <div class="autocomplete-products">
-                  <strong>محصولات</strong>
-
-                  <a
-                    href="https://ibolak.com/shop/products/q3qng"
-                    title=""
-                    target="_self"
-                    class="autocomplete-product"
-                  >
-                    <div class="autocomplete-product-image">
-                      <img
-                        src="/storage/image/2026/8/optimized/01M16EPTEVPV51GR06MD8BMSGM.webp"
-                        alt=""
-                      />
-                    </div>
-                    <div class="autocomplete-product-body">
-                      <p class="fw-bold">تل سر زنانه طرح پلنگی | آی بولک</p>
-                      <div
-                        class="d-flex align-items-center justify-content-between"
-                      >
-                        <span class="text-muted text-small">تل</span>
-                        <div class="d-flex flex-column align-items-end gap-1">
-                          <strong class="text-primary persian-number"
-                            >399,000 تومان</strong
-                          >
-                        </div>
-                      </div>
-                    </div>
-                  </a>
-                  <a
-                    href="https://ibolak.com/shop/products/22wnp"
-                    title=""
-                    target="_self"
-                    class="autocomplete-product"
-                  >
-                    <div class="autocomplete-product-image">
-                      <img
-                        src="/storage/image/2026/7/optimized/01KY4M3Q2MNVWBNRNZ4YCM381Y.webp"
-                        alt=""
-                      />
-                    </div>
-                    <div class="autocomplete-product-body">
-                      <p class="fw-bold">
-                        کمربند زنانه چرم طرح پاپیون | آی بولک
-                      </p>
-                      <div
-                        class="d-flex align-items-center justify-content-between"
-                      >
-                        <span class="text-muted text-small">کمربند</span>
-                        <div class="d-flex flex-column align-items-end gap-1">
-                          <strong class="text-primary persian-number"
-                            >179,000 تومان</strong
-                          >
-                        </div>
-                      </div>
-                    </div>
-                  </a>
-                  <a
-                    href="https://ibolak.com/shop/products/15gjn"
-                    title=""
-                    target="_self"
-                    class="autocomplete-product"
-                  >
-                    <div class="autocomplete-product-image">
-                      <img
-                        src="/storage/image/2026/8/optimized/01M04RKBPKG48MX9JG2D4ZQ70T.webp"
-                        alt=""
-                      />
-                    </div>
-                    <div class="autocomplete-product-body">
-                      <p class="fw-bold">عینک آفتابی زنانه رترو | آی بولک</p>
-                      <div
-                        class="d-flex align-items-center justify-content-between"
-                      >
-                        <span class="text-muted text-small">لوازم جانبی</span>
-                        <div class="d-flex flex-column align-items-end gap-1">
-                          <div
-                            class="product-old-price-row d-flex align-items-center justify-content-end flex-wrap gap-2"
-                          >
-                            <p
-                              class="product-before-discount text-muted text-small persian-number mb-0"
-                            >
-                              799,000 تومان
-                            </p>
-                            <span
-                              class="product-discount-small persian-number m-0"
-                              >30 ٪</span
-                            >
-                          </div>
-                          <strong class="text-primary persian-number"
-                            >559,300 تومان</strong
-                          >
-                        </div>
-                      </div>
-                    </div>
-                  </a>
-                </div>
-                <div class="autocomplete-articles">
-                  <strong>مقالات</strong>
-                  <a
-                    href="https://ibolak.com/article/dg98q/%D8%A7%D8%B3%D8%AA%D8%A7%DB%8C%D9%84-%D8%AA%D8%A7%D8%A8%D8%B3%D8%AA%D8%A7%D9%86%DB%8C-%D8%AA%D8%B1%D9%86%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B5"
-                    title=""
-                    target="_self"
-                    class="autocomplete-product autocomplete-article"
-                  >
-                    <div class="autocomplete-product-image">
-                      <img
-                        src="https://ibolak.com/storage/image/2026/5/optimized/01KRB8PGZ64KW9GYWGJRXY4SST.webp"
-                        alt=""
-                      />
-                    </div>
-                    <div class="autocomplete-product-body">
-                      <p class="fw-bold">استایل تابستانی ترند ۱۴۰۵</p>
-                      <div
-                        class="d-flex align-items-center justify-content-between"
-                      >
-                        <span class="text-muted text-small">مد و استایل</span>
-                        <strong class="text-muted">25 مرداد 1405</strong>
-                      </div>
-                    </div>
-                  </a>
-                  <a
-                    href="https://ibolak.com/article/e9zr3/%D8%A7%D8%B3%D8%AA%D8%A7%DB%8C%D9%84-%D8%AA%D8%B1%D9%86%D8%AF-%D8%B2%D9%86%D8%A7%D9%86%D9%87-%D8%B9%DB%8C%D8%AF-1405"
-                    title=""
-                    target="_self"
-                    class="autocomplete-product autocomplete-article"
-                  >
-                    <div class="autocomplete-product-image">
-                      <img
-                        src="https://ibolak.com/storage/image/2026/2/optimized/01KH3CZAV8GHT0W204KN1C3RRC.webp"
-                        alt=""
-                      />
-                    </div>
-                    <div class="autocomplete-product-body">
-                      <p class="fw-bold">استایل ترند و لباس عید زنانه 1405</p>
-                      <div
-                        class="d-flex align-items-center justify-content-between"
-                      >
-                        <span class="text-muted text-small">مد و استایل</span>
-                        <strong class="text-muted">21 بهمن 1404</strong>
-                      </div>
-                    </div>
-                  </a>
-                </div>
-                <div class="autocomplete-categories">
-                  <strong>دسته‌بندی‌ها</strong>
-                  <div class="autocomplete-tags">
-                   
-                    {% for root_category in root_categories %}
-                       <a
-                      href="{{root_category.get_market_absolute_url}}"
-                      title=""
-                      target="_self"
-                    >
-                      <span>{{root_category.title}}</span>
-                      <img
-                        src="https://ibolak.com/assets/icons/arrow-left-simple.svg"
-                        alt=""
-                      />
-                    </a>
-                    {% endfor %}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="d-flex align-items-center">
-            {% if me_customer %}
-
-            <a
-              href="{{me_customer.get_absolute_url}}"
-              title=""
-              target="_self"
-              class="btn btn-outline-secondary btn-with-icon fs-7 mx-2"
-            >
-              <img
-              class="rounded-circle"
-                src="{{me_customer.person_account.person.image}}"
-                width="25"
-                alt="B_icon"
-              />
-              <span>
-                {{me_customer.person_account.person.full_name}}
-              </span> 
-            </a>
+          <div class="search-autocomplete">
+            <div class="autocomplete-empty"></div>
+            <div class="autocomplete-products">
+              <strong>محصولات</strong>
 
               <a
-              href="{% url 'market:cart' customer_id=me_customer.id %}"
-              title=""
-              target="_self"
-              class="btn btn-outline-secondary btn-with-icon fs-7"
-            >
-              <img
-                src="{% static 'img/icons/basket.svg' %}"
-                alt="Basket icon"
-              />
-              <span>سبد خرید</span>
-              {% if items_in_cart_count %}
-                
-              <span class="btn-badge bg-light" id="basket-count-badge">
-                {{items_in_cart_count}}
-              </span>
-              {% endif %}
-            </a>
-            {% endif %}
-
-            {% if me_supplier %}
+                href="https://ibolak.com/shop/products/q3qng"
+                title=""
+                target="_self"
+                class="autocomplete-product"
+              >
+                <div class="autocomplete-product-image">
+                  <img
+                    src="/storage/image/2026/8/optimized/01M16EPTEVPV51GR06MD8BMSGM.webp"
+                    alt=""
+                  />
+                </div>
+                <div class="autocomplete-product-body">
+                  <p class="fw-bold">تل سر زنانه طرح پلنگی | آی بولک</p>
+                  <div
+                    class="d-flex align-items-center justify-content-between"
+                  >
+                    <span class="text-muted text-small">تل</span>
+                    <div class="d-flex flex-column align-items-end gap-1">
+                      <strong class="text-primary persian-number"
+                        >399,000 تومان</strong
+                      >
+                    </div>
+                  </div>
+                </div>
+              </a>
+              <a
+                href="https://ibolak.com/shop/products/22wnp"
+                title=""
+                target="_self"
+                class="autocomplete-product"
+              >
+                <div class="autocomplete-product-image">
+                  <img
+                    src="/storage/image/2026/7/optimized/01KY4M3Q2MNVWBNRNZ4YCM381Y.webp"
+                    alt=""
+                  />
+                </div>
+                <div class="autocomplete-product-body">
+                  <p class="fw-bold">کمربند زنانه چرم طرح پاپیون | آی بولک</p>
+                  <div
+                    class="d-flex align-items-center justify-content-between"
+                  >
+                    <span class="text-muted text-small">کمربند</span>
+                    <div class="d-flex flex-column align-items-end gap-1">
+                      <strong class="text-primary persian-number"
+                        >179,000 تومان</strong
+                      >
+                    </div>
+                  </div>
+                </div>
+              </a>
+              <a
+                href="https://ibolak.com/shop/products/15gjn"
+                title=""
+                target="_self"
+                class="autocomplete-product"
+              >
+                <div class="autocomplete-product-image">
+                  <img
+                    src="/storage/image/2026/8/optimized/01M04RKBPKG48MX9JG2D4ZQ70T.webp"
+                    alt=""
+                  />
+                </div>
+                <div class="autocomplete-product-body">
+                  <p class="fw-bold">عینک آفتابی زنانه رترو | آی بولک</p>
+                  <div
+                    class="d-flex align-items-center justify-content-between"
+                  >
+                    <span class="text-muted text-small">لوازم جانبی</span>
+                    <div class="d-flex flex-column align-items-end gap-1">
+                      <div
+                        class="product-old-price-row d-flex align-items-center justify-content-end flex-wrap gap-2"
+                      >
+                        <p
+                          class="product-before-discount text-muted text-small persian-number mb-0"
+                        >
+                          799,000 تومان
+                        </p>
+                        <span class="product-discount-small persian-number m-0"
+                          >30 ٪</span
+                        >
+                      </div>
+                      <strong class="text-primary persian-number"
+                        >559,300 تومان</strong
+                      >
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="autocomplete-articles">
+              <strong>مقالات</strong>
+              <a
+                href="https://ibolak.com/article/dg98q/%D8%A7%D8%B3%D8%AA%D8%A7%DB%8C%D9%84-%D8%AA%D8%A7%D8%A8%D8%B3%D8%AA%D8%A7%D9%86%DB%8C-%D8%AA%D8%B1%D9%86%D8%AF-%DB%B1%DB%B4%DB%B0%DB%B5"
+                title=""
+                target="_self"
+                class="autocomplete-product autocomplete-article"
+              >
+                <div class="autocomplete-product-image">
+                  <img
+                    src="https://ibolak.com/storage/image/2026/5/optimized/01KRB8PGZ64KW9GYWGJRXY4SST.webp"
+                    alt=""
+                  />
+                </div>
+                <div class="autocomplete-product-body">
+                  <p class="fw-bold">استایل تابستانی ترند ۱۴۰۵</p>
+                  <div
+                    class="d-flex align-items-center justify-content-between"
+                  >
+                    <span class="text-muted text-small">مد و استایل</span>
+                    <strong class="text-muted">25 مرداد 1405</strong>
+                  </div>
+                </div>
+              </a>
+              <a
+                href="https://ibolak.com/article/e9zr3/%D8%A7%D8%B3%D8%AA%D8%A7%DB%8C%D9%84-%D8%AA%D8%B1%D9%86%D8%AF-%D8%B2%D9%86%D8%A7%D9%86%D9%87-%D8%B9%DB%8C%D8%AF-1405"
+                title=""
+                target="_self"
+                class="autocomplete-product autocomplete-article"
+              >
+                <div class="autocomplete-product-image">
+                  <img
+                    src="https://ibolak.com/storage/image/2026/2/optimized/01KH3CZAV8GHT0W204KN1C3RRC.webp"
+                    alt=""
+                  />
+                </div>
+                <div class="autocomplete-product-body">
+                  <p class="fw-bold">استایل ترند و لباس عید زنانه 1405</p>
+                  <div
+                    class="d-flex align-items-center justify-content-between"
+                  >
+                    <span class="text-muted text-small">مد و استایل</span>
+                    <strong class="text-muted">21 بهمن 1404</strong>
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="autocomplete-categories">
+              <strong>دسته‌بندی‌ها</strong>
+              <div class="autocomplete-tags">
+                {% for root_category in root_categories %}
                 <a
-              href="{{me_supplier.get_absolute_url}}"
-              title=""
-              target="_self"
-              class="btn btn-outline-secondary btn-with-icon fs-7 mx-2"
-            >
-              <img
-              class="rounded-circle"
-                src="{{me_supplier.person_account.person.image}}"
-                width="25"
-                alt="Basket icon 22"
-              />
-              <span>
-                {{me_supplier.person_account.person.full_name}}
-              </span> 
-            </a>
-            {% endif %}
-            
-            {% if not me_person %}
-            <a
-              href="{% url 'authentication:login' %}?next=/market/"
-              title=""
-              target="_self"
-              class="btn btn-primary btn-with-icon fs-7 mx-2 ps-4"
-            >
-              <img
-                src="https://ibolak.com/assets/icons/user.svg"
-                alt="User icon"
-              />
-              <span> ورود / ثبت نام </span>
-            </a>
-
-            {% endif %}
-            
+                  href="{{root_category.get_market_absolute_url}}"
+                  title=""
+                  target="_self"
+                >
+                  <span>{{root_category.title}}</span>
+                  <img
+                    src="https://ibolak.com/assets/icons/arrow-left-simple.svg"
+                    alt=""
+                  />
+                </a>
+                {% endfor %}
+              </div>
+            </div>
           </div>
         </div>
-        <nav class="header-nav">
-          <div class="header-nav-right">
-            <div class="dots-after megamenu-wrapper">
-              <a href="#" target="_self">
-                <img src="https://ibolak.com/assets/icons/list.svg" />
-                <span>دسته‌بندی‌ها</span>
-                <img src="https://ibolak.com/assets/icons/arrow-down.svg" />
-              </a>
-              <div class="dots-after-dots">
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
-              <div class="megamenu">
-                <div class="megamenu-col megamenu-col--roots">
-                  <ul class="megamenu-roots">
-                    {% for root_category in root_categories %}
-                    <li>
-                      <a
-                        href="{{root_category.get_market_absolute_url}}"
-                        title=""
-                        target="_self"
-                        class="dots-vertical py-2"
-                      >
-                        <span class="dots-vertical-dots"></span>
-                        <span class="dots-vertical-dots"></span>
-                        <span class="dots-vertical-dots"></span>
-
-                        {{root_category.title}}
-                      </a>
-                    </li>
-                       
-                     {% endfor %}
-                    <li>
-                      <a
-                        href="https://ibolak.com/link/redirect/err3e"
-                        title=""
-                        target="_self"
-                        class="dots-vertical py-2"
-                      >
-                        <span class="dots-vertical-dots"></span>
-                        <span class="dots-vertical-dots"></span>
-                        <span class="dots-vertical-dots"></span>
-
-                        سایر محصولات
-                      </a>
-                    </li>
-                    <li>
-                      <a
-                        href="https://ibolak.com/link/redirect/e3rge"
-                        title=""
-                        target="_self"
-                        class="dots-vertical py-2"
-                      >
-                        <span class="dots-vertical-dots"></span>
-                        <span class="dots-vertical-dots"></span>
-                        <span class="dots-vertical-dots"></span>
-
-                        حراجی
-                      </a>
-                    </li>
-                  </ul>
-                </div>
-                <div class="megamenu-body">
-                  {% for sub_cats in sub_categories  %}
-                  <div class="megamenu-panel">
-                  {% for sub_category in sub_cats  %}
-
-                    <div class="megamenu-group">
-                      <a
-                        href="{{sub_category.get_market_absolute_url}}"
-                        class="megamenu-group-title dots-vertical"
-                      >
-                        <span class="dots-vertical-dots"></span>
-                        <span class="dots-vertical-dots"></span>
-                        <span class="dots-vertical-dots"></span>
-                       
-                        {{sub_category.title}}
-                      </a>
-                  {% for category in sub_category.category_set.all  %}
-
-                      <a
-                        href="{{category.get_market_absolute_url}}"
-                        title=""
-                        target="_self"
-                        class="megamenu-link"
-                      >
-                      {{category.title}}
-                      </a>
-                  {% endfor %}
-                       
-                    </div>
-                  {% endfor %}
-                     
-                  </div> 
-                  {% endfor %}
-                  <div class="megamenu-panel"></div>
-                </div>
-              </div>
-            </div>
-            <div class="dots-after">
-              <a href="https://ibolak.com/link/redirect/dy84g" target="_self">
-                <span>تخفیف ویژه</span>
-              </a>
-              <div class="dots-after-dots">
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
-            </div>
-            <div class="dots-after">
-              <a href="https://ibolak.com/link/redirect/dnxn6" target="_self">
-                <span>راهنمای انتخاب سایز</span>
-              </a>
-              <div class="dots-after-dots">
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
-            </div>
-            <div class="dots-after">
-              <a href="{% url 'market:about' %}" target="_self">
-                <span>درباره ما</span>
-              </a>
-              <div class="dots-after-dots">
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
-            </div>
-            <div class="dots-after">
-              <a href="{% url 'market:faq' %}" target="_self">
-                <span>سوالات متداول</span>
-              </a>
-              <div class="dots-after-dots">
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
-            </div>
-          </div>
-          <div class="header-nav-left">
-            <a
-              href="https://ibolak.com/club"
-              title=""
-              target="_self"
-              class="btn btn-light fs-7"
-            >
-              <img
-                src="https://ibolak.com/storage/image/2026/2/01KJ7FY5Y4GGKE1802X2BR17RC.svg"
-                alt="Download app"
-                class="ms-2"
-                style="width: 24px"
-              />
-              <span>آی‌کلاب</span>
-            </a>
-            <a
-              href="#"
-              title=""
-              target="_self"
-              class="btn btn-light fs-7 me-2"
-              data-bs-toggle="modal"
-              data-bs-target="#appModal"
-            >
-              <img
-                src="https://ibolak.com/assets/icons/download.svg"
-                alt="Download app"
-                class="ms-2"
-              />
-              <span>اپلیکیشن</span>
-            </a>
-            <a
-              href="{{instagram_link}}"
-              title=""
-              target="_blank"
-              class="btn btn-light fs-7 me-2"
-            >
-              <img
-                src="{% static 'img/icons/instagram.svg' %}"
-                alt="اینستاگرام"
-                class="ms-2"
-              />
-              <span>اینستاگرام </span>
-            </a>
-          </div>
-        </nav>
       </div>
-    </header>
+
+      <div class="d-flex align-items-center">
+        {% if me_customer %}
+
+        <a
+          href="{{me_customer.get_absolute_url}}"
+          title=""
+          class="btn btn-outline-secondary btn-with-icon fs-7 mx-2"
+        >
+          <img
+            class="rounded-circle"
+            src="{{me_customer.person_account.person.image}}"
+            width="25"
+            alt="B_icon"
+          />
+          <span> {{me_customer.person_account.person.full_name}} </span>
+        </a>
+
+        <a
+          href="{% url 'market:cart' customer_id=me_customer.id %}"
+          title=""
+          target="_self"
+          class="btn btn-outline-secondary btn-with-icon fs-7"
+        >
+          <img src="{% static 'img/icons/basket.svg' %}" alt="Basket icon" />
+          <span>سبد خرید</span>
+          {% if items_in_cart_count %}
+
+          <span class="btn-badge bg-light" id="basket-count-badge">
+            {{items_in_cart_count}}
+          </span>
+          {% endif %}
+        </a>
+        {% endif %} {% if me_supplier %}
+        <a
+          href="{{me_supplier.get_absolute_url}}"
+          title=""
+          target="_self"
+          class="btn btn-outline-secondary btn-with-icon fs-7 mx-2"
+        >
+          <img
+            class="rounded-circle"
+            src="{{me_supplier.person_account.person.image}}"
+            width="25"
+            alt="Basket icon 22"
+          />
+          <span> {{me_supplier.person_account.person.full_name}} </span>
+        </a>
+        {% endif %} {% if not me_person %}
+        <a
+          href="{% url 'authentication:login' %}?next=/market/"
+          title=""
+          target="_self"
+          class="btn btn-primary btn-with-icon fs-7 mx-2 ps-4"
+        >
+          <img src="https://ibolak.com/assets/icons/user.svg" alt="User icon" />
+          <span> ورود / ثبت نام </span>
+        </a>
+
+        {% endif %}
+      </div>
+    </div>
+    <nav class="header-nav">
+      <div class="header-nav-right">
+        <div class="dots-after megamenu-wrapper">
+          <a href="#" target="_self">
+            <img src="https://ibolak.com/assets/icons/list.svg" />
+            <span>دسته‌بندی‌ها</span>
+            <img src="https://ibolak.com/assets/icons/arrow-down.svg" />
+          </a>
+          <div class="dots-after-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="megamenu">
+            <div class="megamenu-col megamenu-col--roots">
+              <ul class="megamenu-roots">
+                {% for root_category in root_categories %}
+                <li>
+                  <a
+                    href="{{root_category.get_market_absolute_url}}"
+                    title=""
+                    target="_self"
+                    class="dots-vertical py-2"
+                  >
+                    <span class="dots-vertical-dots"></span>
+                    <span class="dots-vertical-dots"></span>
+                    <span class="dots-vertical-dots"></span>
+
+                    {{root_category.title}}
+                  </a>
+                </li>
+
+                {% endfor %}
+                <li>
+                  <a
+                    href="https://ibolak.com/link/redirect/err3e"
+                    title=""
+                    target="_self"
+                    class="dots-vertical py-2"
+                  >
+                    <span class="dots-vertical-dots"></span>
+                    <span class="dots-vertical-dots"></span>
+                    <span class="dots-vertical-dots"></span>
+
+                    سایر محصولات
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://ibolak.com/link/redirect/e3rge"
+                    title=""
+                    target="_self"
+                    class="dots-vertical py-2"
+                  >
+                    <span class="dots-vertical-dots"></span>
+                    <span class="dots-vertical-dots"></span>
+                    <span class="dots-vertical-dots"></span>
+
+                    حراجی
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <div class="megamenu-body">
+              {% for sub_cats in sub_categories %}
+              <div class="megamenu-panel">
+                {% for sub_category in sub_cats %}
+
+                <div class="megamenu-group">
+                  <a
+                    href="{{sub_category.get_market_absolute_url}}"
+                    class="megamenu-group-title dots-vertical"
+                  >
+                    <span class="dots-vertical-dots"></span>
+                    <span class="dots-vertical-dots"></span>
+                    <span class="dots-vertical-dots"></span>
+
+                    {{sub_category.title}}
+                  </a>
+                  {% for category in sub_category.category_set.all %}
+
+                  <a
+                    href="{{category.get_market_absolute_url}}"
+                    title=""
+                    target="_self"
+                    class="megamenu-link"
+                  >
+                    {{category.title}}
+                  </a>
+                  {% endfor %}
+                </div>
+                {% endfor %}
+              </div>
+              {% endfor %}
+              <div class="megamenu-panel"></div>
+            </div>
+          </div>
+        </div>
+        <div class="dots-after">
+          <a href="https://ibolak.com/link/redirect/dy84g" target="_self">
+            <span>تخفیف ویژه</span>
+          </a>
+          <div class="dots-after-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+        <div class="dots-after">
+          <a href="https://ibolak.com/link/redirect/dnxn6" target="_self">
+            <span>راهنمای انتخاب سایز</span>
+          </a>
+          <div class="dots-after-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+        <div class="dots-after">
+          <a href="{% url 'market:about' %}" target="_self">
+            <span>درباره ما</span>
+          </a>
+          <div class="dots-after-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+        <div class="dots-after">
+          <a href="{% url 'market:faq' %}" target="_self">
+            <span>سوالات متداول</span>
+          </a>
+          <div class="dots-after-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+      <div class="header-nav-left">
+        <!-- <a
+          href="https://ibolak.com/club"
+          title=""
+          target="_self"
+          class="btn btn-light fs-7"
+        >
+          <img
+            src="https://ibolak.com/storage/image/2026/2/01KJ7FY5Y4GGKE1802X2BR17RC.svg"
+            alt="Download app"
+            class="ms-2"
+            style="width: 24px"
+          />
+          <span>آی‌کلاب</span>
+        </a>
+        <a
+          href="#"
+          title=""
+          target="_self"
+          class="btn btn-light fs-7 me-2"
+          data-bs-toggle="modal"
+          data-bs-target="#appModal"
+        >
+          <img
+            src="https://ibolak.com/assets/icons/download.svg"
+            alt="Download app"
+            class="ms-2"
+          />
+          <span>اپلیکیشن</span>
+        </a> -->
+        <a
+          href="{{instagram_link}}"
+          title=""
+          target="_blank"
+          class="btn btn-light fs-7 me-2"
+        >
+          <img
+            src="{% static 'img/icons/instagram.svg' %}"
+            alt="اینستاگرام"
+            class="ms-2"
+          />
+          <span>اینستاگرام </span>
+        </a>
+      </div>
+    </nav>
+  </div>
+  {% endif %}
+</header>
