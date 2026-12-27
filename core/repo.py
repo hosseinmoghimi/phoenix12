@@ -84,6 +84,10 @@ class PageRepo(Repo):
             page.save()
 
 
+        if 'priority' in kwargs and kwargs['priority']>-1:
+            page.priority=kwargs['priority']
+            page.save()
+
         if 'clear_thumbnail' in kwargs and kwargs['clear_thumbnail']:
             page.thumbnail_origin=None
         else:

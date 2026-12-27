@@ -24,6 +24,7 @@ class EditPageForm(forms.Form):
 
 
 class SetPageThumbnailHeaderForm(forms.Form):
+    priority=forms.IntegerField(required=False)
     page_id=forms.IntegerField(required=True)
     clear_thumbnail=forms.BooleanField(required=False)
     clear_header=forms.BooleanField(required=False)

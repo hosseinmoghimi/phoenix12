@@ -35,7 +35,6 @@ class Page(models.Model,LinkHelper,DateTimeHelper,ImageHelper):
     related_pages=models.ManyToManyField("page",blank=True, verbose_name=_("related_pages"))
     locations=models.ManyToManyField("attachments.location", blank=True,verbose_name=_("locations"))
     header_origin = models.ImageField(_("تصویر سربرگ"), upload_to=IMAGE_FOLDER+'page/header/',null=True, blank=True, height_field=None, width_field=None, max_length=None)
-     
     def get_status_color(self):
         return StatusColor(page=self,color=self.color)
     

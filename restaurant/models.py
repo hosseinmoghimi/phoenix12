@@ -6,8 +6,7 @@ from accounting.models import Product
 
 class Food(Product,LinkHelper):
     class_name="food"
-    app_name=APP_NAME
-    code=models.CharField(_("کد"), max_length=50)
+    app_name=APP_NAME 
     
     
     class Meta:

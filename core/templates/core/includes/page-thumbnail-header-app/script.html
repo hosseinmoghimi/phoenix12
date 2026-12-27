@@ -16,6 +16,7 @@
                 has_thumbnail: false,
                 has_header: false,
                 title: "{{page.title}}",
+                priority:parseInt("{{page.priority}}"),
                 message: { show: false },
                 clear_thumbnail: false,
                 clear_header: false,
@@ -38,6 +39,7 @@
                     set_page_thumbnail_header_app.waiting = true
                     let title = this.title
                     let color = this.color
+                    let priority = this.priority
                     let formData = new FormData();
                     let thumbnail = $('#set-page-thumbnail-header-form')[0].elements[0].files[0]
                     let header = $('#set-page-thumbnail-header-form')[0].elements[1].files[0]
@@ -45,6 +47,7 @@
                     formData.append("header", header);
                     formData.append("title", title);
                     formData.append("color", color);
+                    formData.append("priority", priority);
                     formData.append("clear_thumbnail", set_page_thumbnail_header_app.clear_thumbnail);
                     formData.append("clear_header", set_page_thumbnail_header_app.clear_header);
                     formData.append("csrfmiddlewaretoken", csrfmiddlewaretoken);

@@ -67,7 +67,8 @@ class SetPageThumbnailHeaderApi(APIView):
                 clear_thumbnail = cd['clear_thumbnail']
                 clear_header = cd['clear_header']
                 title = cd['title']
-                color = cd['color']
+                color = cd['color'] 
+                priority = cd['priority']
                 thumbnail = None
                 header = None
                 if 'thumbnail' in request.FILES:
@@ -81,6 +82,7 @@ class SetPageThumbnailHeaderApi(APIView):
                     clear_header=clear_header,
                     page_id=page_id,
                     title=title,
+                    priority=priority,
                     thumbnail=thumbnail,
                     header=header
                     )

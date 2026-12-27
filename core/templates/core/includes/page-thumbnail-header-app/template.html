@@ -32,7 +32,7 @@
                     
               </div>
             </div>
-            <div class="col-md-12">
+            <div class="col-md-4">
               <div class="form-group">
                 <label for="">رنگ</label>
                 <select v-model="color" class="form-control">
@@ -43,7 +43,15 @@
                 </select>
               </div>
             </div>
-            <div class="col-md-12">
+
+             <div class="col-md-4">
+              <div class="form-group">
+                <label for="">اولویت</label>
+                 <input type="number" v-model="priority" class="form-control">
+              </div>
+            </div>
+
+            <div class="col-md-4">
               <div class="my-3">
                 <form
                   action="https://www.google.com/search"

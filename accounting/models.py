@@ -652,6 +652,8 @@ class FinancialEvent(CoreEvent,DateTimeHelper):
 
 
 class InvoiceLineItem(CorePage,LinkHelper):
+    code=models.CharField(_("code"),null=True,blank=True, max_length=50) 
+
     class_name="invoicelineitem"
     app_name=APP_NAME
     class Meta:
