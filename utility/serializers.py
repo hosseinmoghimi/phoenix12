@@ -1,9 +1,15 @@
 from rest_framework import serializers
-from .models import  Parameter,Picture,Region
+from .models import  Parameter,Picture,Region,Slider
 
 
  
-
+ 
+class SliderSerializer(serializers.ModelSerializer):
+    class Meta:
+        model=Slider
+        fields=['id','title','image','priority','get_edit_url','get_delete_url']
+ 
+ 
 class RegionSerializer(serializers.ModelSerializer):
     class Meta:
         model=Region

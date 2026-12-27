@@ -1,0 +1,56 @@
+{% load static %}
+<div
+  class="swiper-container slider-container mt-4"
+  data-carousel
+  data-slides-per-view="1"
+  data-autoplay-delay="4000"
+  data-autoplay="true"
+  style="background-color: #ffffffff"
+>
+  <div class="swiper-wrapper slider">
+    {% for slider in sliders %}
+      
+    <div class="swiper-slide">
+      <div class="slider-item">
+        <a
+          href="{{slider.href}}"
+          title="{{slider.title}}"
+          target="_self"
+        >
+          <picture>
+            <!-- Source for desktop devices -->
+            <source
+              media="(min-width: 1024px)"
+              srcset="{{slider.image}}"
+            />
+
+            <!-- Source for mobile devices -->
+            <img
+              style="width: 100%"
+              src="{{slider.image}}"
+              alt="{{slider.title}}"
+            />
+          </picture>
+        </a>
+      </div>
+    </div>
+    {% endfor %}
+     
+  </div>
+  <div class="swiper-button-next">
+    <a href="#" title="" target="_self">
+      <img
+        src="{% static 'img/icons/gallery-arrow-left.svg' %}"
+        alt="Arrow-left"
+      />
+    </a>
+  </div>
+  <div class="swiper-button-prev">
+    <a href="#" title="" target="_self">
+      <img
+        src="{% static 'img/icons/gallery-arrow-right.svg' %}"
+        alt="Arrow-right"
+      />
+    </a>
+  </div>
+</div>

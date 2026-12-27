@@ -390,7 +390,10 @@
               </a>
               {% endif %}
             </h1>
-            <p class="text-muted">کد محصول : <strong>1016825</strong></p>
+            {% if product.code %}
+              
+            <p class="text-muted">کد محصول : <strong>{{product.code}}</strong></p>
+            {% endif %}
           </div>
           <div class="d-flex align-items-center gap-2">
             <form
@@ -416,7 +419,7 @@
               data-bs-target="#shareModal"
             >
               <img
-                src="https://ibolak.com/assets/icons/share.svg"
+                src="{{STATIC_URL}}img/icons/share.svg"
                 alt="Share"
               />
             </a>
@@ -452,8 +455,8 @@
           </div>
         </div>
         <p class="bg-lighter desktop-only col-12 rounded p-4">
-          با توجه به تفاوت رنگ در صفحه نمایش و واقعیت، ممکن است رنگ محصولات تا
-          ۲۰٪ متغیر باشد
+          {{message_for_all_product_card}}
+          
         </p>
 
         <script type="text/javascript">

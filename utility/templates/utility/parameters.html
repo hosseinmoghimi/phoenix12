@@ -4,22 +4,31 @@
     <div class="card" id="select-app">
       <div class="card-header">انتخاب اپ</div>
       <div class="card-body">
-        {% for phoenix_app in phoenix_apps %}
-        <div class="my-2">
-          <button
-            class="btn btn-block btn-{{phoenix_app.color}}"
-            @click="get_parameters_and_pictures('{{phoenix_app.name}}','{{phoenix_app.url}}','{{phoenix_app.title}}','{{phoenix_app.color}}')"
-          >
-            {{phoenix_app.title}}
-          </button>
+        <div v-if="!app_name">
+          {% for phoenix_app in phoenix_apps %}
+          <div class="my-2">
+            <button
+              class="btn btn-block btn-{{phoenix_app.color}}"
+              @click="get_parameters_and_pictures('{{phoenix_app.name}}','{{phoenix_app.url}}','{{phoenix_app.title}}','{{phoenix_app.color}}')"
+            >
+              {{phoenix_app.title}}
+            </button>
+          </div>
+          {% endfor %}
         </div>
-        {% endfor %}
+        <div v-if="app_name">
+          اپ انتخاب شده:
+          <span v-text="app_name"></span>
+          <div>
+            <button class="btn btn-link btn-muted" @click="app_name=''">بازگشت</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="col-md-9"  >
-    <div class="card"  id="parameters-app">
+  <div class="col-md-9">
+    <div class="card" id="parameters-app">
       <div class="card-header">پارامتر ها</div>
       <div class="card-body">
         <div v-show="app.title">
@@ -30,7 +39,7 @@
 
         <template v-for="parameter in parameters">
           <parameter-component :parameter="parameter"> </parameter-component>
-          <hr>
+          <hr />
         </template>
         <hr />
         <!-- 
@@ -68,7 +77,6 @@
            -->
         <div>
           <p>
-
             فونت های فارسی :
             <span class="mx-2">Casablanca</span>
             <span class="mx-2">BAKH</span>
@@ -80,39 +88,50 @@
           </p>
 
           <p>
-             تم ها :
-          <span class="mx-2">dark</span>
-          <span class="mx-2">light</span>
-           
+            تم ها :
+            <span class="mx-2">dark</span>
+            <span class="mx-2">light</span>
           </p>
-        </div> 
-        
+        </div>
       </div>
     </div>
 
-     <div class="card"  id="pictures-app">
+    <div class="card" id="pictures-app">
       <div class="card-header">تصویر ها</div>
       <div class="card-body">
-         
-<div class="row">
+        <div class="row">
+          <div class="col-4" v-for="picture in pictures">
+            <a :href="picture.get_edit_url">
+              <img :src="picture.image" width="90%" alt="" />
+            </a>
 
-  <div class="col-4" v-for="picture in pictures">
-    <a :href="picture.get_edit_url">
-    
-    <img :src="picture.image" width="90%" alt="">
-    </a>
-
-    <a :href="picture.get_edit_url">
-      <h6 class="text-center" v-text="picture.name"></h6>
-    </a>
-  </div>
-  
-</div>
-        
-       
+            <a :href="picture.get_edit_url">
+              <h6 class="text-center" v-text="picture.name"></h6>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
 
+    <div class="card" id="sliders-app">
+      <div class="card-header">اسلایدر ها</div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-12">
+            <a href="{{ADMIN_URL}}utility/slider/add/" target="_blank">افزودن اسلایدر</a>
+          </div>
+          <div class="col-4" v-for="slider in sliders">
+            <a :href="slider.get_edit_url" target="_blank">
+              <img :src="slider.image" width="90%" alt="" />
+            </a>
+
+            <a :href="slider.get_edit_url" target="_blank">
+              <h6 class="text-center" v-text="slider.title"></h6>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -153,6 +172,8 @@
     template: parameter_component_template,
   });
 
+</script>
+<script>
   let parameters_app = new Vue({
     el: "#parameters-app",
     data: {
@@ -184,34 +205,36 @@
       },
     },
   });
-let pictures_app = new Vue({
-    el: "#pictures-app",
+  
+</script>
+<script>
+  let select_app = new Vue({
+    el: "#select-app",
     data: {
-      pictures: [],   
+      app_name: "",
     },
-     
     methods: {
-      },
-  });
-let select_app=new Vue({
-  el:"#select-app",
-  methods:{
-get_parameters_and_pictures: function (app_name, app_url, app_title, app_color) {
+      get_parameters_and_pictures: function (
+        app_name,
+        app_url,
+        app_title,
+        app_color,
+      ) {
         this.app_name = app_name;
         let payload = {
           csrfmiddlewaretoken: csrfmiddlewaretoken,
           app_name: app_name,
         };
-        let url = "{% url 'utility:get_parameters_and_pictures' %}";
+        let url = "{% url 'utility:get_parameters_and_pictures_and_sliders' %}";
         console.log(payload);
         let posting = $.post(url, payload);
         posting.done((data) => {
           console.log(data);
-          if(typeof pictures_app != 'undefined'){
-            
+          if (typeof pictures_app != "undefined") {
             pictures_app.pictures = data.pictures;
+            sliders_app.sliders = data.sliders;
           }
-          if(typeof parameters_app != 'undefined'){
+          if (typeof parameters_app != "undefined") {
             parameters_app.parameters = data.parameters;
             parameters_app.app.url = app_url;
             parameters_app.app.title = app_title;
@@ -219,8 +242,34 @@ get_parameters_and_pictures: function (app_name, app_url, app_title, app_color) 
           }
         });
       },
-      
-  },
-})
+    },
+  });
+
+
+
 </script>
+<script>
+  let pictures_app = new Vue({
+    el: "#pictures-app",
+    data: {
+      pictures: [],
+    },
+
+    methods: {},
+  });
+  
+</script>
+
+<script>
+  let sliders_app = new Vue({
+    el: "#sliders-app",
+    data: {
+      sliders: [],
+    },
+
+    methods: {},
+  });
+  
+</script>
+
 {% endblock script %}

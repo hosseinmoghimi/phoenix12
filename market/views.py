@@ -21,7 +21,7 @@ from utility.views import RegionRepo
 from .serializers import CustomerSerializer
 from utility.views import MessageView
 from utility.repo import ParameterRepo,PictureRepo
-
+from utility.repo import SliderRepo
 TEMPLATE_ROOT="market/"
 WIDE_LAYOUT="WIDE_LAYOUT"
 NO_FOOTER="NO_FOOTER"
@@ -247,8 +247,8 @@ class IndexView(View):
         context['categories_s']=categories_s
 
 
-
-
+        sliders=SliderRepo(request=request,app_name=APP_NAME).list()
+        context['sliders']=sliders
 
         suppliers=SupplierRepo(request=request).list(for_home=True)
         context['suppliers']=suppliers
@@ -476,7 +476,9 @@ class ProductView(View):
         primary_shop=ShopRepo(request=request).primary_shop(product=product)
         context['primary_shop']=primary_shop
 
-        
+        parameter_repo=ParameterRepo(request=request,app_name=APP_NAME)
+        message_for_all_product_card=parameter_repo.parameter(name="پیغام برای همه محصولات",default="""با توجه به تفاوت رنگ در صفحه نمایش و واقعیت، ممکن است رنگ محصولات تا ۲۰٪ متغیر باشد""").value
+        context['message_for_all_product_card']=message_for_all_product_card
 
 
         me_supplier=SupplierRepo(request=request).me

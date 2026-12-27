@@ -1,10 +1,62 @@
-from .models import Parameter,Picture,Region,FAQ
+from .models import Parameter,Picture,Region,FAQ,Slider
 from utility.constants import *
 from django.db.models import Q
 from core.repo import Repo 
 from .apps import APP_NAME
 
 from .log import leolog
+
+
+class SliderRepo(Repo):
+    
+    def __init__(self,request,app_name,*args, **kwargs):
+        super(SliderRepo,self).__init__(request,*args, **kwargs)
+        self.app_name=app_name
+        self.request=request
+        self.user=None 
+        if 'request' in kwargs:
+            self.request=kwargs['request']
+            self.user=self.request.user 
+        self.objects=Slider.objects.filter(app_name=app_name)
+
+    def list(self,*args, **kwargs):
+        return self.objects.order_by('priority')
+    
+    def picture(self,*args, **kwargs):
+        if 'app_name' in kwargs:
+            app_name=kwargs['app_name']
+            self.app_name=app_name
+            self.objects=Picture.objects.filter(app_name=app_name)
+
+        pk=0
+        name=""
+        picture=None
+        if 'name' in kwargs:
+            name=kwargs['name']
+            if name=="":
+                return
+            picture= self.objects.filter(app_name=self.app_name).filter(name=name).first()
+            if picture is None:
+                picture=Picture(app_name=self.app_name,name=name)
+                picture.app_name=self.app_name
+                picture.name=name
+                if 'default' in kwargs:
+                    picture.image_origin=kwargs['default']
+                picture.save()
+                return picture
+            # (picture,res) = self.objects.get_or_create(name=name,app_name=self.app_name)
+            # picture = self.objects.filter(name=name).filter(app_name=self.app_name).first()
+            return picture
+        if 'pk' in kwargs:
+            pk=kwargs['pk']
+        if 'picture_id' in kwargs:
+            pk=kwargs['picture_id']
+        if pk>0:
+            picture= self.objects.filter(pk=pk).first()
+        return picture
+
+    def get(self,*args, **kwargs):
+        return self.picture(*args, **kwargs)
 
 
 class PictureRepo(Repo):
@@ -59,6 +111,7 @@ class PictureRepo(Repo):
 
     def get(self,*args, **kwargs):
         return self.picture(*args, **kwargs)
+
 
 class ParameterRepo(Repo):    
     def __init__(self,request=None,*args, **kwargs):
@@ -137,6 +190,7 @@ class ParameterRepo(Repo):
 
         parameter=None
         parameter_name=""
+        parameter_description=""
         if 'parameter_name' in kwargs:
             parameter_name=kwargs['parameter_name']
         if 'name' in kwargs:
@@ -171,6 +225,7 @@ class ParameterRepo(Repo):
             objects=objects.filter(app_name=self.app_name)
         return objects.all()
 
+
 class RegionRepo():
     def __init__(self,request,*args, **kwargs):
         self.request=request
@@ -189,6 +244,7 @@ class RegionRepo():
             return Region.objects.filter(pk=kwargs['id']).first()
         if 'pk' in kwargs:
             return Region.objects.filter(pk=kwargs['pk']).first()
+
 
 class FaqRepo():
     def __init__(self,request,app_name,*args, **kwargs):

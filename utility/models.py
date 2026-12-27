@@ -247,10 +247,48 @@ class Parameter(models.Model):
         """
 
 
+class Slider(models.Model,LinkHelper):
+    title=models.CharField(_("title"),null=True,blank=True, max_length=50)
+    description=models.CharField(_("description"),null=True,blank=True, max_length=50)
+    app_name=models.CharField(_("app_name"), max_length=50)
+    href=models.CharField(_("href"),default="#", max_length=500)
+    priority=models.IntegerField(_("priority"),default=100)
+    image_origin = models.ImageField(_("image"), upload_to=IMAGE_FOLDER+"pictures/",
+                                     null=True, blank=True, height_field=None, width_field=None, max_length=None)
+  
+    class_name = "slider"
+    
+    def get_edit_url(self):
+        return f"{ADMIN_URL}{APP_NAME}/slider/{self.pk}/change/"
+ 
+    def get_delete_url(self):
+        return f"{ADMIN_URL}{APP_NAME}/slider/{self.pk}/delete/"
+
+
+    @property
+    def image(self):
+        if self.image_origin and self.image_origin is not None:
+            return f'{MEDIA_URL}{str(self.image_origin)}'
+        if self.image_origin =="":
+            return f'{STATIC_URL}logo.png'
+        if self.image_origin is None:
+            return f'{STATIC_URL}logo.png'
+        return None
+
+   
+
+    class Meta:
+        verbose_name = _("Slider")
+        verbose_name_plural = _("Sliders")
+
+    def __str__(self):
+        return f"{self.app_name} # {self.pk}{ (' @ '+self.title) if self.title else ''}"
+ 
+
 class FAQ(models.Model):
+    app_name=models.CharField(_("app_name"), max_length=50)
     question=models.CharField(_("question"), max_length=500)
     answer=models.CharField(_("question"), max_length=5000)
-    app_name=models.CharField(_("app_name"), max_length=50)
     priority=models.IntegerField(_("priority"),default=100)
     color=models.CharField(_("color"), max_length=50)
     class Meta:

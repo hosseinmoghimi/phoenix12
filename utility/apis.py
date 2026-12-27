@@ -1,8 +1,8 @@
-from .serializers import ParameterSerializer,PictureSerializer
+from .serializers import ParameterSerializer,PictureSerializer,SliderSerializer
 from rest_framework.views import APIView
 from django.http import JsonResponse
 from .forms import *
-from .repo import ParameterRepo,PictureRepo
+from .repo import ParameterRepo,PictureRepo,SliderRepo
 from utility.constants import SUCCEED, FAILED
 from utility.utils import str_to_html
  
@@ -57,7 +57,7 @@ class GetParametersApi(APIView):
 
 
 
-class GetParametersAndPicturesApi(APIView):
+class GetParametersAndPicturesAndSlidersApi(APIView):
     def post(self, request, *args, **kwargs):
         log = 1
         context = {}
@@ -69,12 +69,19 @@ class GetParametersAndPicturesApi(APIView):
                 log =3
                 cd=get_parameters_form.cleaned_data
                 app_name = cd['app_name']
+                
                 parameters=ParameterRepo(request=request,app_name=app_name).list()
                 parameters=ParameterSerializer(parameters,many=True).data
+                context['parameters']=parameters
+
                 pictures=PictureRepo(request=request,app_name=app_name).list()
                 pictures=PictureSerializer(pictures,many=True).data
-                context['parameters']=parameters
                 context['pictures']=pictures
+
+                sliders=SliderRepo(request=request,app_name=app_name).list()
+                sliders=SliderSerializer(sliders,many=True).data
+                context['sliders']=sliders
+                
                 result = SUCCEED
 
         context['result'] = result
