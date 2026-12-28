@@ -137,6 +137,7 @@
         $.post(url, payload).done((data) => {
           this.waiting=false
           if (data.result === "SUCCEED") {
+            cart_app.waiting=false
             cart_app.confirmed=true
             console.log("done")
             this.can_checkout=false

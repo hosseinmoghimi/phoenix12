@@ -1,7 +1,7 @@
       {% load static %}
 
 <div class="container" id="cart-app">
-  <main class="pb-5">
+  <main class="pb-5" v-if="cart_items.length>0"  >
     <div class="text-center" v-show="false">
         <img src="{% static 'leo/img/loading.gif' %}" width="64" alt="" />
         <h4 class="text-center farsi">لطفا کمی صبر کنید....</h4>
@@ -267,5 +267,22 @@
         <h4 class="text-center farsi">لطفا کمی صبر کنید....</h4>
       </div>
     </div>
+  </main>
+  <main class="pb-5" v-if="cart_items.length==0">
+        <div class="card">
+          <div class="card-header">
+
+            <h4 class="title-dot mb-3 text-center" >فاکتور خرید شما</h4>
+          </div>
+         <div class="card-body">
+
+           <p class="mb-0 text-center">سبد خرید شما خالی است.</p>
+          </div>
+            
+           
+
+           
+          
+        </div> 
   </main>
 </div>

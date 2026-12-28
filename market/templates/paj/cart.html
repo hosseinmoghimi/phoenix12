@@ -1,11 +1,11 @@
 {% extends "paj/layout.html" %} {% block content %}
 <div id="breadcrumbs">
   <div class="d-flex align-items-center container mb-4 gap-3 py-3">
-    <a class="fs-6 text-muted" href="https://ibolak.com" title="" target="_self"
-      >فروشگاه آی‌بولک</a
+    <a class="fs-6 text-muted" href="{% url 'market:home' %}" title="" target="_self"
+      >فروشگاه دیکو</a
     >
     <img
-      src="https://ibolak.com/assets/icons/arrow-left.svg"
+      src="{{STATIC_URL}}img/icons/arrow-left.svg"
       alt="Arrow left icon"
     />
     <span>سبد خرید شما</span>
