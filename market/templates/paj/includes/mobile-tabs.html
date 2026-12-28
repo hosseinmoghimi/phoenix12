@@ -99,11 +99,10 @@
     title="سبد خرید شما"
     target="_self"
     class=""
-  >
-  {% if items_in_cart_count %}
+  > 
     
-  <span class="mobile-basket-badge" v-text="items_in_cart_count"></span>
-  {% endif %}
+  <span class="mobile-basket-badge" v-text="items_in_cart_count"  v-if="items_in_cart_count>0"></span>
+ 
     <svg
       width="24"
       height="24"

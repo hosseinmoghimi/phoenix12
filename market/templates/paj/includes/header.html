@@ -224,12 +224,10 @@
         >
           <img src="{% static 'img/icons/basket.svg' %}" alt="Basket icon" />
           <span>سبد خرید</span>
-          {% if items_in_cart_count %}
 
-          <span class="btn-badge bg-light" id="basket-count-badge">
+          <span v-if="items_in_cart_count>0" class="btn-badge bg-light" id="basket-count-badge">
             <span v-text="items_in_cart_count"></span>
           </span>
-          {% endif %}
         </a>
         {% endif %} {% if me_supplier %}
         <a
