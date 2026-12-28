@@ -216,7 +216,7 @@
           <span> {{me_customer.person_account.person.full_name}} </span>
         </a>
 
-        <a
+        <a id="cart-link-app"
           href="{% url 'market:cart' customer_id=me_customer.id %}"
           title=""
           target="_self"
@@ -227,7 +227,7 @@
           {% if items_in_cart_count %}
 
           <span class="btn-badge bg-light" id="basket-count-badge">
-            {{items_in_cart_count}}
+            <span v-text="items_in_cart_count"></span>
           </span>
           {% endif %}
         </a>

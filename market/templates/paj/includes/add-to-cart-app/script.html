@@ -25,11 +25,13 @@
                 console.log(payload)
                 let url = "{% url 'market:add_cart_item' %}"
                 $.post(url, payload).done(data => {
+                    console.log(data)
                     if (data.result === "SUCCEED") {
                         if (typeof cart_items_navbar_app != "undefined") {
                             cart_items_navbar_app.cart_items.push(data.cart_item)
                         }
-
+                        cart_link_app.items_in_cart_count=data.cart_items.length
+                        cart_link_app_2.items_in_cart_count=data.cart_items.length
                         show_message(add_to_cart_app, "موفقیت آمیز", data.message, "success", 2500)
                     }
 

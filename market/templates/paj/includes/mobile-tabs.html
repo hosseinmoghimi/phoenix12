@@ -94,7 +94,7 @@
   </a> 
     {% if me_customer %}
       
-  <a
+  <a id="cart-link-app-2"
     href="{% url 'market:cart' customer_id=me_customer.id %}"
     title="سبد خرید شما"
     target="_self"
@@ -102,7 +102,7 @@
   >
   {% if items_in_cart_count %}
     
-  <span class="mobile-basket-badge">{{items_in_cart_count}}</span>
+  <span class="mobile-basket-badge" v-text="items_in_cart_count"></span>
   {% endif %}
     <svg
       width="24"
@@ -138,8 +138,10 @@
 
     <span>سبد خرید</span>
   </a>
+
+    {% endif %}
    
-    {% elif me_supplier %}
+    {% if me_supplier %}
       
   <a
     href="{% url 'market:supplier_admin' pk=me_supplier.id %}"
@@ -183,8 +185,9 @@
       {{me_supplier.title}}
     </span>
   </a>
+    {% endif %}
    
-    {% elif perms.authentication.change_person %}
+    {% if perms.authentication.change_person %}
     
   <a
     href="{% url 'market:links' %}"
@@ -227,9 +230,10 @@
     <span>
       لینک های ادمین
     </span>
-  </a>
-    {% else %}
-       
+  </a> 
+    {% endif %}
+      {% if not me_person %}
+        
   <a
     href="{% url 'authentication:login' %}?next=/market/"
     title="سبد خرید شما"

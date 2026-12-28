@@ -41,6 +41,26 @@
 {% block script %}
   
 {% endblock script %}
+{% if me_customer %}
+  <script>
+  let cart_link_app=new Vue({
+    el:"#cart-link-app",
+    data:{
+      items_in_cart_count:parseInt("{{items_in_cart_count}}"),
+    }
+  })
+</script>
+
+<script>
+  let cart_link_app_2=new Vue({
+    el:"#cart-link-app-2",
+    data:{
+      items_in_cart_count:parseInt("{{items_in_cart_count}}"),
+    }
+  })
+</script>
+
+{% endif %}
 
   </body>
 </html>
