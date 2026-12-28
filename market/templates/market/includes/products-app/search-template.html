@@ -23,13 +23,13 @@
                        {% if SHOW_TUMAN %}
                           <span v-text="to_price_tuman(product.unit_price)" :title="to_price(product.unit_price)+`{{CURRENCY}}`"></span>
                         {{CURRENCY_TUMAN}}
-                    </span> 
-                       {% else %}
- <span v-text="to_price(product.unit_price)"  :title="to_price_tuman(product.unit_price)+`{{CURRENCY_TUMAN}}`"></span>
+                        {% else %}
+                                            
+                            <span v-text="to_price(product.unit_price)"  :title="to_price_tuman(product.unit_price)+`{{CURRENCY_TUMAN}}`"></span>
                         {{CURRENCY}}
+                        {% endif %}
                     </span> 
-                       {% endif %}
-                       
+                        </span> 
                     <span  v-else class="text-danger text-center">
                         ناموجود
 

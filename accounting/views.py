@@ -1659,6 +1659,19 @@ class InvoicesView(View):
             context.update(AddInvoiceContext(request=request))
         return render(request,TEMPLATE_ROOT+"invoices.html",context)
 
+class InvoicesForPrintView(View):
+    def get(self,request,*args, **kwargs):
+        context=getContext(request=request)
+        invoices=InvoiceRepo(request=request).list().order_by('-event_datetime')
+        invoices_s=json.dumps(InvoiceSerializer(invoices,many=True).data)
+        context['invoices']=invoices
+        context['invoices_s']=invoices_s
+        context['expand_invoices']=True
+        context['WIDE_LAYOUT']=True
+        if request.user.has_perm(APP_NAME+".add_invoice"):
+            context.update(AddInvoiceContext(request=request))
+        return render(request,TEMPLATE_ROOT+"invoices-for-print.html",context)
+
 
 class NewInvoiceView(View):
     def get(self,request,*args, **kwargs):

@@ -1,0 +1,114 @@
+{% extends "accounting/layout.html" %}
+{% load to_price %}
+{% block content %}
+  
+    {% load to_persian_date %} {% load to_price %} {% load to_amount_color %} {% load static %}
+ 
+  <div class="card"  >
+    <div class="card-header" id="heading-invoices">
+      <h5 class="text-center">
+         
+          فاکتور ها
+
+          <span  >
+            <small class="text-danger mx-2">
+         {{invoices|length}}
+            </small>
+          </span> 
+      </h5>
+    </div>
+    
+      <div class="card-body">
+       
+        <div class="table-responsive rtl">
+          
+           
+          <table class="table {% if DARK_THEME %}table-dark {% endif %}table-striped rtl">
+            <thead>
+              <th>عنوان</th>
+
+              <th>تاریخ</th> 
+              <th>بستانکار</th>
+              <th>مبلغ</th> 
+       
+            </thead>
+            <tbody>
+                {% for invoice in invoices %}
+                  
+              <tr  >
+                <td>
+                  <div class="media">
+                    <a href="{{invoice.get_print_url}}">
+                      <img
+                        class="rounded"
+                        width="48"
+                        src="{{invoice.thumbnail}}"
+                        alt=""
+                      />
+                    </a>
+                    <div class="media-body mr-2">
+                      <h5>
+                        <a  href="{{invoice.get_print_url}}"> 
+                        
+                            {{invoice.title}}
+
+                          <div>
+                            
+                          </div>
+                        </a>
+                      </h5> <span class="badge badge-info">
+                              <small>
+                                {{invoice.status}} </small>
+                            </span>
+                      {{invoice.id}}
+                     
+                    </div>
+                  </div>
+                </td>
+
+                <td>
+                    {{invoice.persian_event_datetime}}
+                   
+                </td>
+                
+                <td>
+                    <div class="media">
+                        <img src="{{invoice.bestankar.person.image}} " width="32" alt="">
+                        <div class="media-body mr-2">
+                            
+                            {{invoice.bestankar.title}} 
+                        </div>
+                    </div> 
+                    
+                </td>
+
+                 <td>
+
+                     {{invoice.amount | to_price}} {{CURRENCY}} 
+                    </td>
+
+ 
+ 
+              </tr>
+                {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+ 
+
+     
+{% endblock content %}
+
+{% block script %}
+<script>
+    
+   
+    
+
+</script> 
+
+ 
+ 
+{% endblock script %}
