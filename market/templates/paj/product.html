@@ -458,7 +458,11 @@
           {{message_for_all_product_card}}
           
         </p>
-
+        {% if product.short_description %}
+          <div>
+            {{product.short_description|safe}}
+          </div>
+        {% endif %}
         <script type="text/javascript">
           const productVariants = [
             { values: ["2335", "2343", "2431"], quantity: 7 },
