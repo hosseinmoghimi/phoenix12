@@ -1,19 +1,21 @@
 <div id="invoice-lines-app" class="card bordered">
-  {% load to_price %}
-
+  {% load to_price %} {% load to_normal_number %}
   <div class="card-body">
-        <h5 v-show="invoice_lines.length==0" class="text-center">سطری وجود ندارد.</h5>
-      
+    {% if not invoice_lines %}
+
+    <h5 class="text-center">سطری وجود ندارد.</h5>
+
+    {% endif %}
+
     <div class="table-responsive rtl">
-       
-      <div v-show="invoice_lines.length>0">
+      {% if invoice_lines %}
+
+      <div>
         <table class="table bordered table-striped farsi rtl">
           <thead>
             <th class="bordered farsi text-right">ردیف</th>
-            
 
             <th class="bordered farsi text-right">شرح</th>
-          
 
             <th class="bordered farsi text-right">تعداد</th>
 
@@ -27,132 +29,109 @@
             </th>
           </thead>
           <tbody>
-            <tr v-for="(invoice_line, index) in invoice_lines" :key="invoice_line.id">
-              <td class="bordered farsi text-right">
-                <div class="text-center">
-
-                  <span v-text="index + 1"></span>
-                </div>
-              </td>
-
-            
-
-              <td class="bordered farsi text-right">
-                <span v-text="invoice_line.invoice_line_item.title"></span>
-
-                <div v-if="invoice_line.status && invoice_line.status!='نو'" class="text-muted">
-                  <small>
-
-                    (
-                      
-                      <span v-text="invoice_line.status"></span>
-                      )
-                    </small>
-                </div>
-
-
-                <div v-if="invoice_line.description"  >
-                  <small>
- 
-                      
-                      <span v-text="invoice_line.description"></span>
-                    
-                    </small>
-                </div>
-
-              </td> 
-               
-              <td class="bordered farsi text-right">
-                <span v-text="invoice_line.quantity"></span>
-                <span v-text="invoice_line.unit_name"></span>
-              </td>
-              <td class="bordered farsi text-right">
-                <div v-if="invoice_line.discount_percentage>0">
-                    <div
-                    v-text="to_price(invoice_line.unit_price*(100-invoice_line.discount_percentage)/100)"
-                  ></div>
-
-                  <div
-                    style="text-decoration: line-through"
-                    v-text="to_price(invoice_line.unit_price)"
-                  ></div>
-                
-                </div>
-                <div v-if="invoice_line.discount_percentage==0">
-                  <span v-text="to_price(invoice_line.unit_price)"></span>
-                </div>
-              </td>
-
-              <td class="bordered farsi text-right">
-                <div v-if="invoice_line.discount_percentage>0"> 
-                  
-                  <div class="text-success"
-                  ><h6
-                    v-text="to_price(invoice_line.unit_price*invoice_line.quantity*(invoice_line.discount_percentage)/100)"
-                  ></h6>
-                    <h6>
-                    <span
-                      v-text="to_price(invoice_line.discount_percentage)">
-                  </span>
-                    %
-                  </h6>
-                  
-                 
-                  </div>
-                </div>
-                <div v-if="invoice_line.discount_percentage==0"></div>
-              </td>
- 
-
-              <td class="bordered farsi text-right">
-           
-
-                <div>
-                  <span v-text="to_price(invoice_line.line_total)"></span>
-
-                  
-
-                </div> 
-                <div v-if="invoice_line.discount_percentage>0">
-                  <span
-                    style="text-decoration: line-through"
-                    v-text="to_price(invoice_line.unit_price*invoice_line.quantity)"
-                  ></span>
-                </div>
-              </td>
-            </tr> 
+            {% for invoice_line in invoice_lines %}
 
             <tr>
-              <td colspan="1">
+              <td class="bordered farsi text-right">
+                <div class="text-center">{{counter1}}</div>
               </td>
-              <td colspan="1">
-              </td>
-              <td colspan="1">
-              </td>
-              <td colspan="1">
-              </td>
-              <td colspan="1">
-                <div class="text-left">
-              
-                  
-                
-               
 
-                <span class="text-success" v-if="sum_discounts()>0" v-text="to_price(sum_discounts())"></span>
+              <td class="bordered farsi text-right">
+                <span> {{invoice_line.invoice_line_item.title}} </span>
+                {% if invoice_line.status %}
 
+                <div class="text-muted">
+                  <small> ( {{invoice_line.status}} ) </small>
+                </div>
+                {% endif %} {% if invoice_line.description %}
+
+                <div>
+                  <small>
+                    <span v-text="invoice_line.description"></span>
+                  </small>
+                </div>
+                {% endif %}
+              </td>
+
+              <td class="bordered farsi text-right">
+                {{invoice_line.quantity|to_normal_number}}
+                {{invoice_line.unit_name}}
+              </td>
+              <td class="bordered farsi text-right">
+                {% if invoice_line.discount_percentage %}
+
+                <div>
+                  <div>{{invoice_line.pure_unit_price|to_price}}</div>
+
+                  <div style="text-decoration: line-through">
+                    {{invoice_line.unit_price|to_price}}
+                  </div>
+                </div>
+                {% else %}
+                <div v-if="invoice_line.discount_percentage==0">
+                  {{invoice_line.unit_price|to_price}}
+                </div>
+                {% endif %}
+              </td>
+
+              <td class="bordered farsi text-right">
+                {% if invoice_line.discount_percentage %}
+
+                <div>
+                  <div class="text-success">
+                    <h6>{{invoice_line.discount|to_price}}</h6>
+                    <h6>{{invoice_line.discount_percentage}} %</h6>
+                  </div>
+                </div>
+
+                {% endif %}
+              </td>
+
+              <td class="bordered farsi text-right">
+                <div>{{invoice_line.line_total|to_price}}</div>
+
+                {% if invoice_line.discount_percentage %}
+                <div>
+                  <span style="text-decoration: line-through">
+                    {{invoice_line.line_total_without_discount}}
+                  </span>
+                </div>
+
+                {% endif %}
+              </td>
+            </tr>
+
+            {% endfor %}
+            <tr>
+              <td colspan="1"></td>
+              <td colspan="1"></td>
+              <td colspan="1"></td>
+              <td colspan="1"></td>
+              <td colspan="1">
+                <div class="text-right">
+                  {% if invoice.line_discount_amount %}
+                  <span
+                    class="text-success"
+                    
+                    
+                  >
+                    {{invoice.line_discount_amount|to_price}}
+                  </span>
+                  {% endif %}
                 </div>
               </td>
               <td class="bordered farsi text-right">
-                <span v-text="to_price(lines_total())"></span>
-                <div v-if="sum_discounts()>0">
-  
-                  <span style="text-decoration: line-through" v-text="to_price(sum_prices())"></span>
-                  
-                </div> 
+                {{invoice.lines_total|to_price}} {% if invoice.discount %}
+
+                <div>
+                  <span style="text-decoration: line-through">
+                    {{invoice.lines_total_without_discount|to_price}}
+                  </span>
+                </div>
+                {% endif %}
               </td>
-            </tr>
-           
-   {% if invoice.tax_percentage > 0 %}
+            </tr> 
+            {% if invoice.tax_percentage %}
 
             <tr>
               <td colspan="5">
@@ -166,9 +145,7 @@
                 <span> {{invoice.tax_amount|to_price}} </span>
               </td>
             </tr>
-            {% endif %} 
-
-            {% if invoice.shipping_fee > 0 %}
+            {% endif %} {% if invoice.shipping_fee > 0 %}
 
             <tr>
               <td colspan="5">
@@ -178,7 +155,6 @@
               <td class="bordered farsi text-right">
                 <span> {{invoice.shipping_fee|to_price}} </span>
               </td>
-           
             </tr>
             {% endif %}{% if invoice.discount > 0 %}
 
@@ -192,25 +168,14 @@
               </td>
             </tr>
             {% endif %}
-            
-           
- 
           </tbody>
           <tfoot>
             <th colspan="5">
               <div class="text-left">
-                <small class="text-muted">
-                قابل پرداخت :
+                <small class="text-muted"> قابل پرداخت : </small>
 
-             </small>
-
-                  {{invoice.amount|to_horuf}}
-            
-              {{CURRENCY}}
-         
+                {{invoice.amount|to_horuf}} {{CURRENCY}}
               </div>
-             
-               
             </th>
 
             <th class="">
@@ -218,16 +183,13 @@
                 <!-- <div style="text-decoration:  line-through;"
                                         v-text="to_price(sum_prices())"></div> -->
 
-                <div>
-                  
-                  {{invoice.amount|to_price}} 
-                  {{CURRENCY}}
-                </div>
+                <div>{{invoice.amount|to_price}} {{CURRENCY}}</div>
               </div>
             </th>
           </tfoot>
         </table>
       </div>
+      {% endif %}
     </div>
   </div>
 </div>

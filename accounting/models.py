@@ -991,10 +991,18 @@ class Invoice(FinancialEvent):
         verbose_name_plural = _("فاکتور ها")
     @property
     def lines_total(self):
-        s=0
+        sum=0
         for line in InvoiceLine.objects.filter(invoice_id=self.pk):
-            s+=line.line_total
-        return s
+            sum+=line.line_total
+        return sum
+    
+    
+    def lines_total_without_discount(self):
+        sum=0
+        for line in InvoiceLine.objects.filter(invoice_id=self.pk):
+            sum+=line.unit_price*line.quantity
+        return sum
+        
     def get_print_url(self):
         return reverse(APP_NAME+':invoice_print',kwargs={'pk':self.pk})
     def save(self,*args, **kwargs):
@@ -1060,7 +1068,6 @@ class Invoice(FinancialEvent):
     def get_edit_view_url(self):
         return reverse(APP_NAME+':invoice_edit',kwargs={'pk':self.pk})
     
-
 class InvoiceLine(models.Model,LinkHelper):
     invoice=models.ForeignKey("invoice", verbose_name=_("invoice"),null=True,blank=True, on_delete=models.PROTECT)
     invoice_line_item=models.ForeignKey("invoicelineitem", verbose_name=_("invoice_line_item"), on_delete=models.PROTECT)
@@ -1081,8 +1088,12 @@ class InvoiceLine(models.Model,LinkHelper):
     @property
     def discount(self):
         return self.discount_percentage*self.unit_price*self.quantity/100
+        
     
-
+    @property
+    def line_total_without_discount(self):
+        return self.unit_price*self.quantity 
+    
     def delete(self,*args, **kwargs):
         invoice=self.invoice
         super(InvoiceLine,self).delete()
@@ -1110,7 +1121,9 @@ class InvoiceLine(models.Model,LinkHelper):
     def __str__(self):
         return f'{self.invoice}>{self.invoice_line_item}*{self.quantity}'
 
-
+    def pure_unit_price(self):
+        return (self.unit_price*(100-self.discount_percentage))/100
+    
 class Bank(models.Model,LinkHelper):
     name=models.CharField(_("name"),max_length=50)
     branch=models.CharField(_("branch"),null=True,blank=True,max_length=50)

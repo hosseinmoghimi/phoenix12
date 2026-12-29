@@ -1777,8 +1777,17 @@ class InvoicePrintView(View):
         context['NOT_FOOTER']=True
         context['WIDE_LAYOUT']=False
         invoice_s=json.dumps(InvoiceSerializer(invoice,many=False).data)
-        context['invoice_s']=invoice_s
-        context.update(InvoiceContext(request=request,invoice=invoice))
+        context['invoice_s']=invoice_s 
+
+        context['invoice']=invoice
+
+         
+        
+        invoice_lines=invoice.invoiceline_set.order_by('row')
+        context['invoice_lines']=invoice_lines 
+              
+
+
         context['title']=invoice.title+f" # {invoice.id}"
         return render(request,TEMPLATE_ROOT+"invoice-print.html",context)
 
