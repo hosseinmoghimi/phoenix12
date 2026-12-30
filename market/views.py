@@ -392,8 +392,8 @@ class SearchView(View):
         context['result']=result
         if WAS_FOUND:
             context['WAS_FOUND']=WAS_FOUND
-        TEMPLATE_ROOT1='market/'
-        return render(request, TEMPLATE_ROOT1+"search.html",context)
+        # TEMPLATE_ROOT1='market/'
+        return render(request, TEMPLATE_ROOT+"search.html",context)
 
 
 class ProductsView(View):
@@ -435,6 +435,7 @@ class CategoryView(View):
         context['categories']=categories
         categories_s=json.dumps(CategorySerializer(categories,many=True).data)
         context['categories_s']=categories_s
+ 
 
 
         for product in products:
@@ -442,16 +443,19 @@ class CategoryView(View):
             if primary_shop is None:
                 product.available=False
             else:
-                pass
                 product.discount_percentage=primary_shop.discount_percentage
                 product.available=True
                 product.unit_name=primary_shop.unit_name
                 product.unit_price=primary_shop.unit_price*(100-primary_shop.discount_percentage)/100
-                product.unit_price_=primary_shop.unit_price
-           
+                product.unit_price_=primary_shop.unit_price 
+         
+        
+
         context['products']=products
         products_s=json.dumps(ProductWithPriceSerializer(products,many=True).data)
         context['products_s']=products_s
+
+            
  
         return render(request,TEMPLATE_ROOT+"category.html",context)
 
