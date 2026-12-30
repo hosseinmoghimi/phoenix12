@@ -317,6 +317,21 @@ class ChangePasswordView(View):
         return ChangePasswordApi().post(request,*args, **kwargs)
 
 
+class PersonDetailView(View):
+    def get(self,request,*args, **kwargs):
+        context=getContext(request=request) 
+        person_repo=PersonRepo(request=request)
+        person=person_repo.person(*args, **kwargs)
+        if person is None:
+            person=PersonRepo(request=request).me
+        if person is not None and person.user is not None:
+            context['username']=person.user.username
+        # context['NOT_NAVBAR']=True
+        # context['NOT_FOOTER']=True
+        return render(request,TEMPLATE_ROOT+"person-detail.html",context)
+   
+
+
 class LogoutView(View):
     def get(self,request,*args, **kwargs):
         PersonRepo(request=request).logout(request)

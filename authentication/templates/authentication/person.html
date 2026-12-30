@@ -1,6 +1,6 @@
 {% extends "authentication/layout.html" %} {% load static %} {% block content %}
 <div class="row rtl farsi">
-  <div class="col-md-6">
+  <div class="col-md-4">
     {% include "authentication/includes/person-app/card.html" %}
   </div>
 
@@ -10,6 +10,13 @@
     {% include "authentication/includes/person-app/change-image.html" %}
   </div>
   {% endif %}
+  <div class="col-4">
+    <div class="card">
+      <div class="card-body">
+        <a href="{% url 'authentication:person_detail' pk=person.id %}">جزئیات</a>
+      </div>
+    </div>
+  </div>
   {% if edit_person_form %}
   <div class="col-12">
 
