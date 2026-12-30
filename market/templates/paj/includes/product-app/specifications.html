@@ -1,0 +1,23 @@
+<div
+  class="card tab-pane fade show active p-5"
+  id="product-description"
+  role="tabpanel"
+>
+  <table class="table-striped mb-5 table">
+    <tbody>
+      {% for product_specification in product_specifications %}
+      <tr>
+        <td>{{product_specification.name}}</td>
+        <td>{{product_specification.value}}</td>
+      </tr>
+
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <section class="single-product-content">
+    <div class="tinymce-content">
+      {% if product.description %} {{product.description|safe}} {% else %} {% endif %}
+    </div>
+  </section>
+</div>

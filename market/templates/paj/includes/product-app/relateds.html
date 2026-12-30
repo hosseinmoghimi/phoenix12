@@ -1,0 +1,92 @@
+<section class="products-section my-4" style="background-color: #ffffffff">
+  <div
+    class="products-section-header d-flex align-items-center justify-content-between"
+  >
+    <div class="products-section-header-right align-items-center d-flex">
+      <img src="https://ibolak.com/assets/icons/dots.svg" alt="Dots before" />
+      <h3 class="m-0 me-4" style="color: #000000ff">محصولات مرتبط</h3>
+    </div>
+    <div class="products-section-header-left"></div>
+  </div>
+  <div class="swiper-wrapper-outer products-section-body pt-3" data-carousel>
+    <div class="swiper-wrapper">
+      {% for related_product in related_products %}
+
+      <div class="swiper-slide col-3">
+        <a
+          href="{{related_product.get_market_absolute_url}}"
+          target="_self"
+          class="product"
+        >
+          <div class="product-image">
+            <div class="product-image-meta">
+              <span class="product-like" data-type="30" data-id="7zg2z">
+                <svg
+                  width="25"
+                  height="24"
+                  viewBox="0 0 25 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M15.8743 4C19.0493 4 21.1783 6.98 21.1783 9.755C21.1783 15.388 12.3393 20 12.1783 20C12.0173 20 3.17834 15.388 3.17834 9.755C3.17834 6.98 5.30734 4 8.48234 4C10.2973 4 11.4893 4.905 12.1783 5.711C12.8673 4.905 14.0593 4 15.8743 4Z"
+                    stroke="#323232"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </div>
+            <img src="{{related_product.thumbnail}}" alt="Product title" />
+            <div class="product-image-gallery">
+              <div class="product-image-gallery-item">
+                <img
+                  src="{{related_product.thumbnail}}"
+                  alt="{{related_product.title}}"
+                />
+              </div>
+              <div class="product-image-gallery-item">
+                <img
+                  src="{{related_product.thumbnail}}"
+                  alt="{{related_product.title}}"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="product-body d-flex justify-content-between">
+            <div class="product-body-right">
+              <strong class="product-title"> {{related_product.title}} </strong>
+            </div>
+            <div class="product-body-left">
+              <strong class="text-primary persian-number"> 2,989,000 </strong>
+              <span class="text-muted">تومان</span>
+              <div class="product-discount horizontal persian-number">
+                100 ٪
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="swiper-button-next">
+      <a href="#" title="" target="_self">
+        <img
+          src="https://ibolak.com/assets/icons/gallery-arrow-left.svg"
+          alt="Arrow-left"
+        />
+      </a>
+    </div>
+    <div class="swiper-button-prev">
+      <a href="#" title="" target="_self">
+        <img
+          src="https://ibolak.com/assets/icons/gallery-arrow-right.svg"
+          alt="Arrow-right"
+        />
+      </a>
+    </div>
+  </div>
+</section>
