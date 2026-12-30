@@ -1,0 +1,38 @@
+<script>
+  let products_for_products_app = JSON.parse(`{{products_s|escapejs}}`);
+  let products_app = new Vue({
+    el: "#products-app",
+    data: {
+      products: products_for_products_app,
+      availables_only: false,
+      show_grid: true,
+    },
+    methods: {
+      published_at: function () {
+        console.log("published_at");
+      },
+      price_desc: function () {
+        console.log("price_desc");
+      },
+      price_asc: function () {
+        console.log("price_asc");
+      },
+      visit_count: function () {
+        console.log("visit_count");
+      },
+      to_price: (vall) => to_price(vall),
+      change_view: function () {
+        setTimeout(() => {
+          console.log(products_app.availables_only);
+          if (products_app.availables_only) {
+            products_app.products = products_for_products_app.filter(
+              (product) => product.available,
+            );
+          } else {
+            products_app.products = products_for_products_app;
+          }
+        }, 50);
+      },
+    },
+  });
+</script>

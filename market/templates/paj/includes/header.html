@@ -23,6 +23,10 @@
               />
             </span>
             <input
+            {% if search_for %}
+              
+            value="{{search_for}}"
+            {% endif %}
               name="search_for"
               autocomplete="off"
               maxlength="100"
