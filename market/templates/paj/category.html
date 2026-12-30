@@ -127,10 +127,12 @@
     </content>
 
 </div>
-
-<div class="row mt-4">
-   {{category.description|safe}}
+{% if category.description %}
+  
+<div class="row mt-4" >
+  {{|safe}}
 </div>
+{% endif %}
 </main>
 </div>
 {% endblock content %}
