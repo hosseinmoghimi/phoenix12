@@ -228,7 +228,7 @@
 
             <span v-if="!product.available" class="text-danger">ناموجود</span>
 
-            <div class="product-discount horizontal persian-number" v-if="false">100 ٪</div>
+            <div class="product-discount horizontal persian-number" v-if="product.available && false">100 ٪</div>
           </div>
         </div>
       </a>
@@ -289,7 +289,7 @@
           <div class="product-body-left">
             <strong v-if="product.available" class="text-primary persian-number" v-text="to_price(product.unit_price)">   </strong>
             <span v-if="product.available" class="text-muted">تومان</span>
-            <div v-if="product.available" class="product-discount horizontal persian-number" v-if="false">100 ٪</div> 
+            <div v-if="product.available && false" class="product-discount horizontal persian-number"  >100 ٪</div> 
             <span v-if="!product.available" class="text-danger">ناموجود</span>
           </div>
         </div>
