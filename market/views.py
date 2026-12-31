@@ -45,10 +45,25 @@ def getContext(request,*args, **kwargs):
         
         
     LAYOUT_PARENT=param_repo.parameter(name="LAYOUT_PARENT",default='market/layout.html').value
+    context['LAYOUT_PARENT']=LAYOUT_PARENT
+
     TEMPLATE_ROOT=param_repo.parameter(name="TEMPLATE_ROOT",default='market/').value
     context['TEMPLATE_ROOT']=TEMPLATE_ROOT
-    context['LAYOUT_PARENT']=LAYOUT_PARENT
-    param_repo=ParameterRepo(request=request,app_name=APP_NAME)
+    
+    context['head_meta_title']=param_repo.parameter(name="head_meta_title",default='فروشگاه اینترنتی دیکو').value
+    context['head_meta_description']=param_repo.parameter(name="head_meta_description",default='خرید لباس زنانه و مردانه | شلوار جین زنانه، خرید مانتو، لباس راحتی زنانه، شلوار مام فیت و مام استایل، دورس زنانه، هودی زنانه، بافت زنانه').value
+    context['head_meta_og_title']=param_repo.parameter(name="head_meta_og_title",default="فروشگاه اینترنتی پوشاک بانوان و آقایان | دیکو").value
+    context['head_meta_og_description']=param_repo.parameter(name="head_meta_og_description",default="خرید لباس زنانه و مردانه | شلوار جین زنانه، خرید مانتو، لباس راحتی زنانه، شلوار مام فیت و مام استایل، دورس زنانه، هودی زنانه، بافت زنانه").value
+    context['head_meta_og_site_name']=param_repo.parameter(name="head_meta_og_site_name",default="فروشگاه اینترنتی پوشاک بانوان و آقایان | دیکو").value
+    context['head_meta_twitter_description']=param_repo.parameter(name="head_meta_twitter_description",default="خرید لباس زنانه و مردانه | شلوار جین زنانه، خرید مانتو، لباس راحتی زنانه، شلوار مام فیت و مام استایل، دورس زنانه، هودی زنانه، بافت زنانه").value
+    context['head_meta_twitter_title']=param_repo.parameter(name="head_meta_twitter_title",default="فروشگاه اینترنتی پوشاک بانوان و آقایان | دیکو").value
+    context['head_meta_application_name']=param_repo.parameter(name="head_meta_application_name",default="دیکو").value
+    context['head_meta_apple_mobile_web_app_title']=param_repo.parameter(name="head_meta_apple_mobile_web_app_title",default="دیکو").value
+    context['head_meta_generator']=param_repo.parameter(name="head_meta_generator",default="avocado").value
+    context['head_meta_theme_color']=param_repo.parameter(name="head_meta_theme_color",default="#181676").value
+    
+    
+    
     pic_repo=PictureRepo(request=request,app_name=APP_NAME)
     
     instagram_link=param_repo.parameter(name="اینستاگرام فروشگاه",default="instagram_link   ")
@@ -60,7 +75,7 @@ def getContext(request,*args, **kwargs):
     context['market_site_description']=market_site_description.value
     context['market_site_logo']=market_site_logo.image
     
-    
+
     root_categories=CategoryRepo(request=request).list(for_home=True)
     context['root_categories']=root_categories  
 

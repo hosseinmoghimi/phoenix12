@@ -8,10 +8,10 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="csrf-token" content="ZckVtNkiTRXYMhU9AvCVXp2okfesZZS2961Hx3A6" />
 
-  <title>فروشگاه اینترنتی پوشاک بانوان</title>
+  <title>{{head_meta_title}}</title>
   <meta
     name="description"
-    content="خرید لباس زنانه و مردانه | شلوار جین زنانه، خرید مانتو، لباس راحتی زنانه، شلوار مام فیت و مام استایل، دورس زنانه، هودی زنانه، بافت زنانه"
+    content="{{head_meta_description}}"
   />
 
   {% if farsi_font_name %}
@@ -37,13 +37,17 @@
   <link href="{% static 'leo/css/style.css' %}" rel="stylesheet" />
   <meta name="csrf_token" content="{{ csrf_token }}" />
 
-  <meta name="theme-color" content="#181676" />
-  <meta name="application-name" content="دیکو" />
-  <meta name="apple-mobile-web-app-title" content="دیکو" />
-  <meta name="generator" content="avocado" />
+  <meta name="theme-color" content="{{head_meta_theme_color}}" />
+  <meta name="application-name" content="{{head_meta_application_name}}" />
+  <meta name="apple-mobile-web-app-title" content="{{head_meta_apple_mobile_web_app_title}}" />
+  <meta name="generator" content="{{head_meta_generator}}" />
+
+ 
+
+
   <meta
     property="og:title"
-    content="فروشگاه اینترنتی پوشاک بانوان و آقایان | دیکو"
+    content="{{head_meta_og_title}}"
   />
   <meta
     property="og:image"
@@ -51,23 +55,24 @@
   />
   <meta
     property="og:description"
-    content="خرید لباس زنانه و مردانه | شلوار جین زنانه، خرید مانتو، لباس راحتی زنانه، شلوار مام فیت و مام استایل، دورس زنانه، هودی زنانه، بافت زنانه"
+    content="{{head_meta_og_description}}" 
   />
   <meta
     property="og:site_name"
-    content="فروشگاه اینترنتی پوشاک بانوان و آقایان | دیکو"
+    content="{{head_meta_og_site_name}}"  
   />
+
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:country-name" content="Iran" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ibolak.com" />
   <meta
     name="twitter:title"
-    content="فروشگاه اینترنتی پوشاک بانوان و آقایان | دیکو"
+    content="{{head_meta_twitter_title}}" 
   />
   <meta
     name="twitter:description"
-    content="خرید لباس زنانه و مردانه | شلوار جین زنانه، خرید مانتو، لباس راحتی زنانه، شلوار مام فیت و مام استایل، دورس زنانه، هودی زنانه، بافت زنانه"
+    content="{{head_meta_twitter_description}}"  
   />
   <meta name="twitter:url" content="https://ibolak.com" />
   <meta name="twitter:card" content="summary" />
