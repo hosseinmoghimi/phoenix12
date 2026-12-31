@@ -6,18 +6,43 @@
       products: products_for_products_app,
       availables_only: false,
       show_grid: true,
+
+      sort_published_at: false,
+      sort_price_desc: false,
+      sort_price_asc: true,
+      sort_visit_count: false,
     },
     methods: {
+      show_mobile_filter: function () {
+        console.log("show_mobile_filter");
+        document.getElementById('filters-wrapper').classList.add('active')
+      },
       published_at: function () {
+        this.sort_published_at = true;
+        this.sort_price_desc = false;
+        this.sort_price_asc = false;
+        this.sort_visit_count = false;
         console.log("published_at");
       },
       price_desc: function () {
+        this.sort_published_at = false;
+        this.sort_price_desc = true;
+        this.sort_price_asc = false;
+        this.sort_visit_count = false;
         console.log("price_desc");
       },
       price_asc: function () {
+        this.sort_published_at = false;
+        this.sort_price_desc = false;
+        this.sort_price_asc = true;
+        this.sort_visit_count = false;
         console.log("price_asc");
       },
       visit_count: function () {
+        this.sort_published_at = false;
+        this.sort_price_desc = false;
+        this.sort_price_asc = false;
+        this.sort_visit_count = true;
         console.log("visit_count");
       },
       to_price: (vall) => to_price(vall),
@@ -35,4 +60,22 @@
       },
     },
   });
+</script>
+
+
+
+<script>
+    let filters_wrapper_app=new Vue({
+        el:"#filters-wrapper",
+        data:{
+
+        },
+        methods:{
+            close_filters:function(){
+                document.getElementById("filters-wrapper").classList.remove("active");
+                console.log("close_filters")
+            }
+
+        },
+    })
 </script>

@@ -3,6 +3,7 @@
   <div class="d-flex justify-content-between mobile-only mb-2">
     <div class="d-flex align-items-center gap-2">
       <a
+      @click="show_mobile_filter()"
         href="javascript:;"
         class="d-flex align-items-center mobile-filters-toggle gap-1 rounded border bg-white px-3 py-3"
       >
@@ -67,17 +68,19 @@
 
       <a
         href="#"
-        data-active="true"
+        :data-active="sort_published_at"
         data-filter="sort-type"
         data-field="published_at"
         data-type="desc"
         title=""
         @click="published_at()"
         target="_self"
-        >جدیدترین</a
-      >
+        >
+        جدیدترین
+      </a>
       <a
         href="#"
+        :data-active="sort_price_desc"
         data-field="price"
         data-filter="sort-type"
         data-type="desc"
@@ -87,6 +90,7 @@
       >
       <a
         href="#"
+        :data-active="sort_price_asc"
         data-field="price"
         data-filter="sort-type"
         data-type="asc"
@@ -97,6 +101,7 @@
       >
       <a
         href="#"
+        :data-active="sort_visit_count"
         data-field="visit_count"
         data-filter="sort-type"
         data-type="desc"

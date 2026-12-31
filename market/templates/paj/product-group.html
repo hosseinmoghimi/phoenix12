@@ -1,106 +1,113 @@
-{% extends "paj/layout.html" %} {% block content %}
-<main class="container">
+{% extends "paj/layout.html" %} 
+{%load static %}
+{% block content %}
  
-  <section class="products-section my-4" style="background-color: {{product_group.bg_color}}">
-    <div
-      class="products-section-header d-flex align-items-center justify-content-between"
-    >
-      <div
-        class="products-section-header-right align-items-center d-flex me-2 mt-2"
-      >
-        <img src="https://ibolak.com/assets/icons/dots.svg" alt="Dots before" />
-        <h3 class="m-0 me-4" style="color: #000000ff">{{product_group.name}}</h3>
-      </div>
-      <div class="products-section-header-left">
-        <a
-          class="btn btn-outline-secondary ms-2 mt-2 rounded-full"
-          style="color: #000000ff; background-color: #b82c22ff"
-          href="https://ibolak.com/shop/categories/bvlge?sort_field=published_at&amp;sort_type=desc"
-          title=""
-          target="_self"
-          >مشاهده همه
-        </a>
-      </div>
-    </div>
-    <div class="swiper-wrapper-outer products-section-body pt-3" data-carousel>
-      <div class="swiper-wrapper">
-        {% for product in products %}
-        <div class="swiper-slide col-3">
-          <a
-            href="{{product.get_market_absolute_url}}"
-            target="_self"
-            class="product"
-          >
-            <div class="product-image">
-              <div class="product-image-meta">
-                <span class="product-like" data-type="30" data-id="mq7r6">
-                  <svg
-                    width="25"
-                    height="24"
-                    viewBox="0 0 25 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                      d="M15.8743 4C19.0493 4 21.1783 6.98 21.1783 9.755C21.1783 15.388 12.3393 20 12.1783 20C12.0173 20 3.17834 15.388 3.17834 9.755C3.17834 6.98 5.30734 4 8.48234 4C10.2973 4 11.4893 4.905 12.1783 5.711C12.8673 4.905 14.0593 4 15.8743 4Z"
-                      stroke="#323232"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </span>
-              </div>
-              <img
-                src="{{product.thumbnail}}"
-                alt="Product title"
-              />
-              <div class="product-image-gallery">
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9Q2M4PADRHANXQVDQ6DRD71.webp"
-                    alt="بادی زنانه یقه‌ شومیزی ویونا | آی بولک"
-                  />
-                </div>
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9Q2M4MT7BN630C3D58DBFDV.webp"
-                    alt="بادی زنانه یقه‌ شومیزی ویونا | آی بولک"
-                  />
-                </div>
-                <div class="product-image-gallery-item">
-                  <img
-                    src="https://ibolak.com/storage/image/2026/12/thumbnail/01M9Q2M4P1PDPG0JKDA52RH45F.webp"
-                    alt="بادی زنانه یقه‌ شومیزی ویونا | آی بولک"
-                  />
-                </div>
-              </div>
-            </div>
-            <div class="product-body d-flex justify-content-between">
-              <div class="product-body-right">
-                <strong class="product-title"
-                  >
-                  {{product.title}}
-                  </strong
-                >
-              </div>
-              <div class="product-body-left">
-                <strong class="text-primary persian-number"> 1,111,000 </strong>
-                <span class="text-muted">تومان</span>
-                <div class="product-discount horizontal persian-number">
-                  100 ٪
-                </div>
-              </div>
-            </div>
-          </a>
-        </div>
-          
-        {% endfor %}
-    </div>
-  </section>
+<div class="container">
   
-</main>
+<main class="pb-5">
+<div class="row">
+  <aside class="col-lg-3 col-sm-12 page-mobile" id="filters-wrapper">
+    <a class="close-mobile mobile-only" href="#" title="" target="_self">
+      <i class="far fa-times"></i>
+    </a>
 
-{% endblock content %} {% block script %} {% endblock script %}
+    <div class="card mb-3">
+      <div
+        class="d-flex align-items-center justify-content-between border-bottom active-filters-header mb-3 pb-3"
+      >
+        <h5 class="mb-0">فیلتر‌های اعمال‌شده</h5>
+        <a
+          href="javascript:;"
+          data-role="remove-all-filters"
+          title=""
+          class="text-primary"
+          target="_self"
+          >حذف فیلترها</a
+        >
+      </div>
+      <div
+        id="active-filters"
+        class="d-flex w-100 flex-wrap gap-1 py-3 pb-0"
+      ></div>
+    </div>
+
+    <form method="post" id="filter-products-form">
+      <input
+        type="hidden"
+        name="_token"
+        value="monkjnSC2BF0BtmU0UtW9zfI0inhimRguIuYz4E2"
+        autocomplete="off"
+      />
+      <div class="card mb-3" data-collapsible>
+        <div
+          class="d-flex align-items-center justify-content-between border-bottom mb-3 pb-3"
+          data-collapsible-header
+        >
+          <h5 class="mb-0">محدوده قیمت</h5>
+          <img
+            src="https://ibolak.com/assets/icons/dots-gray.svg"
+            class="desktop-only"
+            alt="Dots icon"
+          />
+          <img
+            src="https://ibolak.com/assets/icons/arrow-left-simple.svg"
+            class="mobile-only"
+            alt="Dots icon"
+          />
+        </div>
+        <div class="price-range-wrapper pt-3" data-collapsible-body>
+          <div
+            data-min="0"
+            data-max="8899000"
+            data-from="0"
+            data-to="8899000"
+            data-range-input
+          ></div>
+          <div class="d-flex align-items-center mt-3 gap-2">
+            <div>
+              <p class="mb-1">از</p>
+              <input
+                data-price-input
+                data-price-min
+                class="input fs-7"
+                type="tel"
+                value="0"
+              />
+            </div>
+            <div>
+              <p class="mb-1">تا</p>
+              <input
+                data-price-input
+                data-price-max
+                class="input fs-7"
+                type="tel"
+                value="8,899,000"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+      <button
+        type="button"
+        data-action="filters-submit"
+        class="btn btn-primary d-flex justify-content-center btn-large mt-3 w-100"
+        id="btn-filter"
+      >
+        <i class="far fa-filter"></i><span>اعمال فیلتر‌ها</span>
+      </button>
+    </form>
+  </aside>
+   <content class="col-lg-9 col-sm-12">
+
+     {% include "paj/includes/products-app/list.html" %}
+    </content>
+
+</div> 
+</main>
+</div>
+{% endblock content %}
+{% block script %}
+     {% include "paj/includes/products-app/script.html" %}
+  
+{% endblock script %}
+

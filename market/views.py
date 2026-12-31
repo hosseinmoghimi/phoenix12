@@ -1026,9 +1026,28 @@ class ProductGroupView(View):
          
         
         products=product_group.products.all()
-        products_s=json.dumps(ProductSerializer(products,many=True).data)
+        
+
+        
+        for product in products:
+            primary_shop=ShopRepo(request=request).primary_shop(product)
+            if primary_shop is None:
+                product.available=False
+            else:
+                product.discount_percentage=primary_shop.discount_percentage
+                product.available=True
+                product.unit_name=primary_shop.unit_name
+                product.unit_price=primary_shop.unit_price*(100-primary_shop.discount_percentage)/100
+                product.unit_price_=primary_shop.unit_price 
+         
+        
+
         context['products']=products
+        products_s=json.dumps(ProductWithPriceSerializer(products,many=True).data)
         context['products_s']=products_s
+
+
+
   
         TEMPLATE_ROOT1='paj/'
 
