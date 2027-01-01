@@ -1,0 +1,189 @@
+<aside class="col-lg-3 col-sm-12 page-mobile" id="filters-wrapper">
+
+  <a class="close-mobile mobile-only" href="#" title="" @click="close_filters()" target="_self">
+    <!-- <i class="far fa-times"></i> -->
+     X
+    <!-- بستن -->
+  </a>
+
+  <div class="card mb-3">
+    <div
+      class="d-flex align-items-center justify-content-between border-bottom active-filters-header mb-3 pb-3"
+    >
+      <h5 class="mb-0">فیلتر‌های اعمال‌شده</h5>
+      <a
+        href="javascript:;"
+        data-role="remove-all-filters"
+        title=""
+        class="text-primary"
+        target="_self"
+        >حذف فیلترها</a
+      >
+    </div>
+    <div id="active-filters" class="d-flex w-100 flex-wrap gap-1 py-3 pb-0">
+      <p class="text-center text-muted mx-auto">فیلتری اعمال نشده است</p>
+    </div>
+  </div>
+
+  <form method="post" id="filter-products-form">
+    <input
+      type="hidden"
+      name="_token"
+      value="UkwVp5cx5H6cMORAm0uvyExW9t2y9vzhwIz39DIS"
+      autocomplete="off"
+    />
+ 
+    {% for category_specification in category_specifications%}
+      
+     <div class="card mb-3 pb-2" data-collapsible="">
+      <div
+        class="d-flex align-items-center justify-content-between border-bottom mb-3 pb-3"
+        data-collapsible-header=""
+      >
+        <h5 class="mb-0">
+          {{category_specification.name}} 
+        </h5>
+        <img
+          src="https://ibolak.com/assets/icons/dots-gray.svg"
+          class="desktop-only"
+          alt="Dots icon" 
+        />
+        <img
+          src="https://ibolak.com/assets/icons/arrow-left-simple.svg"
+          class="mobile-only"
+          alt="Dots icon"
+        />
+      </div>
+      <div class="filters" data-collapsible-body="">
+        {% for value in category_specification.values  %}
+          
+        <div class="custom-checkbox mt-1 mb-4 filter"  >
+          <input
+            name="attributes"
+            data-parent="19"
+            value="127"
+            data-attribute-title="{{value}}"
+            data-title="{{value}}"
+            type="checkbox"
+            class="attributeFilter"
+          />
+          <label>
+            <div class="filter-checkbox"></div>
+                    {{value}} 
+            </span>
+          </label>
+        </div>
+
+        {% endfor %}
+ 
+      </div>
+    </div>
+
+    {% endfor %}
+     
+    <div class="card mb-3" data-collapsible="">
+      <div
+        class="d-flex align-items-center justify-content-between border-bottom mb-3 pb-3"
+        data-collapsible-header=""
+      >
+        <h5 class="mb-0">محدوده قیمت</h5>
+        <img
+          src="https://ibolak.com/assets/icons/dots-gray.svg"
+          class="desktop-only"
+          alt="Dots icon"
+        />
+        <img
+          src="https://ibolak.com/assets/icons/arrow-left-simple.svg"
+          class="mobile-only"
+          alt="Dots icon"
+        />
+      </div>
+      <div class="price-range-wrapper pt-3" data-collapsible-body="">
+        <div
+          data-min="0"
+          data-max="7000000"
+          data-from="0"
+          data-to="7000000"
+          data-range-input=""
+          class="noUi-target noUi-ltr noUi-horizontal noUi-txt-dir-rtl"
+        >
+          <div class="noUi-base">
+            <div class="noUi-connects">
+              <div
+                class="noUi-connect"
+                style="transform: translate(0%, 0px) scale(1, 1)"
+              ></div>
+            </div>
+            <div
+              class="noUi-origin"
+              style="transform: translate(0%, 0px); z-index: 5"
+            >
+              <div
+                class="noUi-handle noUi-handle-lower"
+                data-handle="0"
+                tabindex="0"
+                role="slider"
+                aria-orientation="horizontal"
+                aria-valuemin="0.0"
+                aria-valuemax="3998000.0"
+                aria-valuenow="0.0"
+                aria-valuetext="0.00"
+              >
+                <div class="noUi-touch-area"></div>
+              </div>
+            </div>
+            <div
+              class="noUi-origin"
+              style="transform: translate(100%, 0px); z-index: 4"
+            >
+              <div
+                class="noUi-handle noUi-handle-upper"
+                data-handle="1"
+                tabindex="0"
+                role="slider"
+                aria-orientation="horizontal"
+                aria-valuemin="0.0"
+                aria-valuemax="3998000.0"
+                aria-valuenow="3998000.0"
+                aria-valuetext="3998000.00"
+              >
+                <div class="noUi-touch-area"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="d-flex align-items-center mt-3 gap-2">
+          <div>
+            <p class="mb-1">از</p>
+            <input
+              data-price-input=""
+              data-price-min=""
+              class="input fs-7"
+              type="tel"
+              value="0"
+            />
+          </div>
+          <div>
+            <p class="mb-1">تا</p>
+            <input
+              data-price-input=""
+              data-price-max=""
+              class="input fs-7"
+              type="tel"
+              value="3,998,000"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+    <button
+      type="button"
+      data-action="filters-submit"
+      class="btn btn-primary d-flex justify-content-center btn-large mt-3 w-100"
+      id="btn-filter"
+    >
+      <!-- <i class="far fa-filter"></i> -->
+      <span>اعمال فیلتر‌ها</span>
+    </button>
+  </form>
+</aside>

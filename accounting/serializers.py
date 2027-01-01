@@ -7,9 +7,10 @@ from authentication.serializers import Person
 from .models import CategorySpecification
 
 class CategorySpecificationSerializer(serializers.ModelSerializer):
+    
     class Meta:
         model=CategorySpecification
-        fields=['id','name', 'get_edit_url','get_delete_url']
+        fields=['id','name','get_edit_url','get_delete_url']
  
 
 class PersonSerializer(serializers.ModelSerializer):

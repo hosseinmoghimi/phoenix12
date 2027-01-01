@@ -895,7 +895,12 @@ class CategorySpecification(models.Model,LinkHelper):
         result=SUCCEED
         message="خصیصه برای دسته بندی ذخیره شد."
         return result,message,category_specification
-
+    def values(self):
+        values=[]
+        for ps in ProductSpecification.objects.filter(name=self.name).all():
+            if ps.value not in values:
+                values.append(ps.value)
+        return values
 
 class Product(InvoiceLineItem):
     brand=models.ForeignKey("brand",null=True,blank=True, verbose_name=_("brand"), on_delete=models.CASCADE)

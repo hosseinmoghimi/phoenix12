@@ -30,7 +30,7 @@
   
 <main class="pb-5">
 <div class="row">
-    {% include "paj/includes/products-app/filter-mobile.html" %}
+    {% include "paj/includes/filter-app/template.html" %}
   
    <content class="col-lg-9 col-sm-12">
 
@@ -49,6 +49,7 @@
 {% endblock content %}
 {% block script %}
      {% include "paj/includes/products-app/script.html" %}
+    {% include "paj/includes/filter-app/script.html" %}
   
 {% endblock script %}
 

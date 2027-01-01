@@ -1,0 +1,19 @@
+
+
+
+<script>
+  let category_specifications_for_filter_app=JSON.parse(`{{category_specifications_s|escapejs}}`)
+    let filters_wrapper_app=new Vue({
+        el:"#filters-wrapper",
+        data:{
+          category_specifications:category_specifications_for_filter_app,
+        },
+        methods:{
+            close_filters:function(){
+                document.getElementById("filters-wrapper").classList.remove("active");
+                console.log("close_filters")
+            }
+
+        },
+    })
+</script>
