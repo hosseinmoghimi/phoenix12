@@ -10,7 +10,10 @@
             message: { show: false },
         },
         methods: { 
-            add_product_specification: () => {
+            add_product_specification: (specification_name) => {
+                if(typeof specification_name!='undefined'){
+                    product_specifications_app.new_item.name=specification_name
+                }
                 let payload = {
                     csrfmiddlewaretoken: csrfmiddlewaretoken,
                     product_id: product_specifications_app.new_item.product_id,

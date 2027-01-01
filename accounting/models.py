@@ -863,12 +863,12 @@ class Category(models.Model,LinkHelper,ImageHelper):
 
     def primary_childs(self):
         return self.category_set.all()[:5]
-
-    def specificaions(self):
+ 
+    def specifications(self):
         category_specifications=[]
         ids=[]
         if self.parent is not None:
-            category_specifications=self.parent.specificaions()
+            category_specifications=self.parent.specifications()
             for category_specification in category_specifications:
                 ids.append(category_specification.id)
         for category_specification in self.categoryspecification_set.all():
@@ -876,6 +876,8 @@ class Category(models.Model,LinkHelper,ImageHelper):
             ids.append(category_specification.id)
         category_specifications=CategorySpecification.objects.filter(id__in=ids)
         return category_specifications
+
+
 class CategorySpecification(models.Model,LinkHelper):
     name=models.CharField(_(""), max_length=50)
     categorie=models.ManyToManyField("category", verbose_name=_("categorie"))
@@ -945,6 +947,12 @@ class Product(InvoiceLineItem):
     def category(self):
         return self.category_set.first()
 
+    def category_specifications(self):
+        ids=[]
+        for category in self.category_set.all():
+            for sp in category.specifications():
+                ids.append(sp.id)
+        return CategorySpecification.objects.filter(id__in=ids)
 
 class ProductSpecification(models.Model,LinkHelper):
     product=models.ForeignKey("product", verbose_name=_("product"), on_delete=models.CASCADE)
@@ -966,6 +974,8 @@ class ProductSpecification(models.Model,LinkHelper):
             if self.specification is not None:
                 self.name=self.specification.name
         super(ProductSpecification,self).save()
+
+
 class Service(InvoiceLineItem):
 
     
@@ -1101,6 +1111,7 @@ class Invoice(FinancialEvent):
     
     def get_edit_view_url(self):
         return reverse(APP_NAME+':invoice_edit',kwargs={'pk':self.pk})
+
     
 class InvoiceLine(models.Model,LinkHelper):
     invoice=models.ForeignKey("invoice", verbose_name=_("invoice"),null=True,blank=True, on_delete=models.PROTECT)
@@ -1157,6 +1168,7 @@ class InvoiceLine(models.Model,LinkHelper):
 
     def pure_unit_price(self):
         return (self.unit_price*(100-self.discount_percentage))/100
+
     
 class Bank(models.Model,LinkHelper):
     name=models.CharField(_("name"),max_length=50)

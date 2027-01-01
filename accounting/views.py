@@ -1843,7 +1843,7 @@ class CategoryView(View):
             category_specifications=[]
         else:
 
-            category_specifications=category.specificaions()   
+            category_specifications=category.specifications()   
             leolog(category_specifications=category_specifications)    
         context['category_specifications']=category_specifications
         category_specifications_s=json.dumps(CategorySpecificationSerializer(category_specifications,many=True).data)
