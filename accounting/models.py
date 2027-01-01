@@ -865,6 +865,18 @@ class Category(models.Model,LinkHelper,ImageHelper):
         return self.category_set.all()[:5]
 
 
+class CategorySpecification(models.Model):
+    name=models.CharField(_(""), max_length=50)
+    categorie=models.ManyToManyField("category", verbose_name=_("categorie"))
+
+    class Meta:
+        verbose_name = _("CategorySpecification")
+        verbose_name_plural = _("CategorySpecifications")
+
+    def __str__(self):
+        return self.name
+ 
+
 class Product(InvoiceLineItem):
     brand=models.ForeignKey("brand",null=True,blank=True, verbose_name=_("brand"), on_delete=models.CASCADE)
     model=models.CharField(_("model"),null=True,blank=True, max_length=50)
@@ -921,7 +933,7 @@ class ProductSpecification(models.Model,LinkHelper):
     parent=models.ForeignKey("productspecification", verbose_name=_("parent"),null=True,blank=True, on_delete=models.SET_NULL)
     name=models.CharField(_("name"),max_length=50)
     value=models.CharField(_("value"),max_length=50)
-
+    specification=models.ForeignKey("categoryspecification",null=True,blank=True, verbose_name=_("specification"), on_delete=models.CASCADE)
     class_name="productspecification"
     app_name=APP_NAME
     class Meta:
@@ -931,7 +943,11 @@ class ProductSpecification(models.Model,LinkHelper):
     def __str__(self):
         return f"{self.product} > {self.name} > {self.value}"
 
-
+    def save(self):
+        if self.name is None or self.name=="":
+            if self.specification is not None:
+                self.name=self.specification.name
+        super(ProductSpecification,self).save()
 class Service(InvoiceLineItem):
 
     
