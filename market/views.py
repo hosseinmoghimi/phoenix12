@@ -471,8 +471,7 @@ class CategoryView(View):
         context['products_s']=products_s
         from accounting.views import CategorySpecificationSerializer
         category_specifications=category.specifications()
-        context['category_specifications']=category_specifications
-        leolog(sddsdsd=category_specifications[1].values())
+        context['category_specifications']=category_specifications 
         category_specifications_s=json.dumps(CategorySpecificationSerializer(category_specifications,many=True).data)
         context['category_specifications_s']=category_specifications_s
 
