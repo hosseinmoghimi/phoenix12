@@ -47,8 +47,12 @@
     {% include "accounting/includes/add-product-to-category-app/template.html" %}
   </div>
   {% endif %}
-
-
+  {% if category %}
+    
+  <div class="col-md-12">
+    {% include "accounting/includes/category-specifications-app/template.html" %}
+  </div>
+  {% endif %}
   {% endblock content %}
 
 
@@ -65,6 +69,7 @@
   {% if add_product_to_category_form %}
     {% include "accounting/includes/add-product-to-category-app/script.html" %}
   {% endif %}
+    {% include "accounting/includes/category-specifications-app/script.html" %}
 
   {% include "accounting/includes/products-app/script.html" %}
   {% endblock script %}

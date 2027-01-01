@@ -10,7 +10,7 @@ from utility.log import leolog
 from .serializers import  InvoiceLineItemUnitBriefSerializer, ServiceSerializer,FinancialDocumentSerializer,FinancialEventSerializer,FinancialDocumentLineSerializer
 from .serializers import CategorySerializer,InvoiceSerializer,InvoiceLineItemUnitSerializer,ProductSerializer,AccountSerializer,InvoiceLineSerializer,BrandSerializer
 from .serializers import AssetSerializer,ChequeSerializer
-from .serializers import BankAccountSerializer,BankSerializer
+from .serializers import BankAccountSerializer,BankSerializer,CategorySpecificationSerializer
 from .repo import BankAccountRepo
 from django.http import JsonResponse
 from .forms import *
@@ -1136,6 +1136,26 @@ class AddCategoryApi(APIView):
             result,message,category=CategoryRepo(request=request).add_category(**cd)
             if category is not None:
                 context['category']=CategorySerializer(category).data
+        context['message']=message
+        context['result']=result
+        context['log']=log
+        return JsonResponse(context)
+ 
+class AddCategorySpecificationApi(APIView):
+    def post(self,request,*args, **kwargs):
+        context={}
+        result=FAILED
+        message=""
+        log=111
+        context['result']=FAILED 
+        log=222
+        add_category_specification_form=AddCategorySpecificationForm(request.POST)
+        if add_category_specification_form.is_valid():
+            log=333
+            cd=add_category_specification_form.cleaned_data
+            result,message,category_specification=CategoryRepo(request=request).add_category_specification(**cd)
+            if category_specification is not None:
+                context['category_specification']=CategorySpecificationSerializer(category_specification,many=False).data
         context['message']=message
         context['result']=result
         context['log']=log

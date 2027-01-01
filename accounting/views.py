@@ -15,7 +15,7 @@ from .repo import FinancialDocumentRepo,CategoryRepo,BrandRepo,AssetRepo,ChequeR
 from .repo import PersonCategoryRepo,PersonRepo,ServiceRepo,FAILED,SUCCEED,InvoiceLineItemRepo,FinancialDocumentLineRepo,AccountRepo
 from .repo import ProductRepo,InvoiceRepo,FinancialEventRepo,PersonAccountRepo
 from .repo import  BankAccountRepo,InvoiceLineRepo
-from .serializers import BankAccountSerializer
+from .serializers import BankAccountSerializer,CategorySpecificationSerializer
 from .serializers import ServiceSerializer,FinancialDocumentSerializer,CategorySerializer,BrandSerializer,ChequeSerializer
 from .serializers import InvoiceLineItemSerializer,AccountBriefSerializer,InvoiceLineItemUnitSerializer,InvoiceLineWithInvoiceSerializer,InvoiceLineSerializer,AccountSerializer,ProductSerializer,InvoiceSerializer,FinancialEventSerializer,FinancialDocumentLineSerializer
 from .serializers import FinancialYearSerializer,ProductSpecificationSerializer,PersonAccountSerializer
@@ -1839,6 +1839,15 @@ class CategoryView(View):
         context['categories']=categories
         categories_s=json.dumps(CategorySerializer(categories,many=True).data)
         context['categories_s']=categories_s
+        if category is None:
+            category_specifications=[]
+        else:
+
+            category_specifications=category.specificaions()   
+            leolog(category_specifications=category_specifications)    
+        context['category_specifications']=category_specifications
+        category_specifications_s=json.dumps(CategorySpecificationSerializer(category_specifications,many=True).data)
+        context['category_specifications_s']=category_specifications_s
 
 
 
@@ -1849,6 +1858,8 @@ class CategoryView(View):
         if request.user.has_perm(APP_NAME+'.add_category'):
             context['add_category_form']=AddCategoryForm()
             context['add_product_to_category_form']=AddProductToCategoryForm()
+            if category is not None:
+                context['add_category_specification_form']=AddCategorySpecificationForm()
         if request.user.has_perm(APP_NAME+'.add_product'):
             context['add_product_form']=AddProductForm()
             context.update(AddProductContext(request=request))

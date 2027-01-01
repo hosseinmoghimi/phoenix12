@@ -9,6 +9,10 @@ class TransferCategoryProductsToNewCategoryForm(forms.Form):
     destination_category_id=forms.IntegerField(required=False)
     sourse_category_id=forms.IntegerField(required=False)
  
+class AddCategorySpecificationForm(forms.Form):
+    name=forms.CharField(max_length=50, required=True)
+    category_id=forms.IntegerField(required=True)
+
 class EditPersonCategoryForm(forms.Form):
     title=forms.CharField(max_length=50, required=True)
     person_category_id=forms.IntegerField(required=True)

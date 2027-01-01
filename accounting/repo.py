@@ -1,7 +1,7 @@
 from .models import Asset,Category,FinancialDocument,FinancialDocumentLine,InvoiceLineItemUnit,Cheque
 from .models import InvoiceLine,InvoiceLineItem,Account,Product,Service,FinancialEvent,FinancialYear
 from .models import Invoice,Bank,PersonCategory,FinancialYear,PersonAccount,ProductSpecification
-from .models import BankAccount
+from .models import BankAccount,CategorySpecification
 from .models import Brand
 from .apps import APP_NAME
 from .enums import *
@@ -3184,6 +3184,30 @@ class CategoryRepo():
         new_log['description']="حساب های پیش فرض اضافه شدند."
         LogRepo(request=self.request).add_log(**new_log)
         return result,message
+    
+    def add_category_specification(self,*args,**kwargs):
+        result,message,add_category_specification=FAILED,"",None
+        if not self.request.user.has_perm(APP_NAME+".add_add_category_specification"):
+            message="دسترسی غیر مجاز"
+            return result,message,add_category_specification
+        category_specifications=CategorySpecification.objects.filter(name=kwargs['name'])
+        if(len(category_specifications)>0):
+            category_specification=category_specifications.first()
+            if category_specification is not None:
+                # category=Category.objects.filter(pk=category_id)
+                category_specification.categorie.add(kwargs['category_id'])
+                return SUCCEED,'خصیصه از قبل وجو داشت. به ان افزوده شد.',category_specification
+            return FAILED,'نام تکراری',None
+        
+        category_specification=CategorySpecification()
+        if 'name' in kwargs:
+            category_specification.name=kwargs["name"] 
+        
+        (result,message,category_specification)=category_specification.save()
+
+        category_specification.categorie.add(kwargs['category_id'])
+        return result,message,category_specification
+    
  
     def add_category(self,*args,**kwargs):
         result,message,category=FAILED,"",None

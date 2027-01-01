@@ -4,6 +4,13 @@ from .models import FinancialDocument,ProductSpecification,FinancialYear,PersonA
 from .models import BankAccount,Bank
 from .models import Brand,PersonCategory
 from authentication.serializers import Person
+from .models import CategorySpecification
+
+class CategorySpecificationSerializer(serializers.ModelSerializer):
+    class Meta:
+        model=CategorySpecification
+        fields=['id','name', 'get_edit_url','get_delete_url']
+ 
 
 class PersonSerializer(serializers.ModelSerializer):
     class Meta:

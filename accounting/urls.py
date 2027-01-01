@@ -113,6 +113,7 @@ urlpatterns = [
     
     path('categories/',login_required(views.CategoriesView.as_view()),name="categories"),
     path('category/<int:pk>/',login_required(views.CategoryView.as_view()),name="category"),
+    path('add_category_specification/',login_required(apis.AddCategorySpecificationApi.as_view()),name="add_category_specification"),
     path("add-category/",login_required(apis.AddCategoryApi.as_view()),name="add_category"),
 
 

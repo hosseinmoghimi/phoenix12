@@ -1,0 +1,37 @@
+<script>
+    let category_specifications_for_category_specifications=JSON.parse(`{{category_specifications_s|escapejs}}`)
+</script>
+<script>
+    let category_specifications_app=new Vue({
+        el:"#category-specifications-app",
+        data:{
+            category_specifications:category_specifications_for_category_specifications,
+            name:"",
+            message:{show:false},
+            waiting:false,
+        },
+        methods:{
+            add_category_specification:function(){
+                let payload={
+                    csrfmiddlewaretoken:csrfmiddlewaretoken,
+                    name:this.name,
+                    category_id:parseInt("{{category.id}}"),
+                }
+                let url="{% url 'accounting:add_category_specification' %}"
+                let posting = $.post(url, payload)
+                posting.done(data => {
+                    if (data.result === "SUCCEED") {
+
+                        category_specifications_app.category_specifications.push(data.category_specification)
+                        category_specifications_app.name=""
+                        show_message(category_specifications_app, "موفق", data.message, "success", 5000)
+                    }
+                    else {
+                        show_message(category_specifications_app, "خطا", data.message, "danger", 5000)
+                    }
+                })
+
+            },
+        }
+    })
+</script>

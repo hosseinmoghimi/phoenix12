@@ -1,0 +1,101 @@
+<div id="accordion-category-specifications" class="rtl text-right farsi">
+
+    <div class="card">
+        <div class="card-header">
+            <h5 class="text-center">
+                <button class="btn btn-link" data-toggle="collapse" data-target="#collapse-category-specifications"
+                    aria-expanded="true" aria-controls="collapse-category-specifications">
+                    مشخصات دسته بندی
+                    <span v-if="category_specifications.length>0">
+                        <small class="text-danger mx-2">
+                            <span v-text="category_specifications.length"></span>
+                        </small>
+                    </span>
+
+                </button>
+            </h5>
+        </div>
+        <div id="collapse-category-specifications" class="collapse " aria-labelledby="heading-category-specifications"
+            data-parent="#accordion-category-specifications">
+
+            <div class="card-body">
+
+                <div class="row rtl" id="category-specifications-app">
+
+                    <div class="table-responsive">
+
+                        <table class="table {% if DARK_THEME %}table-dark {% endif %}table-striped">
+                            <thead>
+                                <th>
+                                    دسته بندی
+                                </th>
+                                <th>
+
+                                </th>
+                            </thead>
+                            <tbody>
+                                <tr v-for="category_specification in category_specifications">
+                                    <td>
+                                        <a :href="category_specification.get_absolute_url">
+                                            <div class="media">
+                                                <img :src="category_specification.thumbnail" class="rounded" width="64" alt="">
+                                                <div class="media-body mr-2">
+
+                                                    <h6 v-text="category_specification.name" class="text-1">
+
+                                                    </h6>
+                                                    {% if perms.accounting.change_categoryspecification %}
+                                                    <a :href="category_specification.get_edit_url" title="ویرایش">
+
+
+                                                        <i class="fa fa-edit text-warning"></i>
+                                                    </a>
+                                                    {% endif %}
+
+                                                      {% if perms.accounting.delete_categoryspecification %}
+                                                        <a :href="category_specification.get_delete_url" title="حذف">
+                                                        
+
+                                                        <i class="fa fa-edit text-danger"></i>
+                                                    </a>
+                                                    {% endif %}
+
+                                                </div>
+                                            </div>
+
+                                        </a>
+                                    </td>
+
+
+                                    <td>
+
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    {% if add_category_specification_form %}
+
+                    <div class="col-md-12 pt-4">
+
+                        <form @submit.prevent="add_category_specification()">
+
+                            <div class="rtl text-right">
+
+                                <input placeholder="خصیصه جدید" class="form-control d-inline" required type="text"
+                                    v-model="name">
+                            </div>
+                            <div class="my-3">
+
+                                {% include "utility/includes/message.html" %}
+                            </div>
+
+                        </form>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

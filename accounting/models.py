@@ -864,18 +864,36 @@ class Category(models.Model,LinkHelper,ImageHelper):
     def primary_childs(self):
         return self.category_set.all()[:5]
 
+    def specificaions(self):
+        category_specifications=[]
+        ids=[]
+        if self.parent is not None:
+            category_specifications=self.parent.specificaions()
+            for category_specification in category_specifications:
+                ids.append(category_specification.id)
+        for category_specification in self.categoryspecification_set.all():
 
-class CategorySpecification(models.Model):
+            ids.append(category_specification.id)
+        category_specifications=CategorySpecification.objects.filter(id__in=ids)
+        return category_specifications
+class CategorySpecification(models.Model,LinkHelper):
     name=models.CharField(_(""), max_length=50)
     categorie=models.ManyToManyField("category", verbose_name=_("categorie"))
-
+    app_name=APP_NAME
+    class_name='categoryspecification'
     class Meta:
         verbose_name = _("CategorySpecification")
         verbose_name_plural = _("CategorySpecifications")
 
     def __str__(self):
         return self.name
- 
+    def save(self):
+        result,message,category_specification=FAILED,'',self
+        super(CategorySpecification,self).save()
+        result=SUCCEED
+        message="خصیصه برای دسته بندی ذخیره شد."
+        return result,message,category_specification
+
 
 class Product(InvoiceLineItem):
     brand=models.ForeignKey("brand",null=True,blank=True, verbose_name=_("brand"), on_delete=models.CASCADE)
